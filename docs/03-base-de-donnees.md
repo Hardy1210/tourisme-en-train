@@ -1,6 +1,6 @@
 # 03 — Base de données
 
-> **Version** 1.24 · **Date** 26/11/2026
+> **Version** 1.25 · **Date** 29/11/2026
 > **Dépend de :** `02-sources-donnees.md`, `GLOSSAIRE.md`
 > **Utilisé par :** `04-traitement-donnees.md`, `05-api.md`, `07-contrat-infra.md`, fiches E01 → E09
 > **Document de référence pour :** tables, colonnes, contraintes, index, rôles, migrations.
@@ -37,7 +37,8 @@
     │
     ├──── lieu_gare ──▶ lieu ◀── categorie_regle (utilisée par l'ETL)
     │                    ▲
-    │                    └── photo_lieu (0 ou 1 par lieu, D100)
+    │                    ├── photo_lieu (0 ou 1 par lieu, D100)
+    │                    └── lieu_incontournable (0 ou 1 par lieu, D129)
     ├──── gare_stats
     └──── mobilite_locale
 
@@ -339,6 +340,17 @@ Textes **ajoutés** à un lieu, une ligne par lieu et par **origine** (D123, mig
 
 Rempli par `pnpm etl descriptions_wikipedia` (`04` § 4.6 quater) ; contrôle bloquant `controles.descriptionsWikipediaMin`. Les lieux étant rechargés par `datatourisme` et `osm` (cascade) et les doublons recalculés par `rattachements`, l'étape se relance après eux, comme `photos`.
 
+### 3.6 quinquies `lieu_incontournable`
+Rang d'un lieu dans la liste de Hardy des lieux les plus visités en 2024, pour la rangée « Les incontournables » de l'onglet Lieux (D129, migration `0019`). Table à part : recalculée **en entier** par `pnpm etl incontournables` depuis `etl/src/regles/incontournables.csv` (`04` § 4.6 quinquies), sans toucher aux fiches des lieux. Aucun chiffre de fréquentation n'est gardé.
+
+| Colonne | Type | Contraintes | Description |
+|---|---|---|---|
+| `lieu_id` | bigint | PK, FK → lieu(id), ON DELETE CASCADE | Lieu montré (ni doublon, ni masqué, ni partie d'un site, ni fiche de ville : refusé par la commande) |
+| `rang` | smallint | NN, UNIQUE, CHECK > 0 | 1 = le plus visité ; l'ordre de la rangée |
+| `maj` | timestamptz | NN, défaut now() | |
+
+36 lignes le 29/11 (dont 16 lieux sans gare à pied, gardés mais pas affichés). Les lieux étant rechargés par `datatourisme` et `osm` (cascade), la commande se relance après eux et après `rattachements`.
+
 ### 3.7 `categorie_regle`
 | Colonne | Type | Contraintes | Description |
 |---|---|---|---|
@@ -535,3 +547,4 @@ ORDER BY a.depart_s;
 | 26/11/2026 | 1.22 | § 3.6 quater `description_lieu` (migration 0018) — D123 |
 | 26/11/2026 | 1.23 | § 3.6 quater : ordre d'affichage précisé (OSM après Wikipédia) — D123 |
 | 26/11/2026 | 1.24 | § 3.6 `lieu.masque` : aussi pour un lieu retiré à la main — D124 |
+| 29/11/2026 | 1.25 | § 2 et § 3.6 quinquies `lieu_incontournable` (migration 0019) — D129 |

@@ -43,6 +43,14 @@ describe('lireArguments', () => {
     });
   });
 
+  it('« incontournables » vient après « rattachements » : une fiche fusionnée est refusée dans la liste (D129)', () => {
+    expect(SOURCES.indexOf('incontournables')).toBeGreaterThan(SOURCES.indexOf('rattachements'));
+    expect(lireArguments(['incontournables'])).toMatchObject({
+      type: 'execution',
+      cibles: ['incontournables'],
+    });
+  });
+
   it('lit --force et --hors-ligne', () => {
     expect(lireArguments(['gtfs_sncf', '--force', '--hors-ligne'])).toMatchObject({
       force: true,

@@ -27,6 +27,7 @@ const TABLES_P0 = [
   'liaison_directe',
   'lieu',
   'lieu_gare',
+  'lieu_incontournable',
   'mobilite_locale',
   'passage',
   'photo_lieu',
@@ -83,6 +84,17 @@ describe('droits', () => {
 
   it('limite : app_lecture ne peut pas écrire dans description_lieu', async () => {
     await expect(appLecture.query('DELETE FROM description_lieu')).rejects.toMatchObject({
+      code: DROIT_INSUFFISANT,
+    });
+  });
+
+  it('app_lecture lit lieu_incontournable, créée après 0002 (droits par défaut, D129)', async () => {
+    const { rows } = await appLecture.query('SELECT count(*)::int AS n FROM lieu_incontournable');
+    expect(rows[0].n).toBeGreaterThanOrEqual(0);
+  });
+
+  it('limite : app_lecture ne peut pas écrire dans lieu_incontournable', async () => {
+    await expect(appLecture.query('DELETE FROM lieu_incontournable')).rejects.toMatchObject({
       code: DROIT_INSUFFISANT,
     });
   });

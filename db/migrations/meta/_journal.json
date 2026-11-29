@@ -134,6 +134,13 @@
       "when": 1795686954249,
       "tag": "0018_description_lieu",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795974904656,
+      "tag": "0019_lieu_incontournable",
+      "breakpoints": true
     }
   ]
 }

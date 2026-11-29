@@ -1,6 +1,6 @@
 # 04 — Traitement des données (ETL) et calculs métier
 
-> **Version** 1.34 · **Date** 26/11/2026
+> **Version** 1.35 · **Date** 29/11/2026
 > **Dépend de :** `02-sources-donnees.md`, `03-base-de-donnees.md`, `GLOSSAIRE.md`
 > **Utilisé par :** fiches E02 → E07, E09 (calculs d'impact), `05-api.md`
 > **Document de référence pour :** le pipeline ETL, ses algorithmes, le fichier `config/parametres.json`, les formules de distance, durée, CO₂ et prix.
@@ -163,6 +163,7 @@ Les formules sont des fonctions pures de `apps/web/src/lib/geo/distances.ts` (`d
 | 8 | `lieux_culturels` | Charge les lieux culturels (P1) | 1 ter, 5 | après le P0 |
 | 9 | `festivals` | Charge les festivals (P1) | 1 ter, 5 | après le P0 |
 | 10 | `rattachements` | Doublons, sites, `lieu_gare`, `gare_stats` (Qualité Tourisme déjà lu dans DATAtourisme) | 2, 6–9 | E06 |
+| 10 quater | `incontournables` | Rangs de « Les incontournables » (`lieu_incontournable`) depuis `regles/incontournables.csv` ; à relancer après `datatourisme`, `osm` ou `rattachements` (moins d'une seconde) | 10 | D129 |
 | 10 bis | `photos` | Une photo par lieu (`photo_lieu`) : Wikimedia, puis DATAtourisme (export national) | 1, 6–10 | D100 |
 | 10 ter | `descriptions` | Description longue en français des fiches DATAtourisme (même export, déjà téléchargé par `photos` ; ne télécharge rien) ; à relancer après `datatourisme` | 6, 10 bis | D105 |
 | 11 | `transport_local` | Charge `mobilite_locale` | 2 | E07 |
@@ -403,6 +404,33 @@ Le premier article valide du groupe (lieu, puis ses doublons) est retenu ; créd
 
 **Tests en paires** : lien vers une section / article entier ; même fiche Wikidata / autre fiche ; page d'homonymie / article ordinaire ; sans fiche Wikidata, titre égal à la commune / différent ; article absent ; texte vide après nettoyage ; doublon qui apporte l'article au lieu gardé ; chargement qui remplace les lignes `wikipedia` et garde les lignes `wagoo`.
 
+### 4.6 quinquies Les incontournables (D129)
+Commande `pnpm etl incontournables`, après `rattachements` (une fiche fusionnée ne peut pas être dans la liste). Elle lit `etl/src/regles/incontournables.csv` (la liste de Hardy, du lieu le plus visité au moins visité en 2024), vérifie chaque ligne contre la base, puis **remplace toute** la table `lieu_incontournable` dans une transaction ; les fiches des lieux ne sont jamais touchées. Aucun chiffre de fréquentation n'est gardé : les deux documents (`frequentation_bfc`, `frequentation_cotedor` dans `config/sources.json`) ne donnent pas de licence, seul l'ordre est repris.
+
+**Refusé (rien n'est chargé, message qui nomme la ligne) :** ligne illisible (rang absent ou inférieur à 1, clé vide, source inconnue de `config/sources.json`) ; rang ou fiche en double ; fiche introuvable ; fiche fusionnée, masquée, partie d'un site ou fiche de ville. **Signalé, sans erreur :** un lieu sans gare à pied reste dans la liste mais n'apparaît pas (16 sur 36 le 29/11). La base refuse d'elle-même un rang nul ou deux lieux au même rang ; un lieu supprimé perd son rang.
+
+#### Modifier la liste à la main (marche à suivre de Hardy)
+1. **Le fichier :** `etl/src/regles/incontournables.csv`, une ligne par lieu, séparateur `;` : `rang;cle;nom;ville;source`.
+   - `rang` : 1 = le plus visité ; chaque rang une seule fois (on peut sauter un numéro).
+   - `cle` : la fin de l'adresse de la fiche du lieu dans l'application (`/lieux/<cle>`), par exemple `datatourisme-4bd4b49b-e95d-3ec8-b970-dea1f7abb39c`.
+   - `nom`, `ville` : pour relire seulement. `source` : `frequentation_bfc` ou `frequentation_cotedor`.
+   - Retirer un lieu : supprimer sa ligne. Les lignes qui commencent par `#` sont des commentaires.
+2. **Recharger les rangs en local** (terminal du poste, à la racine du dépôt) :
+   ```bash
+   pnpm etl incontournables
+   ```
+3. **Vérifier :**
+   - le terminal finit par « Fin du traitement » ; une liste refusée affiche « Liste des incontournables refusée : rang 12 (Saline royale) : fiche introuvable (…) » et la base garde l'ancienne liste ;
+   - le rapport du jour, `data/traite/rapports/AAAA-MM-JJ_incontournables.md`, donne le nombre de lignes chargées et les lieux sans gare à pied ;
+   - compter les rangs en base (terminal du poste) :
+     ```bash
+     docker exec -i tourisme-en-train-db-1 sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) FROM lieu_incontournable"'
+     ```
+   - dans l'application : onglet **Lieux**, rangée « Les incontournables » en haut, lieux dans l'ordre du fichier (seuls ceux qui ont une gare à pied et un train direct depuis la gare de départ).
+4. **Mettre à jour la base en ligne, sans changer le code :** le fichier passe par une pull request (seulement ce fichier, pas de nouvelle image) ; une fois fusionnée, les données partent en ligne par la procédure « Remplacer les données » d'`infra/README.md` (export du poste, restauration sur le serveur, la référence de ces commandes). **Contrôle :** la ligne `lieu_incontournable` du comptage (`infra/scripts/compter-lignes.sql`) est la même sur le poste et sur le serveur.
+
+**Tests en paires** (`etl/tests/incontournables.test.ts`, `incontournables.integration.test.ts`) : fiche connue chargée / fiche introuvable refusée ; rangs distincts / rang en double ; fiche visible / fusionnée ou cachée ; lieu sans gare gardé et signalé ; ligne bien formée / illisible ; le vrai fichier du dépôt (36 lieux, rangs 1 à 36) ; remplacement complet ; rang nul et rang en double refusés par la base ; lieu supprimé → rang supprimé.
+
 ### 4.7 Transports locaux (E07)
 Commande `pnpm etl transport_local [--hors-ligne]` (D046) : réseaux lus dans `config/sources.json` (entrées avec un champ `reseau`), fichiers gardés dans `data/brut/<code du réseau>/`, toujours recalculé (≈ 20 s).
 1. **Licence** : un réseau dont la licence n'est pas dans `LICENCES_RESEAU` (`packages/commun`) n'est pas chargé (remarque dans le rapport).
@@ -505,3 +533,4 @@ Implémentés dans `apps/web/src/lib/geo`, `lib/dates`, `lib/impact`, testés en
 | 26/11/2026 | 1.32 | § 4.6 quater : textes Wikipédia des lieux (`descriptions_wikipedia`) — D123 |
 | 26/11/2026 | 1.33 | § 2 : `lieux.descriptionsAvantWikipedia` — D123 |
 | 26/11/2026 | 1.34 | § 4.5 : « retirer » masque le lieu au lieu de le supprimer — D124 |
+| 29/11/2026 | 1.35 | § 3 et § 4.6 quinquies : « Les incontournables » (`incontournables`), marche à suivre pour modifier la liste — D129 |

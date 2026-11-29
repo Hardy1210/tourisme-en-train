@@ -15,6 +15,7 @@ export const SOURCES = [
   'lieux_culturels',
   'festivals',
   'rattachements',
+  'incontournables',
   'photos',
   'descriptions',
   'descriptions_wikipedia',

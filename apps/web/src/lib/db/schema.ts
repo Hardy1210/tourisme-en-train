@@ -297,6 +297,24 @@ export const descriptionLieu = pgTable(
   ],
 );
 
+// § 3.6 quinquies — « Les incontournables » (D129) : le rang d'un lieu dans la liste de Hardy (fréquentation
+// 2024, 1 = le plus visité). Recalculée en entier par `pnpm etl incontournables` depuis
+// `etl/src/regles/incontournables.csv`, sans toucher aux fiches des lieux.
+export const lieuIncontournable = pgTable(
+  'lieu_incontournable',
+  {
+    lieuId: bigint({ mode: 'number' })
+      .primaryKey()
+      .references(() => lieu.id, { onDelete: 'cascade' }),
+    rang: smallint().notNull(),
+    maj: maj(),
+  },
+  (t) => [
+    unique('lieu_incontournable_rang_unique').on(t.rang),
+    check('lieu_incontournable_rang_check', sql`${t.rang} > 0`),
+  ],
+);
+
 // § 3.7 — `categorie` nulle = valeur à exclure.
 export const categorieRegle = pgTable(
   'categorie_regle',
