@@ -1,6 +1,6 @@
 # 06 — Interface, design system et PWA
 
-> **Version** 1.60 · **Date** 29/11/2026
+> **Version** 1.61 · **Date** 29/11/2026
 > **Dépend de :** `00-vision.md`, `05-api.md`, `GLOSSAIRE.md`, `apps/web/src/styles/globals.css`
 > **Utilisé par :** fiches E10 → E14
 > **Document de référence pour :** écrans, états, composants, règles d'usage du design system, carte, PWA, accessibilité, textes.
@@ -36,6 +36,7 @@
 | `danger` | Erreurs réelles (train supprimé) | Retard modéré (→ `warning`) |
 
 - **Typographie :** `font-display` (titres, noms de lieux), `font-sans` (reste). Classe `tabular` sur **tous** les horaires, durées, distances, prix.
+- **Ordre des catégories** (D130) : **patrimoine, nature, culture, enfants, parcs**, le même partout (pastilles de la carte et de « Filtres », groupes de la fiche destination, pastilles des cartes de destination et de la mini-fiche) ; réglé par `lieux.ordreCategories` dans `config/parametres.json`.
 - **Icônes :** Lucide, trait 1,75 px. Catégories : `enfants` → `FerrisWheel`, `nature` → `Mountain`, `parcs` → `Trees`, `patrimoine` → `Castle`, `culture` → `Theater`. Transports : `TrainFront`, `Bus`, `TramFront`, `Bike`.
 - **Composants de base** (`components/ui/`, écrits à la main sur Radix et les tokens, D053) : `Bouton`, `Puce` (filtre), `Feuille` (bottom sheet ; un **indicateur de défilement** remplace la barre du navigateur : trait fin de la marque sur un rail presque invisible, visible tant que du contenu est caché plus bas, même sans geste, car Safari sur iPhone n'affiche sa barre que pendant le geste et ignore son style), `Onglets`, `Carte` (conteneur), `Badge`, `Squelette`, `Bandeau`, `ChampRecherche`, `Interrupteur`, `Selecteur`, `EtatVide`, `BoutonRetour`, `BoutonFermer`, `Logo` (le nom de la marque, sa dernière lettre en couleur ; provisoire, seul fichier à changer pour une image, D112), `EcranLancement`.
 - **Mode sombre** (P1) : uniquement par les tokens `.dark`.
@@ -249,3 +250,4 @@ Un écran à la fois, celui que Hardy indique ; montré avant de passer au suiva
 | 27/11/2026 | 1.58 | § 4 c : carte de destination en billet, prochain train en case — D125 |
 | 29/11/2026 | 1.59 | § 6 : catégories et temps de train communs à Explorer et à Lieux, distance propre à Explorer — D128 |
 | 29/11/2026 | 1.60 | § 5 : « Les incontournables » en tête de l'onglet Lieux ; `BulleInfo` commun aux ⓘ — D129 |
+| 29/11/2026 | 1.61 | § 2 : ordre des catégories (patrimoine, nature, culture, enfants, parcs) — D130 |
