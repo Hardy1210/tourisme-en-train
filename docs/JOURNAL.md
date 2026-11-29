@@ -24,6 +24,127 @@
 
 ---
 
+## 28/11/2026 — Étapes E16/E13 — Reprise, secours redit, captures du pitch, gel de l'app évalué
+**Fait :**
+- Reprise faite d'abord sur un `main` local en retard (`0c638c8`, sans #214, #215 ni #216) : le profil « démo » d'E16 a été reproposé alors qu'il était reporté ; vu par Hardy, état réel relu ensuite sur `origin/main` et #216 (L96)
+- Secours redit par Hardy : une partie du jury est en visio, une démo sans Internet n'a pas de sens ; site en ligne, application sur son ordinateur (Docker), vidéo (D126)
+- « Gel » : date fixée par Hardy lui-même le 07/11 (D078), pas par le défi ; corrections et retouches restent permises
+- #197 : les 3 captures définies (Explorer à l'ouverture sans « Votre gare », Lieux, fiche de Beaune) et faites dans un iPhone 13 Pro Max simulé (428 × 926, 64 à 98 ko en WebP, hors dépôt) ; **Hardy les prend finalement lui-même** pour maîtriser les maquettes (`A-FAIRE` § 1)
+- Gel vu par Hardy sur l'iPhone (filtres, barre Trajet, destination choisie dans la page « Trajet », puis « Voir la sortie » ne répond plus pendant plusieurs secondes) : enchaînement rejoué 3 fois dans un iPhone 13 Pro Max simulé, sur `main` (port 3200), processeur ×4 puis ×1, avec une trace
+**Mesures :**
+- Mémoire stable : une seule carte, ≈ 3 800 éléments, tas de 18 à 23 Mo ; filtres sans requête au serveur ; photos = miniatures Wikimedia de 960 px (50 à 570 ko)
+- React ≈ 40 à 50 ms par geste ; tâches longues dominées par la carte WebGL dessinée sans carte graphique (trace : `Commit` 4,3 s, WebGL 3,7 s, `Paint` 315 ms) : défaut du navigateur de test (D107)
+- ≈ 100 marqueurs React sur la carte d'Explorer (portails : ≈ 160 écouteurs chacun, 15 563 au total)
+- Fiche destination sans `loading.tsx` : pas de préchargement, le toucher attend la réponse du serveur
+**Décisions :** D126 modifiée (secours précisé par Hardy)
+**Problèmes rencontrés :**
+- Reprise sur un dépôt local en retard de deux fusions et d'une sauvegarde ouverte (L96)
+- Latence réseau simulée (400 ms) invisible dans les temps relevés : le poids du réseau se mesure sur l'iPhone
+**À valider par Hardy :**
+- Où le gel a été vu (site en ligne ou tunnel, Wi-Fi ou 4G) ; enregistreur temporaire sur l'iPhone ; captures de #197
+**Prochaine action :**
+- Enregistreur temporaire dans la copie d'essai, gel reproduit sur l'iPhone, puis parcours complet de la démo (`CLAUDE.md` § 9)
+**Vérifications :** `pnpm verifier` ✅ sur `0c638c8` (types, lint, format, 863 tests) ; #214 et #215 : documents seuls
+**Commit :** sauvegarde ajoutée à #216
+
+## 27/11/2026 (soir) — Étape E16 — Profil « démo » reporté, scénario de la démo mobile
+**Fait :**
+- #214 fusionnée : profil « démo » d'E16 reporté (D126 modifiée) ; le jour J : site en ligne, partage de connexion 4G de l'iPhone, vidéo enregistrée à l'avance
+- Conseils pour montrer l'écran de l'iPhone en visio (rejoindre la visio depuis l'iPhone, recopie d'écran, vue mobile des DevTools) ; outil de visio du jury pas encore connu
+- Scénario de la démo mobile de 5 minutes (#215) : trois personnes (mère de famille, touriste, train en retard), gestes et phrases, points à vérifier sur l'iPhone
+- Serveur d'essai (port 3200) et tunnel arrêtés
+**Décisions :** D127
+**Problèmes rencontrés :**
+- Brouillon faux sur le filtre « Enfants » (ordre déduit d'un comptage en base) : corrigé après lecture du tri (L95)
+**À valider par Hardy :**
+- #215 ; outil de visio du jury ; défauts du parcours complet sur l'iPhone
+**Prochaine action :**
+- Fusion de #215, puis parcours complet de la démo sur l'iPhone et corrections (`CLAUDE.md` § 9)
+**Vérifications :** `pnpm verifier` ✅ sur `main` (`9f19a9f`) : types, lint, format, 863 tests ; documents seuls ensuite
+
+---
+
+## 26/11/2026 (après-midi) — Étapes E11/E12 — Maquettes de la feuille d'Explorer, cartes de Lieux à 320 px
+**Fait :**
+- #203 (D124) et #204 (sauvegarde) fusionnées, dans cet ordre
+- Cartes des rangées de Lieux à **320 px** sur téléphone (jeton `--carte-rangee-largeur`, 250 px sur ordinateur par `--carte-rangee-largeur-ordinateur`) ; mesuré dans un téléphone simulé : 320 px, la carte suivante dépasse ; branche `design/lieux-carte-320` poussée, tunnel donné à Hardy, PR après son accord
+- Étude d'impact de la maquette **B-Max-4** : « + 8 allers » et « + 9 retours » absents des données ; « Direction » inexacte (on connaît la destination, pas le terminus) ; prochain aller en double, sept hauteurs de pastilles, une quinzaine de tailles de texte, couleurs en dur
+- **B-Max-2 retenue** (option 1, données existantes) : une seule case « Prochain train » ; « Vers » à la place de « Direction » (Hardy) ; liste des états perdus par la maquette, gardés au même style ; prompt pour Claude Design avec tous les états manquants (A1–A7, B1–B5, C1–C8, D1–D2)
+**Décisions :** aucune nouvelle (option 1 et « Vers » : à écrire en décision avec la première PR)
+**Problèmes rencontrés :**
+- Question de Hardy : les compteurs de la fiche destination suffisent-ils ? Non : ils viennent d'une demande par destination ; dans Explorer, ce serait 10 demandes par écran ; à calculer dans la requête des destinations (`A-FAIRE` § 3)
+**À valider par Hardy :**
+- Variantes de Claude Design ; hauteur unique des cartes sur photo (210 ou 240 px) ; « Faisable dans la journée » partout ; cartes de Lieux à 320 px
+**Prochaine action :**
+- Harmonie des variantes, puis PR « Votre gare » en billet (`CLAUDE.md` § 9)
+**Vérifications :** `pnpm verifier` ✅ sur #203 (855 tests) ; documents seuls ensuite
+**Commit :** `1363a72` (#204) ; `d700b7f` sur `design/lieux-carte-320`
+
+## 27/11/2026 — Étapes E11/E12/E17/E16 — Feuille d'Explorer finie, horaires à jour, 0.6.0 en ligne, audit d'E16
+**Fait :**
+- #205 (sauvegarde), #206 (cartes de Lieux à 320 px), #207 (« Votre gare » en billet), #208 (« Près de vous » avec les cartes de Lieux) fusionnées ; conflits de `CHANGELOG.md` et `06-interface.md` réglés dans une copie temporaire, les deux versions gardées
+- **#210 (D125, 3/3)** : carte de destination en billet, maquette **V2** de Hardy (ligne des deux heures et de la pastille seule, noms de gare dessous coupés par « … ») ; `billetDestination` (fonction pure : durée de ce train sur les secondes GTFS, « aujourd'hui » / « ce jour », « mise à jour… ») ; `BilletProchainTrain` (nom accessible « Prochain train : 10:12 → 10:23, 11 min », repère des parcours) ; pastilles de catégories inchangées (Hardy) ; contour violet de la destination choisie ; captures en clair et en sombre dans un téléphone simulé ; fluidité jugée bonne par Hardy sur l'iPhone
+- #209 et #211 : idées reportées dans `A-FAIRE` § 3 (« Près de… » qui suit une recherche à une destination ; mode sombre dans l'application)
+- Horaires SNCF rechargés en local (sauvegarde `data/export/avant-horaires-2026-11-27.dump` d'abord) : fenêtre 27/11 → 26/01/2027, 3 145 trajets, 275 053 liaisons ; Dijon → Beaune le 03/12 : 45 trains dès 05:42
+- **0.6.0 en ligne** (#212) : essai de l'image en local (19 migrations, `web` healthy) ; sauvegardes `avant.dump` et `avant-donnees.dump` sur le VPS ; empreinte et 12 comptages identiques au poste ; contrôle 0 ; Lion de Belfort avec son texte Wikipédia ; iPhone bon ; tag `v0.6.0` ; ménage du VPS et du poste
+- Audit d'E16 : profil `demo` sans migrations ni données ; export 19,9 Mo ; photos (Wikimedia 2 710, DATAtourisme/Tourinsoft 612) et fond de carte chargés depuis Internet ; polices dans l'image
+**Décisions :** D125 modifiée (V2, légende des temps gardée, pas de bande lavande) ; D126 (plan de secours : app sur l'ordinateur, sans tunnel ; photos par le partage de connexion ; horaires rechargés avant chaque mise en ligne qui précède la soutenance)
+**Problèmes rencontrés :**
+- Étude d'impact de la section 3 incomplète : la bande lavande et la légende en pastilles de la maquette n'y étaient pas, et la bande avait été lue comme un fond de toute la feuille ; vu par Hardy
+- Deux parcours cassés par la nouvelle carte (`destination.e2e.ts` : « Dernier retour » trouvé aussi dans les cartes d'Explorer restées dans la page, D069 ; `explorer.e2e.ts` : ancien texte du prix) : corrigés
+- Un mauvais commit annoncé à Hardy pour le tunnel (`ed5fd8a` au lieu de `381af56`) : corrigé dans le message suivant
+- Le mode sombre n'est pas branché dans l'application (classe `.dark` posée par la page de design seulement)
+**À valider par Hardy :**
+- #197 ; petits détails vus sur l'application ; E18 exigée ou non ; restauration du serveur déjà essayée ?
+**Prochaine action :**
+- E16 : présenter le plan de secours en mots simples, attendre l'accord, puis le profil `demo` avec ses données
+**Vérifications :** `pnpm verifier` ✅ sur `main` (`aeebdfe`, 863 tests) · parcours de #210 ✅ hors instables connus · contrôle de la production ✅ (code 0)
+**Commit :** `aeebdfe` (#212, 0.6.0)
+
+## 26/11/2026 — Étapes E11/E12/E13 — Textes Wikipédia des lieux, page « Trajet » sans position, E19 proposée
+**Fait :**
+- #198 (sauvegarde de la nuit) fusionnée ; backlog relevé : F06 ✅ (photos, descriptions, horaires, site officiel), reste ≈ 8 jours de travail pour 5 jours de calendrier, E16 en premier après le gel
+- **#199** : page « Trajet » sans position (refusée ou jamais demandée) : « Grandes gares de la région » sous « Ma position » au lieu d'une zone vide (`listeSousMaPosition`, fonction pure ; une seule liste `GARES_SUGGEREES` pour l'accueil, « Dans quelle ville » et la page) ; parcours d'abord (échec vérifié sur `main`), limite avec la position
+- **#200 (D123)** : table `description_lieu` (une ligne par lieu et par origine : `wikipedia`, `wagoo` préparé), migration `0018` ; étape `descriptions_wikipedia` (lien OSM seulement, jamais par le nom ; contrôles : section d'article, article absent, homonymie, autre fiche Wikidata, article de la commune, texte vide) ; 1 601 textes, dont 1 259 pour des lieux sans autre description ; 30 tirés au hasard près des gares, tous justes ; 4 min d'appels
+- **#202** : affichage : `choisirDescription` (nos textes → DATAtourisme → Wikipédia → OSM, `lieux.descriptionsAvantWikipedia`) ; « Texte : Wikipédia (extrait) · CC BY-SA 4.0 », article et licence liés ; `creditDescription` dans la fiche, lu `null` dans une réponse gardée hors ligne d'avant ; vu sur les vraies données (Lion de Belfort)
+- **#201** : fiche E19 (lieux ajoutés à la main : `acces_lieu`, `bloc_lieu`, source `wagoo`, un fichier par lieu ; uniquement des ajouts), F28 ; mesures du périmètre dans `A-FAIRE` (2,5 km : + 230 lieux, ≤ 33 min ; 3 km : + 472) : gardé à 2 km (Hardy)
+- **#203 ouverte (D124)** : « retirer » masque le lieu au lieu de le supprimer ; mesuré sur une copie temporaire de la base (une seule ligne : la médiathèque, en base et masquée ; rien d'autre ne bouge), copie supprimée
+- Tunnel sur `main` à jour pour les textes Wikipédia (port 3200)
+**Décisions :** D123 (et sa modification du 26/11 : ordre, textes courts gardés, licence), D124 ; E19 proposée (pas encore une décision)
+**Problèmes rencontrés :**
+- Un « Puits de mine » recevait le texte de sa commune (lien vers une section, fiche Wikidata fausse dans OSM) : contrôle ajouté, test d'abord (L93)
+- « 4 lieux retirés » annoncé, 1 seul en réalité : le `grep` trouvait aussi la colonne « catégorie secondaire » (L94)
+- `tsc` dans le dépôt signale un type de la route `/api/lieux` retirée, venu du vieux `.next` : sans lien avec le code
+- Parcours de #201 (documents seuls) : `explorer.e2e.ts:185` en échec, parcours instable connu
+**À valider par Hardy :**
+- #203 ; #197 après ses captures ; lieux écartés par leur nom à masquer ou non ; périmètre 2 ou 2,5 km ; mise en ligne 0.6.0
+**Prochaine action :**
+- Maquettes de Hardy (retouches visuelles) : étude d'impact avant tout code ; puis gel le 27/11 et E16
+**Vérifications :** `pnpm verifier` ✅ sur `main` (`cb5d226`, 853 tests) et sur #203 (855) · intégration ✅ (216) · parcours de chaque PR ✅ hors les parcours instables connus
+**Commit :** `cb5d226` (#202) ; #203 ouverte
+
+## 25/11/2026 (nuit) — Étapes E11/E12/E13 — Retouches de Lieux et de la feuille, ménage, textes du pitch
+**Fait :**
+- #191 (sauvegarde du soir) fusionnée
+- **#192** : la grande icône des cartes sans photo paraissait « avoir une opacité par trait » (Hardy) : sa couleur était un blanc à 13 % transparent, qui s'additionne là où les traits se croisent ; jeton opaque `--carte-sur-marque-icone` (même teinte) ; test d'abord (opacité 0,13 trouvée), limite : plus discrète que le texte ; taille gardée (Hardy)
+- **#193** (point 1, vu le 16/11) : un départ hors région choisi dans la page « Trajet » laissait « Les destinations arrivent… » sans fin ; fonction pure `attenteDestination` ; parcours d'abord (départ Paris), échec vérifié pour la bonne raison
+- **#194** : plus de ⓘ sur les cartes des rangées, le crédit est sur la page du lieu, comme « Près de vous » (D103 modifiée)
+- **#195** : plus de bouton « Carte plein écran / Afficher la liste » (PR B de D120) ; parcours de la carte par la poignée
+- **#196** : `GET /api/lieux` retirée (PR 3 de D121) avec `limites.lieuxParPage` ; les tests de ce qu'elle écartait sur d'autres écrans gardés dans `lieux-ecartes.integration.test.ts`
+- **#197 ouverte** : 3 étapes avec captures (WebP par `sharp`, téléphone simulé, données locales), « Pour qui » (texte du one-pager), « Ce que ça change » (CO₂ calculé depuis les facteurs) ; textes validés par Hardy ; « en 30 secondes » jamais ajouté
+- Branches d'essai de la feuille supprimées (8, locales) ; « Voir tout » gardé partout (Hardy)
+- Alertes de sécurité : 3 failles (4 alertes) ; MapLibre critique déjà étudiée le 05/11 (D065), toujours non exposée (contrôle d'attribution désactivé sur les deux cartes) ; `glob` (construction) et `minimatch` (outil de vérification) non exposés ; MapLibre 6 après la soutenance (Hardy). L'état « pas encore regardées » de la sauvegarde du soir était faux
+**Décisions :** D103 modifiée (ⓘ), D120 (PR B), D121 (PR 3)
+**Problèmes rencontrés :**
+- Un tunnel du diagnostic tournait encore : `pgrep -f` avait renvoyé le processus de l'enveloppe, pas `cloudflared` ; arrêter par `pgrep -a cloudflared`
+- Le libellé « Source : » de la page contient une espace insécable : un remplacement de texte doit le prévoir
+**À valider par Hardy :**
+- #197 sur l'iPhone ; mise en ligne 0.6.0 ; one-pager
+**Prochaine action :**
+- Validation de #197, puis évaluation du parcours complet après le gel (`CLAUDE.md` § 9)
+**Vérifications :** `pnpm verifier` ✅ sur `main` (`ab58e8e`, 829 tests) et sur #197 (831) · parcours de chaque PR ✅ hors les parcours instables connus de la carte
+**Commit :** `ab58e8e` (#196) ; #197 ouverte
+
 ## 25/11/2026 (soir) — Étapes E11/E12 — Feuille : la cause trouvée, « Voir plus » ; onglet Lieux en rangées fusionné
 **Fait :**
 - ④ à la maison, essais de Hardy sur l'iPhone, un suspect retiré à la fois (L89) : avec 3 destinations sans « Près de vous », la feuille glisse parfaitement ; avec la liste complète (101 destinations au départ de Dijon, 7 894 éléments dans l'écran), départ brutal et plantages de Safari, avec ou sans « Près de vous » ; l'application installée ouvre toujours `/` sans la variante choisie (d'où le « sursaut » vu en PWA)

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  billetDestination,
   formaterNombreLieux,
   totalLieux,
   couleurTranche,
@@ -49,7 +50,7 @@ describe('prochainTrainDirect', () => {
       destination('Dole', heure(40_000, '11:06')),
       destination('Beaune', heure(36_720, '10:12')),
     ];
-    expect(prochainTrainDirect(liste)).toBe('10:12 → Beaune');
+    expect(prochainTrainDirect(liste)).toEqual({ heure: '10:12', vers: 'Beaune' });
   });
 
   it('ignore les destinations sans train restant, et renvoie null si aucune n’en a', () => {
@@ -58,7 +59,7 @@ describe('prochainTrainDirect', () => {
         destination('Dole', null),
         destination('Beaune', heure(36_720, '10:12')),
       ]),
-    ).toBe('10:12 → Beaune');
+    ).toEqual({ heure: '10:12', vers: 'Beaune' });
     expect(prochainTrainDirect([destination('Dole', null)])).toBeNull();
     expect(prochainTrainDirect([])).toBeNull();
   });
@@ -105,7 +106,10 @@ describe('sansTrainsPartis', () => {
   });
   it('« Votre gare » annonce le train suivant encore à venir', () => {
     const liste = [dix, destination('Dole', heure(36_600, '10:10'))];
-    expect(prochainTrainDirect(sansTrainsPartis(liste, JOUR, a(36_001)))).toBe('10:10 → Dole');
+    expect(prochainTrainDirect(sansTrainsPartis(liste, JOUR, a(36_001)))).toEqual({
+      heure: '10:10',
+      vers: 'Dole',
+    });
   });
   it('« Votre gare » n’annonce rien quand tous sont partis', () => {
     expect(prochainTrainDirect(sansTrainsPartis([dix], JOUR, a(36_001)))).toBeNull();
@@ -152,5 +156,42 @@ describe('destinationsMontrees (« Voir plus » de la feuille, D122)', () => {
 
   it('liste vide : rien à montrer, rien ne reste', () => {
     expect(destinationsMontrees([], 1, 10)).toEqual({ montrees: [], reste: 0 });
+  });
+});
+
+describe('billetDestination', () => {
+  const avec = (
+    depart: ReturnType<typeof heure> | null,
+    arrivee: ReturnType<typeof heure> | null,
+  ) => ({ prochainDepart: depart, prochaineArrivee: arrivee }) as Destination;
+
+  it('donne les deux heures et la durée de ce train-là', () => {
+    expect(billetDestination(avec(heure(36720, '10:12'), heure(37380, '10:23')), true)).toEqual({
+      etat: 'train',
+      depart: '10:12',
+      arrivee: '10:23',
+      dureeMin: 11,
+    });
+  });
+
+  it('compte juste un train qui arrive après minuit (25:10)', () => {
+    const billet = billetDestination(avec(heure(85800, '23:50'), heure(90600, '01:10')), true);
+    expect(billet).toMatchObject({ etat: 'train', dureeMin: 80 });
+  });
+
+  it('sans train : « aujourd’hui » le jour même, « ce jour » une autre date', () => {
+    expect(billetDestination(avec(null, null), true)).toEqual({
+      etat: 'aucun',
+      texte: "Plus de train direct aujourd'hui",
+    });
+    expect(billetDestination(avec(null, null), false)).toEqual({
+      etat: 'aucun',
+      texte: 'Plus de train direct ce jour',
+    });
+  });
+
+  it('train annoncé déjà parti : mise à jour, jamais « plus de train »', () => {
+    const d = { ...avec(null, null), prochainPerime: true };
+    expect(billetDestination(d, true)).toEqual({ etat: 'miseAJour' });
   });
 });

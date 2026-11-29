@@ -96,3 +96,11 @@
 | 25/11/2026 | 2.00 | § 9 : départ brutal de la feuille sur l'iPhone, essais sans effet, version de diagnostic en ligne, branches d'essai ; prochaine action : résultat des trois variantes |
 | 25/11/2026 | 2.01 | § 9 : ④ en attente (reprise à la maison), #187 ouverte (date de la fiche destination), ⑤ : #188 et #189 ouvertes (D121), ordre des rangées et point 1 à valider ; prochaine action : recaler #189, PR 3, puis ④ |
 | 25/11/2026 | 2.02 | § 9 : #185 à #190 sur `main` (D120 à D122), ① à ⑦ faites, aucune PR ouverte ; longue liste et animation (Bloquant) ; prochaine action : PR B de ④, puis PR 3 de D121 |
+| 25/11/2026 | 2.03 | § 9 : #191 à #196 sur `main`, #197 ouverte (pitch), après la soutenance (MapLibre 6, liste sans fin), prochaine action : validation de #197 puis évaluation après le gel |
+| 26/11/2026 | 2.04 | § 16 : étape `descriptions_wikipedia` dans la liste du traitement des données, à relancer après `datatourisme`, `osm` ou `rattachements` — D123 |
+| 26/11/2026 | 2.05 | § 8 : ligne E19 ; § 9 : #198 à #202 sur `main` (D123), #203 ouverte (D124), maquettes de Hardy, E16 en premier après le gel |
+| 26/11/2026 | 2.06 | § 9 : #199 à #204 sur `main`, maquette B-Max-2 retenue, cartes de Lieux à 320 px à valider, trois PR prévues |
+| 27/11/2026 | 2.07 | § 8 : E16 en cours, 0.6.0 le 27/11 ; § 9 : feuille B-Max-2 finie (#206 à #210), 0.6.0 en ligne, E16 (plan de secours) ensuite |
+| 27/11/2026 | 2.08 | § 1 : soutenance sur le site en ligne, démo locale reportée (D126) ; § 8 : E16 ⏸ ; § 9 : présentation (écran de l'iPhone en visio) |
+| 27/11/2026 | 2.09 | § 9 : scénario de la démo mobile (#215, D127), parcours complet sur l'iPhone ensuite, serveurs d'essai arrêtés |
+| 28/11/2026 | 2.10 | § 9 : gel de l'app vu par Hardy (suspects mesurés, enregistreur sur l'iPhone ensuite), captures de #197 prises par Hardy, reprise depuis `origin/main` (L96) |

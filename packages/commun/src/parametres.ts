@@ -91,6 +91,8 @@ export const schemaParametres = z
       photosMin: z.number().int().positive(),
       /** Lieux DATAtourisme avec une description après `pnpm etl descriptions` (≈ 3 830 le 19/11, D105). */
       descriptionsMin: z.number().int().positive(),
+      /** Lieux avec un texte Wikipédia après `pnpm etl descriptions_wikipedia` (D123) : en dessous, l'API a mal répondu. */
+      descriptionsWikipediaMin: z.number().int().positive(),
     }),
     fenetreJoursHoraires: z.number().int().positive(),
     fenetreJoursLiaisons: z.number().int().positive(),
@@ -162,6 +164,13 @@ export const schemaParametres = z
         tentatives: z.number().int().min(1),
       }),
     }),
+    /**
+     * Textes Wikipédia des lieux (D123) : titres par appel. 20 au plus : l'API ne donne l'introduction
+     * (`extracts`, `exintro`) que de 20 articles par demande. Pause et tentatives : `photos.api`.
+     */
+    wikipedia: z.strictObject({
+      textes: z.strictObject({ taillePaquet: z.number().int().min(1).max(20) }),
+    }),
     voiture: schemaMode,
     rail: z.strictObject({ coefDetour: z.number().min(1) }),
     rayons: z.strictObject({
@@ -202,6 +211,12 @@ export const schemaParametres = z
     lieux: z.strictObject({
       /** Longueur maximale d'une description : coupe à une fin de phrase, sinon au mot (docs/04 § 4.4, D105). */
       descriptionMaxCaracteres: z.number().int().positive(),
+      /**
+       * Sources de lieux dont la description passe avant le texte Wikipédia (D123) : DATAtourisme, écrit par
+       * les offices de tourisme pour les visiteurs (822 caractères en moyenne, 26/11). Les autres (OSM : 86)
+       * passent après lui. Nos propres textes (`wagoo`) passent toujours en premier.
+       */
+      descriptionsAvantWikipedia: z.array(z.string().min(1)),
       /** Tags OSM `clé=valeur` des lieux en longueur (canal) : tracé gardé, pas seulement un point (D043). */
       enLongueurOsm: z.array(z.string().regex(/^[^=\s]+=[^=\s]+$/, 'clé=valeur attendu')),
       /** Tronçons de même nom à moins de cette distance : un seul lieu en longueur (D043). */

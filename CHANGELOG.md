@@ -9,6 +9,11 @@
 
 ### Ajouté
 - La page « L'âme du produit » (Infos → À propos) présente l'application en 3 étapes avec leurs captures, dit pour qui elle est faite et ce qu'elle change.
+
+## [0.6.0] — 27/11/2026
+
+### Ajouté
+- La fiche d'un lieu sans description montre le début de son article Wikipédia, quand le lieu en a un et que l'article parle bien de lui (environ 1 260 lieux de la région, dont 330 près des gares). Le texte est suivi de « Texte : Wikipédia (extrait) · CC BY-SA 4.0 », avec le lien vers l'article.
 - Dans la page « Trajet », un bouton ⇅ échange le départ et la destination (Beaune → Dijon au lieu de Dijon → Beaune) ; s'il n'y a pas de train direct dans l'autre sens, l'application le dit.
 - Dans la page « Trajet », on choisit aussi la date : une ligne dit pour quand on cherche, trois pastilles (Aujourd'hui, Demain, Ce week-end) apparaissent avec la destination, et la ligne ouvre le calendrier. C'est la même date que dans « Filtres ».
 - Après le choix du départ, l'accueil montre la gare de départ et le temps pour y aller (« La plus proche de vous », ou « La mieux desservie près de vous »), avec « Changer », un champ « Destination » facultatif et « Voir les sorties ».
@@ -16,12 +21,17 @@
 - Un écran de lancement à chaque ouverture : le logo et « Allez-y en train. Bourgogne-Franche-Comté » sur le fond violet, qui s'efface en fondu pendant que l'application démarre. Sur Android, l'écran de démarrage du téléphone a la même couleur : plus de flash blanc.
 
 ### Corrigé
+- Dans la page « Trajet », sans position (refusée ou jamais demandée), le choix du départ n'est plus vide sous « Ma position » : les grandes gares de la région y sont proposées, comme sur l'accueil.
 - Sur la page Lieux, la grande icône d'une carte sans photo a des traits d'une seule teinte, sans parties plus claires là où ils se croisent.
 - Dans la page « Trajet », sans gare de départ utilisable (hors de la région, par exemple), la destination ne dit plus « Les destinations arrivent… » sans fin, mais « Choisissez d’abord une gare de départ. »
 - Une fiche destination restée ouverte après minuit passe d'elle-même de « Demain » à « Aujourd'hui ».
 - Sources des données : deux licences trop longues dépassaient de leur carte et la page défilait en largeur sur le téléphone ; elles passent maintenant à la ligne.
 
 ### Modifié
+- Dans Explorer, chaque destination devient un billet : le prochain train en grand (départ, durée, arrivée), les noms de gare dessous, puis le prix estimé et « Voir la sortie » dans un talon détaché.
+- Dans Explorer, « Près de vous » montre les mêmes grandes cartes sur photo que l'onglet Lieux.
+- Dans Explorer, « Votre gare » devient un billet : le prochain train direct en grand et la destination vers laquelle il va, l'accès à la gare (à pied, à vélo ou à vol d'oiseau) et « Itinéraire » ; « Changer » est en haut à droite.
+- Sur le téléphone, les cartes de l'onglet Lieux sont plus larges (320 px au lieu de 250) : la photo et les textes se lisent mieux.
 - Sur le téléphone, plus de bouton « Carte plein écran » sur la carte d'Explorer : on baisse la feuille au doigt pour voir la carte en grand.
 - Sur la page Lieux, les cartes des lieux n'ont plus de ⓘ : le crédit de la photo est sur la page du lieu, comme dans « Près de vous ».
 - La feuille d'Explorer montre les 10 destinations les plus proches, puis « Voir plus » en ajoute 10 : elle glisse sans à-coup sur l'iPhone, et le nombre total reste affiché.

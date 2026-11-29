@@ -66,8 +66,14 @@ export function traitTranche(tranche: string, bornes: readonly number[]): string
   return TRAITS[rangTranche(tranche, bornes)] ?? 'border-map-time-4 text-map-time-4';
 }
 
-/** Le train direct qui part le plus tôt parmi les destinations : « 10:12 → Beaune ». */
-export function prochainTrainDirect(destinations: readonly Destination[]): string | null {
+/**
+ * Billet de « Votre gare » : le train direct qui part le plus tôt parmi les destinations, et celle vers
+ * laquelle il va (« 10:12 », « Beaune »). On connaît la destination, pas le terminus : « Vers », jamais
+ * « Direction » (Hardy, 26/11).
+ */
+export function prochainTrainDirect(
+  destinations: readonly Destination[],
+): { heure: string; vers: string } | null {
   let meilleur: Destination | null = null;
   for (const d of destinations) {
     if (d.prochainDepart === null) continue;
@@ -75,7 +81,36 @@ export function prochainTrainDirect(destinations: readonly Destination[]): strin
       meilleur = d;
     }
   }
-  return meilleur?.prochainDepart ? `${meilleur.prochainDepart.texte} → ${meilleur.titre}` : null;
+  return meilleur?.prochainDepart
+    ? { heure: meilleur.prochainDepart.texte, vers: meilleur.titre }
+    : null;
+}
+
+/** Case « Prochain train » de la carte de destination (D125, états C1 à C8). */
+export type BilletDestination =
+  | { etat: 'train'; depart: string; arrivee: string; dureeMin: number }
+  | { etat: 'miseAJour' }
+  | { etat: 'aucun'; texte: string };
+
+/**
+ * Le prochain train direct vers une destination : heures de départ et d'arrivée, et sa propre durée (pas la
+ * plus courte de la journée), calculée sur les secondes GTFS : un train de 23:50 à 25:10 dure 80 min.
+ * Sans train : « aujourd'hui » seulement si la date est aujourd'hui, sinon « ce jour ».
+ */
+export function billetDestination(d: DestinationAffichee, aujourdhui: boolean): BilletDestination {
+  if (d.prochainDepart && d.prochaineArrivee) {
+    return {
+      etat: 'train',
+      depart: d.prochainDepart.texte,
+      arrivee: d.prochaineArrivee.texte,
+      dureeMin: Math.round((d.prochaineArrivee.s - d.prochainDepart.s) / 60),
+    };
+  }
+  if (d.prochainPerime) return { etat: 'miseAJour' };
+  return {
+    etat: 'aucun',
+    texte: aujourdhui ? "Plus de train direct aujourd'hui" : 'Plus de train direct ce jour',
+  };
 }
 
 /** Toujours une estimation (règle 7) : « ≈ 12 € », « ≈ 12 à 18 € ». */
