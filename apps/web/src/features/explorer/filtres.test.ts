@@ -3,8 +3,8 @@ import {
   basculerCategorie,
   filtresReinitialises,
   ecrireFiltres,
-  filtresDeLUrl,
-  lienAvecDepart,
+  filtresPropresDeLUrl,
+  lienDOnglet,
   nombreFiltresLieux,
   FILTRES_PAR_DEFAUT,
   libelleDureeMax,
@@ -169,36 +169,59 @@ describe('nombreFiltresLieux', () => {
   });
 });
 
-describe('lienAvecDepart', () => {
+describe('lienDOnglet', () => {
   it('garde la gare choisie et la date', () => {
-    expect(lienAvecDepart('/lieux', url('gare=87713040&date=2026-11-18'))).toBe(
+    expect(lienDOnglet('/lieux', url('gare=87713040&date=2026-11-18'))).toBe(
       '/lieux?gare=87713040&date=2026-11-18',
     );
   });
-  it('rend à l’écran ses propres filtres', () => {
-    expect(lienAvecDepart('/', url('date=2026-11-18'), 'categories=nature&dureeMax=60')).toBe(
-      '/?date=2026-11-18&categories=nature&dureeMax=60',
+  it('les catégories et le temps de train suivent d’un onglet à l’autre (D128)', () => {
+    expect(lienDOnglet('/lieux', url('categories=enfants&dureeMax=60'))).toBe(
+      '/lieux?categories=enfants&dureeMax=60',
     );
   });
-  it('ne donne pas à un écran les filtres de celui qu’on quitte', () => {
-    expect(lienAvecDepart('/lieux', url('categories=nature&rayon=5000'))).toBe('/lieux');
+  it('la distance, « faisable » et la destination restent à Explorer', () => {
+    expect(
+      lienDOnglet(
+        '/lieux',
+        url('categories=nature&rayon=5000&faisable=1&recherche=Beaune&destination=87713545'),
+      ),
+    ).toBe('/lieux?categories=nature');
+  });
+  it('rend à Explorer ses filtres propres gardés en mémoire, avec les filtres communs actuels', () => {
+    expect(
+      lienDOnglet(
+        '/',
+        url('date=2026-11-18&categories=nature'),
+        'rayon=5000&recherche=Beaune&destination=87713545',
+      ),
+    ).toBe('/?date=2026-11-18&categories=nature&rayon=5000&recherche=Beaune&destination=87713545');
+  });
+  it('une mémoire ne ramène jamais un filtre commun retiré sur l’autre onglet', () => {
+    expect(lienDOnglet('/', url('gare=87713040'), 'categories=nature&dureeMax=60&rayon=5000')).toBe(
+      '/?gare=87713040&rayon=5000',
+    );
   });
   it('ne garde jamais une position arrivée par un ancien lien', () => {
-    expect(lienAvecDepart('/lieux', url('lat=47.3&lon=5'))).toBe('/lieux');
+    expect(lienDOnglet('/lieux', url('lat=47.3&lon=5'), 'lat=47.3&lon=5')).toBe('/lieux');
   });
 });
 
-describe('filtresDeLUrl', () => {
-  it('garde les filtres', () => {
-    expect(filtresDeLUrl(url('categories=nature&faisable=1'))).toBe('categories=nature&faisable=1');
+describe('filtresPropresDeLUrl', () => {
+  it('garde les filtres propres à Explorer', () => {
+    expect(filtresPropresDeLUrl(url('rayon=5000&faisable=1'))).toBe('rayon=5000&faisable=1');
   });
   it('garde la recherche de destination au retour sur Explorer (D070, D084)', () => {
-    expect(filtresDeLUrl(url('gare=A&recherche=Beaune&destination=87713545'))).toBe(
+    expect(filtresPropresDeLUrl(url('gare=A&recherche=Beaune&destination=87713545'))).toBe(
       'recherche=Beaune&destination=87713545',
     );
   });
-  it('écarte la gare, la date et toute position', () => {
-    expect(filtresDeLUrl(url('gare=A&date=2026-11-18&lat=47.3&lon=5'))).toBe('');
+  it('écarte les filtres communs, la gare, la date et toute position', () => {
+    expect(
+      filtresPropresDeLUrl(
+        url('gare=A&date=2026-11-18&categories=nature&dureeMax=60&lat=47.3&lon=5'),
+      ),
+    ).toBe('');
   });
 });
 
