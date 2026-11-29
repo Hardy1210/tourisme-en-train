@@ -24,6 +24,32 @@
 
 ---
 
+## 29/11/2026 — Étapes E13/E16 — Captures du pitch, gel mesuré sur l'iPhone, filtres communs, « Les incontournables » étudiés
+**Fait :**
+- #216 fusionnée par Hardy ; `main` local mis à jour
+- **#197** : `origin/main` fusionnée dans la branche (seul conflit `CHANGELOG`, la ligne du pitch repasse sous « Non publié ») ; captures de Hardy (maquettes iPhone, WebP à fond transparent, 2000 × 1500) coupées à 525 × 1081 (48 à 68 ko), affichées à 224 px sans cadre ni ombre ; vérifiées en vue iPhone 13 Pro Max ; ligne d'`A-FAIRE` retirée ; taille validée par Hardy
+- **Gel** : réponses du site en ligne mesurées depuis le poste (0,1 à 0,3 s par étape, 5 fois chacune) ; enregistreur provisoire sur le tunnel (jamais commité, adresses sans paramètres) : 105 gestes de Hardy sur l'iPhone (Chrome en privé), image en 2 à 32 ms, deux à-coups de 132 et 138 ms, aucune requête de plus de 300 ms : **non reproduit**, clos sans correction
+- **Liste des lieux les plus visités** (Hardy) : deux documents vérifiés, mémento BFC Tourisme 2025 p. 67 (trois Top 5 de 2024) et bilan 2024 de Côte-d'Or Attractivité p. 56–57 (enquête mensuelle des sites) ; les 36 chiffres sont ceux de 2024, l'ordre est juste ; les 36 lieux sont dans la base, 20 à pied d'une gare, dont 8 à Dijon (jamais sur Lieux au départ de Dijon) ; depuis Dijon, au plus 12
+- Maquette `design/maquettes/Lieux-Plus-Visites.dc.html` relue ; règle de Hardy : une rangée de plus en haut de Lieux, les rangées des gares inchangées (D129) ; étude d'impact présentée (deux PR, quatre questions)
+- **#218** (D128) : catégories et temps de train communs à Explorer et à Lieux, distance propre à Explorer ; `lienDOnglet`, tests en paires, deux parcours réécrits ; tunnel pour l'essai de Hardy
+- Réponses de Hardy à l'étude d'impact (D129) ; **#220, PR A des incontournables** : liste dans `etl/src/regles/incontournables.csv` (sans chiffres), table `lieu_incontournable` (migration `0019`), commande `pnpm etl incontournables` (36 chargés en local, 16 sans gare à pied signalés), marche à suivre dans `04` § 4.6 quinquies ; `verifier` ✅ (875), intégration ✅ (224)
+- #197 et #217 fusionnées ; conflit de `CHANGELOG` de #218 réglé (les deux lignes gardées)
+- **#218 fusionnée** ; `main` fusionnée dans #220 ; marche à suivre de la liste et relecture des lieux à deux fiches dans `A-FAIRE` § 2 (#220)
+- **#221, PR B des incontournables** (sur #220) : deuxième sorte de rangée dans `/api/lieux/rangees` (page 1, mêmes filtres et exclusions, une carte par lieu avec la gare la plus rapide, au plus `limites.incontournablesMax` = 20) ; `CarteLieuSurPhoto` avec gare et temps de train, sans ⓘ de crédit ; `BulleInfo` commun au crédit des photos et aux sources ; deux documents dans l'écran Sources ; `verifier` ✅ (877), intégration ✅ (233), parcours ✅ (62) ; écran vérifié en vue iPhone ; **10 incontournables depuis Dijon le 29/11** (Citadelle de Besançon et Paray-le-Monial : aucun train direct ce jour)
+- **#217** : deux reports dans `A-FAIRE` (« Y aller en train » sans horaires ; 43 doublons possibles relevés, à décider selon les utilisateurs, fichier `doublons-a-decider.csv` dans les Téléchargements de Hardy)
+- Évaluation de Lieux comme porte d'entrée (Explorer d'abord pour le train, Lieux pour l'envie) : bloc « Comment y aller » dans la fiche d'un lieu conseillé, « billet de sortie » proposé ; Hardy fait la conception avec Claude Design (`A-FAIRE` § 4)
+**Décisions :** D128 (dans #218), D129
+**Problèmes rencontrés :**
+- Le PDF de la Côte-d'Or (9,7 Mo, 64 pages) ne se lisait ni par le sous-agent ni par la lecture de fichiers (pas de poppler) : texte extrait avec `pdfjs-dist` installé dans le dossier temporaire
+- Les deux sources n'ont pas le même détail (5 premiers sites par catégorie pour la région, tous les sites pour la Côte-d'Or) : la Côte-d'Or est sur-représentée, d'où un sous-titre exact et un ⓘ des sources (L97)
+- Prettier : deux fichiers à reformater avant `verifier` ; capture de la page « À propos » prise d'abord sous l'écran de lancement
+**À valider par Hardy :**
+- Essai de #221 sur l'iPhone ; fusion de #219, #220, #221 dans l'ordre ; les 4 lieux à deux fiches
+**Prochaine action :**
+- Retour de Hardy sur #221, fusions, puis ordre des catégories, écran Sources, Darcy, mise en ligne groupée (`CLAUDE.md` § 9)
+**Vérifications :** `pnpm verifier` ✅ sur `main` (`a17eb4c`, 863 tests ; `432c2c0` après #218, 867), sur #220 (875, intégration 224) et sur #221 (877, intégration 233, parcours 62), sur #197 (`833974f`, 865) et sur #218 (`61dd200`, 865) ; parcours des onglets et des filtres ✅ (86) ; parcours de #197 sur GitHub : seuls `explorer.e2e.ts:128` et `:145` en échec, instables connus
+**Commit :** sauvegarde dans une PR de contexte
+
 ## 28/11/2026 — Étapes E16/E13 — Reprise, secours redit, captures du pitch, gel de l'app évalué
 **Fait :**
 - Reprise faite d'abord sur un `main` local en retard (`0c638c8`, sans #214, #215 ni #216) : le profil « démo » d'E16 a été reproposé alors qu'il était reporté ; vu par Hardy, état réel relu ensuite sur `origin/main` et #216 (L96)
