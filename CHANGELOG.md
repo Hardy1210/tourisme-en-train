@@ -7,6 +7,9 @@
 
 ## [Non publié]
 
+### Ajouté
+- La page « L'âme du produit » (Infos → À propos) présente l'application en 3 étapes avec leurs captures, dit pour qui elle est faite et ce qu'elle change.
+
 ## [0.6.0] — 27/11/2026
 
 ### Ajouté
