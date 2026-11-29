@@ -104,3 +104,4 @@
 | 27/11/2026 | 2.08 | § 1 : soutenance sur le site en ligne, démo locale reportée (D126) ; § 8 : E16 ⏸ ; § 9 : présentation (écran de l'iPhone en visio) |
 | 27/11/2026 | 2.09 | § 9 : scénario de la démo mobile (#215, D127), parcours complet sur l'iPhone ensuite, serveurs d'essai arrêtés |
 | 28/11/2026 | 2.10 | § 9 : gel de l'app vu par Hardy (suspects mesurés, enregistreur sur l'iPhone ensuite), captures de #197 prises par Hardy, reprise depuis `origin/main` (L96) |
+| 29/11/2026 | 2.11 | § 8 : E13 (pitch dans #197 avec les captures de Hardy) ; § 9 : incontournables (D129, 4 réponses avant le code), filtres communs (#218, D128), gel non reproduit et clos, copie `../tourisme-pitch`, lecture d'un PDF lourd ; le soir : #218 fusionnée, incontournables construits (#220, #221), essai sur l'iPhone, ordre des fusions |
