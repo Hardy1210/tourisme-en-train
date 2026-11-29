@@ -113,6 +113,7 @@
   },
   "journee": { "arriveeMaxAller": "12:00", "dureeVisiteMin": 180 },
   "lieux": {
+    "ordreCategories": ["patrimoine", "nature", "culture", "enfants", "parcs"],
     "descriptionMaxCaracteres": 2000,
     "descriptionsAvantWikipedia": ["datatourisme"],
     "enLongueurOsm": ["waterway=canal"],

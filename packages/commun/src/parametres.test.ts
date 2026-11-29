@@ -23,6 +23,30 @@ describe('schéma de config/parametres.json', () => {
     expect(schemaParametres.safeParse({ ...p, rayon: {} }).success).toBe(false);
   });
 
+  it('ordre des catégories (D130) : accepte les 5, dans un autre ordre', () => {
+    const p = copie();
+    p.lieux.ordreCategories = ['parcs', 'enfants', 'culture', 'nature', 'patrimoine'];
+    expect(schemaParametres.safeParse(p).success).toBe(true);
+  });
+
+  it('ordre des catégories : refuse une catégorie oubliée', () => {
+    const p = copie();
+    p.lieux.ordreCategories = ['patrimoine', 'nature', 'culture', 'enfants'];
+    expect(schemaParametres.safeParse(p).success).toBe(false);
+  });
+
+  it('ordre des catégories : refuse une catégorie en double, même avec 5 éléments', () => {
+    const p = copie();
+    p.lieux.ordreCategories = ['patrimoine', 'patrimoine', 'culture', 'enfants', 'parcs'];
+    expect(schemaParametres.safeParse(p).success).toBe(false);
+  });
+
+  it('ordre des catégories : refuse une catégorie inconnue', () => {
+    const p = copie();
+    p.lieux.ordreCategories = ['patrimoine', 'nature', 'culture', 'enfants', 'plage'];
+    expect(schemaParametres.safeParse(p).success).toBe(false);
+  });
+
   it('accepte un facteur CO₂ à null (pas encore relevé)', () => {
     const p = copie();
     p.impact.facteursCo2GParKm.TER = null as unknown as number;

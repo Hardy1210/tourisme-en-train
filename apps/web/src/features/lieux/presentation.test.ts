@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { parametres } from '@/config/parametres';
 import {
   grouperParCategorie,
   libelleCategorieDetaillee,
@@ -14,8 +15,23 @@ describe('grouperParCategorie', () => {
       { nom: 'b', categorie: 'enfants' as const },
       { nom: 'c', categorie: 'culture' as const },
     ]);
-    expect(groupes.map((g) => g.categorie)).toEqual(['enfants', 'culture']);
-    expect(groupes[1]?.lieux.map((l) => l.nom)).toEqual(['a', 'c']);
+    expect(groupes.find((g) => g.categorie === 'culture')?.lieux.map((l) => l.nom)).toEqual([
+      'a',
+      'c',
+    ]);
+  });
+  it('range les groupes dans l’ordre d’affichage du réglage, pas dans l’ordre des lieux (D130)', () => {
+    const groupes = grouperParCategorie([
+      { nom: 'a', categorie: 'parcs' as const },
+      { nom: 'b', categorie: 'enfants' as const },
+      { nom: 'c', categorie: 'patrimoine' as const },
+    ]);
+    expect(groupes.map((g) => g.categorie)).toEqual(
+      parametres.lieux.ordreCategories.filter((c) =>
+        ['parcs', 'enfants', 'patrimoine'].includes(c),
+      ),
+    );
+    expect(groupes.map((g) => g.categorie)).toEqual(['patrimoine', 'enfants', 'parcs']);
   });
   it('n’a aucun groupe vide', () => {
     expect(grouperParCategorie([])).toEqual([]);
