@@ -130,36 +130,34 @@ export function nombreFiltresLieux(filtres: Filtres, dateDuJour?: string): numbe
   );
 }
 
-const CLES_FILTRES = [
-  'categories',
-  'rayon',
-  'dureeMax',
-  'faisable',
-  'recherche',
-  'destination',
-] as const;
+/** Communs à Explorer et à Lieux : ils suivent d'un onglet à l'autre (D128). */
+const CLES_COMMUNES = ['gare', 'date', 'categories', 'dureeMax'] as const;
+/** Propres à Explorer (la distance autour de soi n'a pas de sens sur Lieux) : retrouvés en mémoire (D070). */
+const CLES_PROPRES = ['rayon', 'faisable', 'recherche', 'destination'] as const;
 
-/** Les filtres d'une adresse, et rien d'autre : jamais de position (D058). */
-export const filtresDeLUrl = (url: URLSearchParams): string => {
-  const filtres = new URLSearchParams();
-  for (const cle of CLES_FILTRES) {
+function garder(url: URLSearchParams, cles: readonly string[], dans = new URLSearchParams()) {
+  for (const cle of cles) {
     const valeur = url.get(cle);
-    if (valeur !== null) filtres.set(cle, valeur);
+    if (valeur !== null) dans.set(cle, valeur);
   }
-  return filtres.toString();
-};
+  return dans;
+}
+
+/** Les filtres propres à l'écran d'une adresse, et rien d'autre : jamais de position (D058). */
+export const filtresPropresDeLUrl = (url: URLSearchParams): string =>
+  garder(url, CLES_PROPRES).toString();
 
 /**
- * Lien d'un onglet : la gare choisie et la date suivent d'un écran à l'autre, et l'écran retrouve ses
- * propres filtres (`filtresDeLEcran`), sans ceux de l'écran qu'on quitte (D070).
+ * Lien d'un onglet : la gare, la date, les catégories et le temps de train suivent d'un écran à l'autre
+ * (D128) ; l'écran retrouve ses filtres propres gardés en mémoire (`filtresPropres`, D070), jamais ceux
+ * de l'écran qu'on quitte. Une mémoire ne ramène jamais un filtre commun : il vient toujours de l'écran actuel.
  */
-export function lienAvecDepart(chemin: string, url: URLSearchParams, filtresDeLEcran = ''): string {
-  const suite = new URLSearchParams();
-  for (const cle of ['gare', 'date']) {
-    const valeur = url.get(cle);
-    if (valeur !== null) suite.set(cle, valeur);
-  }
-  for (const [cle, valeur] of new URLSearchParams(filtresDeLEcran)) suite.set(cle, valeur);
+export function lienDOnglet(chemin: string, url: URLSearchParams, filtresPropres = ''): string {
+  const suite = garder(
+    new URLSearchParams(filtresPropres),
+    CLES_PROPRES,
+    garder(url, CLES_COMMUNES),
+  );
   const texte = suite.toString();
   return texte ? `${chemin}?${texte}` : chemin;
 }

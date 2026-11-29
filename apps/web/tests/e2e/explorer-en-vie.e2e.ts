@@ -125,7 +125,8 @@ test('retour avec une autre date : les trains de cette date sont demandés', asy
   await requete;
 });
 
-test('un filtre choisi sur Explorer est encore là au retour, sans aucun appel', async ({
+// D128 : les catégories et le temps de train sont communs aux deux onglets ; la distance reste à Explorer.
+test('un filtre choisi sur Explorer suit sur Lieux, et est encore là au retour, sans aucun appel', async ({
   page,
 }) => {
   await page.goto(ECRAN);
@@ -137,7 +138,11 @@ test('un filtre choisi sur Explorer est encore là au retour, sans aucun appel',
   const appels = appelsExplorer(page);
 
   await allerSurLieux(page);
-  await expect(page).not.toHaveURL(/categories=/);
+  await expect(page).toHaveURL(/\/lieux\?.*categories=enfants/);
+  await expect(categories.getByRole('button', { name: 'Enfants' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await onglet(page, 'Explorer').click();
 
   await expect(page).toHaveURL(/categories=enfants/);
@@ -148,12 +153,13 @@ test('un filtre choisi sur Explorer est encore là au retour, sans aucun appel',
   expect(appels).toEqual([]);
 });
 
-test('un filtre de Lieux est encore là au retour, sans toucher à ceux d’Explorer', async ({
+test('un filtre changé sur Lieux suit sur Explorer, qui garde sa distance ; Lieux ne la reçoit jamais', async ({
   page,
 }) => {
-  await page.goto(ECRAN);
+  await page.goto(`${ECRAN}&rayon=5000`);
   await expect(sorties(page).first()).toBeVisible();
   await allerSurLieux(page);
+  await expect(page).not.toHaveURL(/rayon=/);
   await page
     .getByRole('group', { name: 'Catégories' })
     .getByRole('button', { name: 'Nature' })
@@ -161,11 +167,11 @@ test('un filtre de Lieux est encore là au retour, sans toucher à ceux d’Expl
   await expect(page).toHaveURL(/\/lieux\?.*categories=nature/);
 
   await onglet(page, 'Explorer').click();
-  await expect(sorties(page).first()).toBeVisible();
-  await expect(page).not.toHaveURL(/categories=/);
-
-  await onglet(page, 'Lieux').click();
-  await expect(page).toHaveURL(/\/lieux\?.*categories=nature/);
+  await expect(page).toHaveURL(/categories=nature/);
+  await expect(page).toHaveURL(/rayon=5000/);
+  await expect(
+    page.getByRole('group', { name: 'Catégories' }).getByRole('button', { name: 'Nature' }),
+  ).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('un filtre changé au retour est bien demandé', async ({ page }) => {
