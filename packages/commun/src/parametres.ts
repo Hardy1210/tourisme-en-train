@@ -268,6 +268,8 @@ export const schemaParametres = z
       lieuxParRangee: z.number().int().positive(),
       /** Onglet Lieux en rangées : rangées par « Voir plus ». */
       rangeesParPage: z.number().int().positive(),
+      /** « Les incontournables » en tête de l'onglet Lieux (D129) : lieux montrés au plus (une longue rangée fige Safari, D122). */
+      incontournablesMax: z.number().int().positive(),
       /** Fiche destination, onglet Lieux : lieux montrés par catégorie avant « Voir les N autres ». */
       lieuxParCategorie: z.number().int().positive(),
       destinations: z.number().int().positive(),

@@ -93,8 +93,8 @@ export const schemaParametresLieuxAccessibles = z.object({
 });
 
 /**
- * Une rangée de l'onglet Lieux (D121, docs/05-api.md § 3.6 ter). Une seule sorte pour l'instant : les lieux
- * à pied d'une gare d'arrivée. Une autre sorte s'ajoutera comme une nouvelle variante de l'union (`type`).
+ * Une rangée de l'onglet Lieux (D121, docs/05-api.md § 3.6 ter) : les lieux à pied d'une gare d'arrivée.
+ * Chaque autre sorte est une variante de l'union (`type`) : « Les incontournables » (D129).
  */
 export const schemaRangeeGare = z.object({
   type: z.literal('gare'),
@@ -106,7 +106,27 @@ export const schemaRangeeGare = z.object({
   lieux: z.array(schemaLieuResume),
 });
 
-export const schemaRangee = z.discriminatedUnion('type', [schemaRangeeGare]);
+/** Un lieu des incontournables : il dit sa gare d'arrivée et son temps de train (lieux de plusieurs gares). */
+export const schemaLieuIncontournable = schemaLieuResume.extend({
+  gare: z.object({ uic: z.string(), nom: z.string() }),
+  dureeTrainMin: z.number().int(),
+});
+
+/**
+ * « Les incontournables » (D129) : en tête de la première page seulement, les lieux de la liste de Hardy
+ * (fréquentation 2024) atteignables avec ces filtres, dans l'ordre de la liste ; absente s'il n'en reste aucun.
+ */
+export const schemaRangeeIncontournables = z.object({
+  type: z.literal('incontournables'),
+  lieux: z.array(schemaLieuIncontournable).min(1),
+  /** Documents de la fréquentation (config/sources.json), pour le ⓘ de la rangée. */
+  sources: z.array(z.object({ nom: z.string(), producteur: z.string(), url: z.string() })),
+});
+
+export const schemaRangee = z.discriminatedUnion('type', [
+  schemaRangeeIncontournables,
+  schemaRangeeGare,
+]);
 
 /** GET /api/lieux/rangees : mêmes paramètres que /api/lieux, `page` compte des rangées. */
 export const schemaReponseRangeesLieux = z.object({
@@ -169,6 +189,7 @@ export type Photo = z.infer<typeof schemaPhoto>;
 export type ReponseAutour = z.infer<typeof schemaReponseAutour>;
 export type ParametresLieuxAccessibles = z.infer<typeof schemaParametresLieuxAccessibles>;
 export type Rangee = z.infer<typeof schemaRangee>;
+export type LieuIncontournable = z.infer<typeof schemaLieuIncontournable>;
 export type ReponseRangeesLieux = z.infer<typeof schemaReponseRangeesLieux>;
 
 /**

@@ -8,6 +8,7 @@
 ## [Non publié]
 
 ### Ajouté
+- En haut de l'onglet Lieux, « Les incontournables » : les lieux les plus visités de la région en 2024 (BFC Tourisme, Côte-d'Or Attractivité) qu'on peut atteindre en train direct depuis sa gare, dans l'ordre de fréquentation, avec leur gare et leur temps de train. Un ⓘ donne les sources ; les catégories et le temps de train choisis s'appliquent aussi.
 - La page « L'âme du produit » (Infos → À propos) présente l'application en 3 étapes avec leurs captures, dit pour qui elle est faite et ce qu'elle change.
 
 ### Modifié

@@ -3,7 +3,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { parametres } from '@/config/parametres';
-import { schemaReponseRangeesLieux } from '@/features/lieux/schemas';
+import { schemaReponseRangeesLieux, type Rangee } from '@/features/lieux/schemas';
 
 import { appeler, erreurDe, type Route } from './outils-api';
 
@@ -17,10 +17,15 @@ const PORTE_NEUVE = 'EX000023';
 const HIVER = '2026-11-18';
 const ETE = '2026-07-15';
 
+const estGare = (r: Rangee): r is Extract<Rangee, { type: 'gare' }> => r.type === 'gare';
+
+/** L'échantillon n'a pas d'incontournables (D129, testés à part) : seulement des rangées de gare ici. */
 async function lire(gare: string, suite = '', date = HIVER) {
   const reponse = await appeler(route, `/api/lieux/rangees?gare=${gare}&date=${date}${suite}`);
   expect(reponse.statut).toBe(200);
-  return schemaReponseRangeesLieux.parse(reponse.corps);
+  const corps = schemaReponseRangeesLieux.parse(reponse.corps);
+  expect(corps.rangees.every(estGare)).toBe(true);
+  return { ...corps, rangees: corps.rangees.filter(estGare) };
 }
 type Reponse = Awaited<ReturnType<typeof lire>>;
 const cle = (identifiant: string) => `echantillon-${identifiant}`;
@@ -57,9 +62,10 @@ describe('/api/lieux/rangees', () => {
   it('une rangée par gare, avec un cache d’une heure', async () => {
     const reponse = await appeler(route, `/api/lieux/rangees?gare=${DIJON}&date=${HIVER}`);
     expect(reponse.cache).toBe('public, max-age=3600');
-    const { rangees } = schemaReponseRangeesLieux.parse(reponse.corps);
+    const toutes = schemaReponseRangeesLieux.parse(reponse.corps).rangees;
+    expect(toutes.every((r) => r.type === 'gare')).toBe(true);
+    const rangees = toutes.filter(estGare);
     expect(rangees.length).toBeGreaterThan(1);
-    expect(rangees.every((r) => r.type === 'gare')).toBe(true);
     expect(new Set(rangees.map((r) => r.gare.uic)).size).toBe(rangees.length);
     expect(rangees.find((r) => r.gare.uic === BEAUNE)).toMatchObject({
       gare: { uic: BEAUNE, nom: 'Beaune' },

@@ -95,6 +95,56 @@ test.describe('position acceptée', () => {
     await expect(cartes(page)).toHaveCount(nombreInitial);
   });
 
+  // D129 : l'échantillon n'a pas de rangs ; la réponse de la route reçoit en tête une rangée construite
+  // depuis sa première rangée de gare (données d'exemple), pour tester l'écran seul.
+  test('« Les incontournables » en tête : gare et temps de train sur chaque carte, ⓘ des sources', async ({
+    page,
+  }) => {
+    let gareAttendue = '';
+    await page.route('**/api/lieux/rangees?*', async (requete) => {
+      const reponse = await requete.fetch();
+      type Gare = {
+        type: 'gare';
+        gare: { uic: string; nom: string };
+        dureeTrainMin: number;
+        lieux: object[];
+      };
+      const corps = (await reponse.json()) as { rangees: Gare[] };
+      const premiere = corps.rangees[0]!;
+      gareAttendue = premiere.gare.nom;
+      const enTete = {
+        type: 'incontournables',
+        lieux: premiere.lieux
+          .slice(0, 1)
+          .map((l) => ({ ...l, gare: premiere.gare, dureeTrainMin: premiere.dureeTrainMin })),
+        sources: [
+          { nom: 'Exemple', producteur: 'BFC Tourisme — exemple', url: 'https://example.org/bfc' },
+          { nom: 'Exemple', producteur: "Côte-d'Or — exemple", url: 'https://example.org/cotedor' },
+        ],
+      };
+      await requete.fulfill({ json: { ...corps, rangees: [enTete, ...corps.rangees] } });
+    });
+    await page.goto(ECRAN);
+    const incontournables = page.getByRole('region', { name: 'Les incontournables' });
+    await expect(incontournables).toBeVisible();
+    const titre = page.getByRole('heading', { name: 'Lieux à visiter' });
+    const [haut, bas] = await Promise.all([incontournables.boundingBox(), titre.boundingBox()]);
+    expect(haut!.y).toBeLessThan(bas!.y);
+
+    const carte = incontournables.getByRole('listitem').first();
+    await expect(carte).toContainText(gareAttendue);
+    await expect(carte).toContainText(/\d+ min|\d+ h/);
+    await expect(carte.getByRole('button', { name: 'Crédit de la photo' })).toHaveCount(0);
+
+    await incontournables.getByRole('button', { name: 'Sources de cette liste' }).click();
+    const bulle = page.getByRole('dialog').filter({ hasText: 'Palmarès 2024' });
+    await expect(bulle.getByRole('link', { name: 'BFC Tourisme — exemple' })).toBeVisible();
+    await expect(bulle.getByRole('link', { name: 'Toutes les sources' })).toHaveAttribute(
+      'href',
+      '/sources',
+    );
+  });
+
   test('sans résultat : un message et « Tout afficher » rétablit la liste', async ({ page }) => {
     await page.route('**/api/lieux/rangees?*categories=*', (requete) =>
       requete.fulfill({ json: { rangees: [], total: 0, totalRangees: 0, pageSuivante: null } }),

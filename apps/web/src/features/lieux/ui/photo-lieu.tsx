@@ -4,9 +4,8 @@
 // se pose par-dessus en fondu si elle arrive avant `photos.delaiMaxMs`, sinon l'icône reste. Jamais de
 // carré vide qui attend. Le fondu suit `prefers-reduced-motion` (durées des jetons, globals.css).
 import type { Categorie } from '@tourisme/commun';
-import { Info } from 'lucide-react';
-import { Popover } from 'radix-ui';
 import { useEffect, useReducer, useRef } from 'react';
+import { BulleInfo } from '@/components/ui/bulle-info';
 import { parametres } from '@/config/parametres';
 import { cn } from '@/lib/classes';
 import { etatSuivant, NOMS_SOURCES_PHOTO, texteCredit } from '../photo';
@@ -137,8 +136,7 @@ export function LigneCreditPhoto({ photo, className }: { photo: Photo; className
 }
 
 /**
- * ⓘ des petites cartes : zone de toucher de 44 px, pastille lisible sur une photo claire comme sombre
- * (fond de surface presque opaque, contour), dans les deux thèmes. Jamais dans un lien : c'est un frère du
+ * ⓘ du crédit d'une photo (D103) : la bulle commune `BulleInfo`. Jamais dans un lien : c'est un frère du
  * lien de la carte, posé sur la photo.
  */
 export function BoutonCreditPhoto({
@@ -155,37 +153,14 @@ export function BoutonCreditPhoto({
   surPhoto?: boolean;
 }) {
   return (
-    <Popover.Root>
-      <Popover.Trigger asChild>
-        <button
-          type="button"
-          aria-label="Crédit de la photo"
-          title={texteCredit(photo)}
-          className={cn('flex size-11 items-center justify-center rounded-pill', className)}
-        >
-          <span
-            className={cn(
-              'flex items-center justify-center rounded-pill',
-              surPhoto
-                ? 'size-8 bg-sur-photo-bouton text-sur-photo-texte'
-                : 'size-6 bg-surface/90 text-foreground shadow-xs ring-1 ring-border',
-            )}
-          >
-            <Info aria-hidden="true" className={surPhoto ? 'size-4.5' : 'size-4'} />
-          </span>
-        </button>
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content
-          side={surPhoto ? 'bottom' : 'top'}
-          align={alignement}
-          sideOffset={2}
-          collisionPadding={16}
-          className="z-toast max-w-72 rounded-lg bg-surface-raised px-3 py-2 text-foreground shadow-float ring-1 ring-border"
-        >
-          <LigneCreditPhoto photo={photo} />
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
+    <BulleInfo
+      libelle="Crédit de la photo"
+      titre={texteCredit(photo)}
+      className={className}
+      alignement={alignement}
+      surPhoto={surPhoto}
+    >
+      <LigneCreditPhoto photo={photo} />
+    </BulleInfo>
   );
 }
