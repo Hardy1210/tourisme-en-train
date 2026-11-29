@@ -12,14 +12,19 @@ import { useRangeesLieux } from '../hooks';
 import type { ContexteTrajet } from '../liens';
 import type { Rangee } from '../schemas';
 import { RangeeGare } from './rangee-gare';
+import { RangeeIncontournables } from './rangee-incontournables';
 
 /** Le dessin de chaque sorte de rangée (D121) : une nouvelle sorte ajoute son cas ici. */
 function UneRangee({ rangee, trajet }: { rangee: Rangee; trajet: ContexteTrajet }) {
   switch (rangee.type) {
+    case 'incontournables':
+      return <RangeeIncontournables rangee={rangee} trajet={trajet} />;
     case 'gare':
       return <RangeeGare rangee={rangee} trajet={trajet} />;
   }
 }
+
+const estRangeeGare = (r: Rangee): r is Extract<Rangee, { type: 'gare' }> => r.type === 'gare';
 
 type Proprietes = {
   gare: { uic: string; nom: string };
@@ -30,7 +35,10 @@ type Proprietes = {
   surToutAfficher: () => void;
 };
 
-/** Onglet Lieux (D056, D121) : le titre et le nombre de lieux, puis une rangée par gare d'arrivée. */
+/**
+ * Onglet Lieux (D056, D121) : « Les incontournables » s'il en reste (D129, maquette Lieux-Plus-Visites), puis
+ * le titre et le nombre de lieux, puis une rangée par gare d'arrivée.
+ */
 export function RangeesLieux({
   gare,
   date,
@@ -40,13 +48,24 @@ export function RangeesLieux({
   surToutAfficher,
 }: Proprietes) {
   const requete = useRangeesLieux({ gare: gare.uic, date, categories, dureeMax });
-  const rangees = requete.data?.pages.flatMap((page) => page.rangees);
+  const toutes = requete.data?.pages.flatMap((page) => page.rangees);
+  const incontournables = toutes?.find((r) => r.type === 'incontournables');
+  const rangees = toutes?.filter(estRangeeGare);
+  const enAttente = requete.isPlaceholderData;
   const total = requete.data?.pages[0]?.total;
   const dateHorsHoraires = requete.error instanceof ErreurClient && requete.error.statut === 400;
   const trajet = { depuis: gare.uic, date };
 
   return (
     <div className="flex flex-1 flex-col lg:h-full lg:overflow-y-auto">
+      {incontournables && (
+        <div
+          aria-busy={enAttente}
+          className={cn('pt-1 pb-8 transition-opacity lg:pt-8', enAttente && 'opacity-60')}
+        >
+          <UneRangee rangee={incontournables} trajet={trajet} />
+        </div>
+      )}
       <div className="flex flex-col gap-0.5 px-4 pt-1 pb-5 text-hero-foreground lg:gap-1 lg:px-8 lg:pt-8 lg:pb-6">
         <h1 className="font-display text-3xl leading-tight font-bold">Lieux à visiter</h1>
         <p aria-live="polite" className="text-md text-hero-muted">
@@ -100,11 +119,8 @@ export function RangeesLieux({
 
         {rangees !== undefined && rangees.length > 0 && (
           <div
-            aria-busy={requete.isPlaceholderData}
-            className={cn(
-              'flex flex-col gap-6 transition-opacity',
-              requete.isPlaceholderData && 'opacity-60',
-            )}
+            aria-busy={enAttente}
+            className={cn('flex flex-col gap-6 transition-opacity', enAttente && 'opacity-60')}
           >
             {rangees.map((rangee) => (
               <UneRangee

@@ -1,6 +1,6 @@
 # 05 — API de l'application
 
-> **Version** 1.33 · **Date** 26/11/2026
+> **Version** 1.34 · **Date** 29/11/2026
 > **Dépend de :** `00-vision.md`, `03-base-de-donnees.md`, `04-traitement-donnees.md`, `GLOSSAIRE.md`
 > **Utilisé par :** `06-interface.md`, `07-contrat-infra.md` (route de santé), fiches E08, E09, E11, E12
 > **Document de référence pour :** le contrat de chaque route (paramètres, réponse, erreurs, cache).
@@ -182,13 +182,20 @@ Onglet Lieux en rangées (D121) ; elle remplace `GET /api/lieux` (D056, retirée
 | `page` | entier à partir de 1, compte des **rangées** | 1 |
 ```ts
 {
-  rangees: Array<{
-    type: 'gare';                         // seule sorte pour l'instant ; d'autres viendront (D121)
-    gare: { uic: string; nom: string };   // gare d'arrivée ; « Voir tout » ouvre sa fiche destination
-    dureeTrainMin: number;
-    total: number;                        // lieux à pied de cette gare, filtres compris
-    lieux: LieuResume[];                  // au plus `limites.lieuxParRangee`
-  }>;
+  rangees: Array<
+    | {
+        type: 'incontournables';          // en tête de la page 1 seulement, absente s'il n'en reste aucun (D129)
+        lieux: Array<LieuResume & { gare: { uic: string; nom: string }; dureeTrainMin: number }>;
+        sources: Array<{ nom: string; producteur: string; url: string }>;  // ⓘ (config/sources.json)
+      }
+    | {
+        type: 'gare';
+        gare: { uic: string; nom: string };   // gare d'arrivée ; « Voir tout » ouvre sa fiche destination
+        dureeTrainMin: number;
+        total: number;                        // lieux à pied de cette gare, filtres compris
+        lieux: LieuResume[];                  // au plus `limites.lieuxParRangee`
+      }
+  >;
   total: number;          // lieux distincts, toutes rangées confondues (le nombre du titre)
   totalRangees: number;
   pageSuivante: number | null;
@@ -196,6 +203,7 @@ Onglet Lieux en rangées (D121) ; elle remplace `GET /api/lieux` (D056, retirée
 ```
 - **Rangées :** une par gare d'arrivée qui a au moins un lieu avec ces filtres ; celles qui ont au moins un lieu avec photo d'abord (D104, `photos.enPremier`), puis la plus courte en train, puis le nom de la gare. `limites.rangeesParPage` rangées par page ; page au-delà de la fin : `rangees` vide, totaux conservés.
 - **Dans une rangée :** les lieux avec une photo d'abord (D104, `photos.enPremier`), puis la marche la plus courte, puis la clé. Un lieu à pied de deux gares est dans les deux rangées, comme sur leurs fiches ; `total` (du titre) le compte une fois.
+- **« Les incontournables » (D129) :** les lieux de `lieu_incontournable` parmi les mêmes lieux que les rangées (mêmes filtres, mêmes exclusions : `lieuxDesGaresAtteintes`), dans l'ordre de la liste (`rang`), au plus `limites.incontournablesMax` ; un lieu à pied de deux gares n'y est qu'une fois, avec la gare la plus rapide (train + marche) ; hors pagination (`page`, `totalRangees` et `total` ne la comptent pas) ; `sources` : les documents `frequentation_bfc` et `frequentation_cotedor`.
 - **Lieux écartés :** à pied de la gare de départ, ou à côté d'une gare de la même commune ; aires de jeux sans nom propre, seulement dans cette route (`lieux.ongletLieux`, D057). Une fiche de ville n'est listée dans aucune route (`lieu.fiche_ville`), mais `/api/lieux/[cle]` l'ouvre. `distanceM` et `dureeMarcheMin` : depuis la gare d'arrivée (`lieu_gare`).
 - `404` si la gare est inconnue, `400` pour un paramètre invalide. Cache : `public, max-age=3600`.
 
@@ -369,3 +377,4 @@ Aucune route : le lien partagé est l'URL de la page, qui contient déjà les fi
 | 25/11/2026 | 1.31 | § 2 et § 3.6 ter : `GET /api/lieux/rangees` (onglet Lieux en rangées par gare, celles qui ont une photo d'abord) — D121 |
 | 25/11/2026 | 1.32 | § 2 et § 3.6 bis : `GET /api/lieux` retirée (plus aucun écran ne l'appelle) ; § 3.6 ter reprend ses paramètres et ses lieux écartés — D121 |
 | 26/11/2026 | 1.33 | § 3.7 : `creditDescription`, texte choisi parmi les descriptions ajoutées — D123 |
+| 29/11/2026 | 1.34 | § 3.6 ter : rangée « Les incontournables » en tête de la page 1 — D129 |
