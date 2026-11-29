@@ -7,6 +7,9 @@
 
 ## [Non publié]
 
+### Modifié
+- Les catégories et le temps de train choisis sur Explorer sont déjà choisis en arrivant sur l'onglet Lieux, et l'inverse. La distance autour de vous reste propre à Explorer : Lieux montre toujours les lieux à pied des gares.
+
 ## [0.6.0] — 27/11/2026
 
 ### Ajouté
