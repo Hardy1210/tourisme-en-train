@@ -123,6 +123,32 @@
       "affichee": true
     },
     {
+      "code": "frequentation_bfc",
+      "nom": "Fréquentation 2024 des sites de la région (Top 5 par catégorie)",
+      "producteur": "BFC Tourisme — Mémento du tourisme 2025, p. 67",
+      "groupe": "lieux",
+      "mode": "local",
+      "page": "https://pros.bourgognefranchecomte.com/uploads/2025/07/memento_2025-patrimoineindd.pdf",
+      "telechargement": null,
+      "licence": "Non précisée : seul l'ordre est repris, source citée",
+      "attribution": "BFC Tourisme — fréquentation 2024 des sites (Mémento du tourisme 2025)",
+      "verifie": true,
+      "affichee": false
+    },
+    {
+      "code": "frequentation_cotedor",
+      "nom": "Fréquentation 2024 des sites et monuments de Côte-d'Or",
+      "producteur": "Côte-d'Or Attractivité — Bilan statistique 2024, p. 56–57",
+      "groupe": "lieux",
+      "mode": "local",
+      "page": "https://www.cotedor-attractivite.com/sites/default/files/Bilan-Stat-2024-BD.pdf",
+      "telechargement": null,
+      "licence": "Non précisée : seul l'ordre est repris, source citée",
+      "attribution": "Côte-d'Or Attractivité — enquête de fréquentation 2024 des sites",
+      "verifie": true,
+      "affichee": false
+    },
+    {
       "code": "osm",
       "nom": "OpenStreetMap",
       "producteur": "Contributeurs OpenStreetMap",

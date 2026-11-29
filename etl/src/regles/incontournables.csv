@@ -1,0 +1,43 @@
+# « Les incontournables » de la page Lieux (D129, docs/04-traitement-donnees.md § 4.6 quinquies) : la liste de Hardy,
+# du lieu le plus visité au moins visité en 2024. Modifiable sans code ; relu par `pnpm etl incontournables`.
+# rang : 1 = le plus visité, chaque rang une seule fois. cle : la fin de l'adresse de la fiche (/lieux/<cle>).
+# nom et ville servent seulement à relire. source : le document qui donne la fréquentation, par son code de
+# config/sources.json. Aucun chiffre de fréquentation ici : les documents ne donnent pas de licence (seul l'ordre sert).
+# Un lieu sans gare à pied reste dans la liste : il n'apparaît pas aujourd'hui, et apparaîtra s'il devient accessible.
+rang;cle;nom;ville;source
+1;datatourisme-4489aaa6-fae1-309c-9f7d-4ab681dabe27;Basilique Sainte-Marie-Madeleine;Vézelay;frequentation_bfc
+2;datatourisme-4bd4b49b-e95d-3ec8-b970-dea1f7abb39c;Hôtel-Dieu – Hospices de Beaune;Beaune;frequentation_bfc
+3;datatourisme-c5146bb7-5a6a-32d5-9df3-6dcaf0001d5d;Cascades du Hérisson;Ménétrux-en-Joux;frequentation_bfc
+4;datatourisme-7ebb36da-8ce7-355d-a423-e69e164e4d11;Citadelle;Besançon;frequentation_bfc
+5;datatourisme-6d6d05b3-1b6d-3008-9303-4070bf1641c0;Chantier médiéval de Guédelon;Treigny;frequentation_bfc
+6;datatourisme-a7fc110a-dc58-3ee5-bc2e-73bb8567d4b9;Musée des Beaux-Arts;Dijon;frequentation_bfc
+7;datatourisme-b4f20d9c-b332-39bd-b45a-e3b4f7e3460f;Basilique du Sacré-Cœur;Paray-le-Monial;frequentation_bfc
+8;datatourisme-59359404-7f95-37a5-98f6-f0c57409e3aa;Espace Sainte-Bernadette (Sanctuaire de Bernadette Soubirous);Nevers;frequentation_bfc
+9;datatourisme-794321e3-8977-3da3-8b2e-3b2657b0cbba;Cathédrale Saint-Étienne;Sens;frequentation_bfc
+10;datatourisme-42294123-ba47-3dd6-aad6-64d6f79525c3;Grand site de Solutré;Solutré-Pouilly;frequentation_bfc
+11;datatourisme-9c791eb9-4532-341d-b37f-2c23f731ec32;Source du Lison;Nans-sous-Sainte-Anne;frequentation_bfc
+12;datatourisme-ea8e0e5a-3bcd-3e86-abe7-98a9eed0bf80;Saline royale;Arc-et-Senans;frequentation_bfc
+13;datatourisme-61b03bb0-3d04-30ab-bf49-144944d8cc41;Jardin de l'Arquebuse;Dijon;frequentation_cotedor
+14;datatourisme-38490dc4-ff4d-379e-8e32-2357762369d5;Abbaye de Cluny;Cluny;frequentation_bfc
+15;datatourisme-0bb0c73f-af43-34aa-857e-8a647684ca01;Musée François Rude;Dijon;frequentation_cotedor
+16;datatourisme-d28f5ae9-a15b-302e-925a-e51809cc68d6;Cité internationale de la gastronomie et du vin;Dijon;frequentation_cotedor
+17;datatourisme-6e480171-7190-3d04-966b-23c087516695;Mont d'Or;Métabief;frequentation_bfc
+18;datatourisme-343c5475-ab72-353f-8ae9-ea3ea0f5260e;Les Anis de Flavigny (Fabrique des Anis de Flavigny);Flavigny-sur-Ozerain;frequentation_cotedor
+19;datatourisme-831af875-4579-31fe-9f72-c4a07dd7d37d;MuséoParc Alésia;Alise-Sainte-Reine;frequentation_cotedor
+20;datatourisme-81e274f7-a44e-39d8-8bb1-04b92379d4b3;Source du Doubs;Mouthe;frequentation_bfc
+21;datatourisme-068748e1-f841-325a-8b10-c3b57dc07cca;Abbaye de Fontenay;Marmagne;frequentation_cotedor
+22;datatourisme-2d53d0de-0412-3821-bf15-ca9a35e981b1;Cité des Climats et vins de Bourgogne;Beaune;frequentation_cotedor
+23;datatourisme-b1fc9a49-8e49-3114-9e6c-91a31df23dfb;Moutarderie Fallot;Beaune;frequentation_cotedor
+24;datatourisme-f474b1d1-c4e1-3cb9-8419-4239beaf501e;Château du Clos de Vougeot;Vougeot;frequentation_cotedor
+25;datatourisme-26562b7c-2f47-32dd-a342-b15195119297;Château de Châteauneuf;Châteauneuf;frequentation_cotedor
+26;datatourisme-2a2ea3fa-02f3-3a81-b6ca-d77e5e9a19c9;Cassissium;Nuits-Saint-Georges;frequentation_cotedor
+27;datatourisme-74888928-940a-377a-89e7-e689aca7b119;Musée de la Vie bourguignonne;Dijon;frequentation_cotedor
+28;datatourisme-386f043c-da47-35b3-8ecf-4ae27960a9bb;Château de Bussy-Rabutin;Bussy-le-Grand;frequentation_cotedor
+29;datatourisme-6cb43c12-ca5a-30df-ab6f-fddb8ff40d46;Tour Philippe le Bon;Dijon;frequentation_cotedor
+30;datatourisme-70838f69-ddc2-3389-9c48-f50bed049aed;Grottes de Bèze;Bèze;frequentation_cotedor
+31;datatourisme-9ea7edae-8780-381e-9797-d283d12ed213;Musée archéologique;Dijon;frequentation_cotedor
+32;datatourisme-1a20cf36-9eac-3fc4-b6e5-3d4ffe757618;Musée Magnin;Dijon;frequentation_cotedor
+33;datatourisme-8f8335bf-5287-368d-b8ec-0f9eabbe8f91;Château de Commarin;Commarin;frequentation_cotedor
+34;datatourisme-7675ea1f-9bdb-3842-ac01-e31d49dc5ea6;Basilique Saint-Andoche;Saulieu;frequentation_cotedor
+35;datatourisme-967f7d64-e34c-3fad-b8e8-2f3f4817a33d;Château de Pommard;Pommard;frequentation_cotedor
+36;osm-node-365168495;Musée du vin de Bourgogne;Beaune;frequentation_cotedor

@@ -1,6 +1,6 @@
 # Glossaire
 
-> **Version** 1.30 · **Date** 26/11/2026
+> **Version** 1.31 · **Date** 29/11/2026
 > **Dépend de :** —
 > **Utilisé par :** tous les documents et tout le code
 > **Rôle :** un terme = un sens = un nom dans le code. Avant de nommer une variable, une table ou un composant, vérifier ici. Un terme absent ? L'ajouter ici **avant** de l'utiliser.
@@ -90,6 +90,7 @@
 | **Partage** | Copie ou envoi du lien de la page (filtres et destination inclus dans l'URL) | `partager` | — | Favori |
 | **Ligne ferroviaire** | Tracé géographique d'une ligne de train (affichage carte) | `LigneFerroviaire` | table `ligne_ferroviaire` | Trajet |
 | **Aménagement cyclable** | Piste ou voie verte (affichage carte, P1) | `AmenagementCyclable` | table `amenagement_cyclable` | — |
+| **Incontournable** | Lieu de la liste de Hardy des plus visités de la région en 2024 (BFC Tourisme, Côte-d'Or Attractivité), montré dans la rangée « Les incontournables » en tête de l'onglet Lieux s'il est à pied d'une gare atteinte en train direct (D129) | `rangIncontournable`, `lieuIncontournable` | table `lieu_incontournable`, `rang` | Lieu avec photo d'abord (D104) ; lieu ajouté (E19) |
 | **Impact** | Regroupe le CO₂ et le prix estimé d'un trajet | `Impact` | — | — |
 | **CO₂ économisé** | Émissions voiture − émissions train pour le même trajet | `co2EconomiseKg` | — | — |
 | **Prix estimé** | Fourchette de prix calculée au kilomètre, jamais un prix réel | `prixEstime` | — | Prix |
@@ -178,3 +179,4 @@
 | 25/11/2026 | 1.28 | Lieu accessible : nom dans le code `lieuxDesGaresAtteintes` (la liste `lieuxAccessibles` est retirée) — D121 |
 | 26/11/2026 | 1.29 | Description ajoutée — D123 |
 | 26/11/2026 | 1.30 | Lieu ajouté, accès particulier, bloc de fiche (prévus, E19) |
+| 29/11/2026 | 1.31 | Incontournable — D129 |
