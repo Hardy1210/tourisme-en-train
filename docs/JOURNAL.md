@@ -24,6 +24,26 @@
 
 ---
 
+## 29/11/2026 (soir) — Étapes E11/E16 — Incontournables fusionnés, ordre des catégories, écran Sources vérifié
+**Fait :**
+- #219 (sauvegarde), #220 (incontournables, données) et #221 (la rangée) fusionnées par Hardy ; conflits réglés à chaque fois (`DECISIONS` : D128 avant D129 ; `A-FAIRE` et `HISTORIQUE-CLAUDE` : les deux côtés gardés ; `config/sources.json` : les deux documents de fréquentation visibles, voulu par #221)
+- Tunnel relancé (l'ancien ne répondait plus) ; **10 incontournables depuis Dijon** expliqués à Hardy : 36 − 16 sans gare à pied − 8 à Dijon − 2 sans train direct ce jour (Besançon Mouillère, Paray-le-Monial)
+- Distances mesurées des 16 lieux sans gare à pied : de 2,4 km (Fontenay, Montbard) à 34 km (Saulieu) à vol d'oiseau ; 9 ont un train direct depuis Dijon jusqu'à leur gare la plus proche ; agrandir le périmètre à pied n'en ramènerait aucun
+- Choix de Hardy pour la soutenance : rien de plus dans l'application ; diapositive « Prochaine étape » (`A-FAIRE` § 2) ; vélo depuis la gare d'arrivée, incontournables éloignés avec badge et E19 notés pour après (`A-FAIRE` § 3)
+- **#222** (D130) : un seul ordre d'affichage des catégories (patrimoine, nature, culture, enfants, parcs) réglé par `lieux.ordreCategories`, vérifié au démarrage ; `CATEGORIES` gardée telle quelle (son ordre sert aux contraintes de la base) ; fiche de Beaune vérifiée : Patrimoine 37, Nature 4, Culture 2, Enfants 3, Parcs 4
+- Écran Sources : rien à corriger (les deux lignes signalées le 27/11 ne sont pas affichées)
+**Décisions :** D130 (dans #222)
+**Problèmes rencontrés :**
+- Barre d'Explorer plus serrée avec « Patrimoine » en deuxième : « Nature » coupé (capture en 390 et 428 px) ; à juger par Hardy
+- Parcours `explorer.e2e.ts:128`, `:185`, `:200` en échec dans une longue série ; relancés seuls : 6/6 sur #222, `:200` (mobile) en échec aussi sur `main` (instables connus)
+- Le signalement de l'écran Sources (27/11) venait du fichier de configuration, pas de l'écran (L98)
+**À valider par Hardy :**
+- #222 sur l'iPhone ; son problème d'architecture UI/UX ; « · 10 lieux » ; les 4 lieux à deux fiches
+**Prochaine action :**
+- Écouter le problème UI/UX, puis Darcy et la mise en ligne groupée (`CLAUDE.md` § 9)
+**Vérifications :** `pnpm verifier` ✅ sur `main` (`76467c2`, 877 tests) et sur #222 (`6ccee48`, 882) ; GitHub ✅ sur #222 (`verifier`, `integration`, `image`, parcours)
+**Commit :** sauvegarde dans une PR de contexte
+
 ## 29/11/2026 — Étapes E13/E16 — Captures du pitch, gel mesuré sur l'iPhone, filtres communs, « Les incontournables » étudiés
 **Fait :**
 - #216 fusionnée par Hardy ; `main` local mis à jour

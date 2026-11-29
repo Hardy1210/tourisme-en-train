@@ -1,6 +1,6 @@
 # Leçons réutilisables
 
-> **Version** 1.31 · **Date** 29/11/2026
+> **Version** 1.32 · **Date** 30/11/2026
 > **Dépend de :** `DECISIONS.md`, `JOURNAL.md`
 > **Utilisé par :** Hardy (révision, soutenance, futurs projets) ; aucun document ni code n'en dépend
 > **Rôle :** ce que le projet nous a appris **et qui servira ailleurs** : problème → cause → solution → comment l'éviter. `DECISIONS.md` dit ce qu'on a choisi **pour ce projet** ; ici, on garde ce qui est **transposable**.
@@ -704,6 +704,13 @@ Valeurs en g CO₂e/km.
 - **À retenir :** avant d'afficher un classement, comparer le seuil d'entrée de chaque source ; s'ils diffèrent, le texte doit le dire.
 - **Origine :** liste des « incontournables », 29/11 (D129).
 
+### L98 — Un défaut d'écran se constate sur l'écran, pas dans sa configuration
+- **Problème :** le 27/11, deux lignes de l'écran Sources (« API SNCF temps réel », « Lignes par région ») ont été notées comme à corriger devant le jury.
+- **Cause :** elles avaient été lues dans `config/sources.json`, où elles existent pour plus tard, marquées `affichee: false` : l'écran ne les montre pas.
+- **Solution :** vérifier ce que reçoit vraiment l'utilisateur (la route `/api/sources` du site en ligne : 30 sources, aucune des deux) avant de signaler.
+- **À retenir :** un fichier de configuration dit ce qui peut s'afficher, l'écran dit ce qui s'affiche ; un défaut se prouve là où l'utilisateur le verrait.
+- **Origine :** écran Sources, 29/11.
+
 ---
 
 
@@ -743,3 +750,4 @@ Valeurs en g CO₂e/km.
 | 27/11/2026 | 1.29 | L95 (l'ordre d'une liste se lit dans son tri) |
 | 28/11/2026 | 1.30 | L96 (reprendre depuis l'état publié, pas depuis la copie locale) |
 | 29/11/2026 | 1.31 | L97 (un classement fait de deux sources de détail différent) |
+| 30/11/2026 | 1.32 | L98 (un défaut d'écran se constate sur l'écran) |
