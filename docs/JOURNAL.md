@@ -32,6 +32,8 @@
 - **Liste des lieux les plus visités** (Hardy) : deux documents vérifiés, mémento BFC Tourisme 2025 p. 67 (trois Top 5 de 2024) et bilan 2024 de Côte-d'Or Attractivité p. 56–57 (enquête mensuelle des sites) ; les 36 chiffres sont ceux de 2024, l'ordre est juste ; les 36 lieux sont dans la base, 20 à pied d'une gare, dont 8 à Dijon (jamais sur Lieux au départ de Dijon) ; depuis Dijon, au plus 12
 - Maquette `design/maquettes/Lieux-Plus-Visites.dc.html` relue ; règle de Hardy : une rangée de plus en haut de Lieux, les rangées des gares inchangées (D129) ; étude d'impact présentée (deux PR, quatre questions)
 - **#218** (D128) : catégories et temps de train communs à Explorer et à Lieux, distance propre à Explorer ; `lienDOnglet`, tests en paires, deux parcours réécrits ; tunnel pour l'essai de Hardy
+- Réponses de Hardy à l'étude d'impact (D129) ; **#220, PR A des incontournables** : liste dans `etl/src/regles/incontournables.csv` (sans chiffres), table `lieu_incontournable` (migration `0019`), commande `pnpm etl incontournables` (36 chargés en local, 16 sans gare à pied signalés), marche à suivre dans `04` § 4.6 quinquies ; `verifier` ✅ (875), intégration ✅ (224)
+- #197 et #217 fusionnées ; conflit de `CHANGELOG` de #218 réglé (les deux lignes gardées)
 - **#217** : deux reports dans `A-FAIRE` (« Y aller en train » sans horaires ; 43 doublons possibles relevés, à décider selon les utilisateurs, fichier `doublons-a-decider.csv` dans les Téléchargements de Hardy)
 - Évaluation de Lieux comme porte d'entrée (Explorer d'abord pour le train, Lieux pour l'envie) : bloc « Comment y aller » dans la fiche d'un lieu conseillé, « billet de sortie » proposé ; Hardy fait la conception avec Claude Design (`A-FAIRE` § 4)
 **Décisions :** D128 (dans #218), D129
@@ -40,9 +42,9 @@
 - Les deux sources n'ont pas le même détail (5 premiers sites par catégorie pour la région, tous les sites pour la Côte-d'Or) : la Côte-d'Or est sur-représentée, d'où un sous-titre exact et un ⓘ des sources (L97)
 - Prettier : deux fichiers à reformater avant `verifier` ; capture de la page « À propos » prise d'abord sous l'écran de lancement
 **À valider par Hardy :**
-- Les 4 réponses des incontournables ; essai de #218 sur l'iPhone ; fusion de #197, #217, #218
+- Essai de #218 sur l'iPhone ; fusion de #218 et #220 (#197 et #217 fusionnées le 29/11)
 **Prochaine action :**
-- Incontournables : PR A (données) puis PR B (page), après les 4 réponses (`CLAUDE.md` § 9)
+- Incontournables : PR B, la page (`CLAUDE.md` § 9) ; la PR A (#220, données) est ouverte
 **Vérifications :** `pnpm verifier` ✅ sur `main` (`a17eb4c`, 863 tests), sur #197 (`833974f`, 865) et sur #218 (`61dd200`, 865) ; parcours des onglets et des filtres ✅ (86) ; parcours de #197 sur GitHub : seuls `explorer.e2e.ts:128` et `:145` en échec, instables connus
 **Commit :** sauvegarde dans une PR de contexte
 
