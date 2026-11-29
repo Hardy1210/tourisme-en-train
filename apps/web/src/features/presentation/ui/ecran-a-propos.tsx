@@ -80,10 +80,10 @@ export function EcranAPropos() {
               <Image
                 src={etape.capture.src}
                 alt={etape.capture.alt}
-                width={780}
-                height={1280}
+                width={525}
+                height={1081}
                 sizes="14rem"
-                className="w-56 rounded-carte border border-border shadow-carte"
+                className="w-56"
               />
               <h3 className="text-lg font-bold">
                 {index + 1}. {etape.titre}
