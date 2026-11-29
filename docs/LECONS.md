@@ -1,6 +1,6 @@
 # Leçons réutilisables
 
-> **Version** 1.30 · **Date** 28/11/2026
+> **Version** 1.31 · **Date** 29/11/2026
 > **Dépend de :** `DECISIONS.md`, `JOURNAL.md`
 > **Utilisé par :** Hardy (révision, soutenance, futurs projets) ; aucun document ni code n'en dépend
 > **Rôle :** ce que le projet nous a appris **et qui servira ailleurs** : problème → cause → solution → comment l'éviter. `DECISIONS.md` dit ce qu'on a choisi **pour ce projet** ; ici, on garde ce qui est **transposable**.
@@ -697,6 +697,13 @@ Valeurs en g CO₂e/km.
 - **À retenir :** quand chaque sauvegarde passe par une PR fusionnée plus tard, l'état vrai n'est pas forcément sur le disque ; on le cherche là où il est publié avant de parler.
 - **Origine :** reprise du 28/11.
 
+### L97 — Un classement fait de deux sources de détail différent penche vers la plus détaillée
+- **Problème :** la liste des lieux les plus visités de la région mêlait les 5 premiers sites par catégorie pour toute la région et tous les sites d'un seul département ; le sous-titre « les plus visités de la région » allait être lu par le jury.
+- **Cause :** chaque chiffre était juste, mais la Côte-d'Or entrait jusqu'à 16 806 visiteurs, les autres départements seulement au-dessus de 82 140 : un musée de Beaune y figurait, aucun site du Doubs ou du Jura hors des Top 5.
+- **Solution :** dire d'où vient la liste dans le texte affiché (sous-titre exact, ⓘ qui ouvre les deux documents) ; n'utiliser que l'ordre, en citant la source, puisque aucun document ne donne de licence.
+- **À retenir :** avant d'afficher un classement, comparer le seuil d'entrée de chaque source ; s'ils diffèrent, le texte doit le dire.
+- **Origine :** liste des « incontournables », 29/11 (D129).
+
 ---
 
 
@@ -735,3 +742,4 @@ Valeurs en g CO₂e/km.
 | 26/11/2026 | 1.28 | L93 (regarder les cas réels avant d'afficher des données venues d'ailleurs), L94 (compter dans la bonne colonne) |
 | 27/11/2026 | 1.29 | L95 (l'ordre d'une liste se lit dans son tri) |
 | 28/11/2026 | 1.30 | L96 (reprendre depuis l'état publié, pas depuis la copie locale) |
+| 29/11/2026 | 1.31 | L97 (un classement fait de deux sources de détail différent) |
