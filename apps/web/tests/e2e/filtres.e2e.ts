@@ -1,6 +1,7 @@
 // Filtres d'Explorer et de Lieux (F05) : chaque filtre change la liste (et la carte pour les destinations),
 // reste dans l'adresse de la page et tient après un rechargement. Catégories et date : explorer.e2e.ts et
 // date-filtres.e2e.ts. Échantillon (db/echantillon/), sans réseau, position simulée au centre de Dijon.
+import { parametres } from '@tourisme/commun';
 import { expect, test, type Page } from './test';
 import { couperLeReseau } from './outils';
 
@@ -52,6 +53,30 @@ const option = (feuille: ReturnType<typeof feuilleFiltres>, groupe: string, libe
 
 test.describe('Explorer', () => {
   const ECRAN = `/?date=${DATE}`;
+
+  // D130 : un seul ordre d'affichage, celui de `lieux.ordreCategories`, dans la rangée comme dans la feuille.
+  test('catégories : « Tout », puis les 5 dans l’ordre du réglage, sur la carte et dans « Filtres »', async ({
+    page,
+  }) => {
+    const LIBELLES = {
+      patrimoine: 'Patrimoine',
+      nature: 'Nature',
+      culture: 'Culture',
+      enfants: 'Enfants',
+      parcs: 'Parcs',
+    } as const;
+    const attendu = ['Tout', ...parametres.lieux.ordreCategories.map((c) => LIBELLES[c])];
+    expect(attendu[1]).toBe('Patrimoine');
+    // La pastille de date (une autre date que celle du jour) est dans la même rangée : écartée ici.
+    const categories = (groupe: ReturnType<Page['getByRole']>) =>
+      groupe.getByRole('button', { name: /^(?!Date :)/ });
+    await page.goto(ECRAN);
+    const rangee = page.getByRole('group', { name: 'Catégories' }).first();
+    await expect(categories(rangee)).toHaveText(attendu);
+    await page.getByRole('button', { name: /^Filtres/ }).click();
+    const feuille = page.getByRole('dialog').getByRole('group', { name: 'Catégories' });
+    await expect(categories(feuille)).toHaveText(attendu);
+  });
 
   // Remarque ② du professeur : « Réinitialiser » remettait les catégories à zéro sans les montrer.
   test('catégories : la feuille montre celles de la carte, et « Réinitialiser » les remet à zéro sous les yeux', async ({

@@ -1,16 +1,22 @@
 // Mise en forme des lieux : calcul pur.
-import { CATEGORIES, type Categorie } from '@tourisme/commun';
+import type { Categorie } from '@tourisme/commun';
+import { parametres } from '@/config/parametres';
 
 export type GroupeLieux<L> = { categorie: Categorie; lieux: L[] };
 
-/** Regroupe par catégorie, dans l'ordre de l'application ; l'ordre des lieux (plus proches d'abord) est gardé. */
+/**
+ * Regroupe par catégorie, dans l'ordre d'affichage de l'application (`lieux.ordreCategories`, D130) ; l'ordre
+ * des lieux (plus proches d'abord) est gardé.
+ */
 export function grouperParCategorie<L extends { categorie: Categorie }>(
   lieux: readonly L[],
 ): GroupeLieux<L>[] {
-  return CATEGORIES.map((categorie) => ({
-    categorie,
-    lieux: lieux.filter((l) => l.categorie === categorie),
-  })).filter((groupe) => groupe.lieux.length > 0);
+  return parametres.lieux.ordreCategories
+    .map((categorie) => ({
+      categorie,
+      lieux: lieux.filter((l) => l.categorie === categorie),
+    }))
+    .filter((groupe) => groupe.lieux.length > 0);
 }
 
 /** « Patrimoine · château », mais « Parcs » seul si la sous-catégorie ne fait que le répéter. */

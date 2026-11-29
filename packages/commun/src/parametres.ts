@@ -1,7 +1,7 @@
 // LE SEUL schéma de config/parametres.json (docs/04-traitement-donnees.md § 2).
 // Importé par l'application et par le traitement des données : aucune autre copie n'existe.
 import { z } from 'zod';
-import { schemaCategorie } from './categories.ts';
+import { CATEGORIES, schemaCategorie } from './categories.ts';
 import parametresBruts from '../../../config/parametres.json' with { type: 'json' };
 
 const schemaHeure = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Heure attendue au format HH:MM');
@@ -209,6 +209,19 @@ export const schemaParametres = z
       dureeVisiteMin: z.number().int().positive(),
     }),
     lieux: z.strictObject({
+      /**
+       * Ordre d'affichage des catégories partout dans l'application (pastilles, fiche destination, cartes de
+       * destination, D130) : les 5 catégories, chacune une fois. L'ordre de `CATEGORIES` ne sert qu'à valider.
+       */
+      ordreCategories: z
+        .array(schemaCategorie)
+        .refine(
+          (liste) =>
+            liste.length === CATEGORIES.length && new Set(liste).size === CATEGORIES.length,
+          {
+            message: `Les ${CATEGORIES.length} catégories, chacune une fois : ${CATEGORIES.join(', ')}.`,
+          },
+        ),
       /** Longueur maximale d'une description : coupe à une fin de phrase, sinon au mot (docs/04 § 4.4, D105). */
       descriptionMaxCaracteres: z.number().int().positive(),
       /**

@@ -1,6 +1,6 @@
 'use client';
 
-import { CATEGORIES, type Categorie } from '@tourisme/commun';
+import type { Categorie } from '@tourisme/commun';
 import { Moon, SlidersHorizontal, TriangleAlert, WifiOff } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Badge } from '@/components/ui/badge';
@@ -16,6 +16,7 @@ import { Onglets } from '@/components/ui/onglets';
 import { Puce } from '@/components/ui/puce';
 import { Selecteur } from '@/components/ui/selecteur';
 import { Squelette } from '@/components/ui/squelette';
+import { parametres } from '@/config/parametres';
 import { APPARENCE_CATEGORIE, IconeCategorie } from '@/features/lieux/ui/icone-categorie';
 
 // Textes d'exemple, pour la planche uniquement.
@@ -96,7 +97,7 @@ export function Planche({ sombreAuDepart }: { sombreAuDepart: boolean }) {
         <Puce selectionnee={categories.length === 0} onClick={() => setCategories([])}>
           Tout
         </Puce>
-        {CATEGORIES.map((categorie) => (
+        {parametres.lieux.ordreCategories.map((categorie) => (
           <Puce
             key={categorie}
             selectionnee={categories.includes(categorie)}

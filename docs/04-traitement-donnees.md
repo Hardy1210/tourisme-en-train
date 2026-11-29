@@ -1,6 +1,6 @@
 # 04 — Traitement des données (ETL) et calculs métier
 
-> **Version** 1.35 · **Date** 29/11/2026
+> **Version** 1.36 · **Date** 29/11/2026
 > **Dépend de :** `02-sources-donnees.md`, `03-base-de-donnees.md`, `GLOSSAIRE.md`
 > **Utilisé par :** fiches E02 → E07, E09 (calculs d'impact), `05-api.md`
 > **Document de référence pour :** le pipeline ETL, ses algorithmes, le fichier `config/parametres.json`, les formules de distance, durée, CO₂ et prix.
@@ -62,7 +62,7 @@ Validé par **un seul schéma Zod**, dans `packages/commun/src/parametres.ts`, i
   },
   "journee": { "arriveeMaxAller": "12:00", "dureeVisiteMin": 180 },
   "region": { "garesPrincipales": "…" }, "localisation": { "delaiPositionMs": 10000, "delaiSaisieMs": 250, "longueurMinRecherche": 3 },
-  "lieux": { "descriptionMaxCaracteres": 2000, "descriptionsAvantWikipedia": ["datatourisme"], "enLongueurOsm": ["waterway=canal"], "raccordTronconsM": 1000, "fichesVille": { "…": "D057" }, "ongletLieux": { "…": "D057" } },
+  "lieux": { "ordreCategories": ["patrimoine", "nature", "culture", "enfants", "parcs"], "descriptionMaxCaracteres": 2000, "descriptionsAvantWikipedia": ["datatourisme"], "enLongueurOsm": ["waterway=canal"], "raccordTronconsM": 1000, "fichesVille": { "…": "D057" }, "ongletLieux": { "…": "D057" } },
   "dedoublonnage": {
     "distanceM": 75,
     "similariteNom": 0.6,
@@ -534,3 +534,4 @@ Implémentés dans `apps/web/src/lib/geo`, `lib/dates`, `lib/impact`, testés en
 | 26/11/2026 | 1.33 | § 2 : `lieux.descriptionsAvantWikipedia` — D123 |
 | 26/11/2026 | 1.34 | § 4.5 : « retirer » masque le lieu au lieu de le supprimer — D124 |
 | 29/11/2026 | 1.35 | § 3 et § 4.6 quinquies : « Les incontournables » (`incontournables`), marche à suivre pour modifier la liste — D129 |
+| 29/11/2026 | 1.36 | § 2 : `lieux.ordreCategories`, ordre d'affichage des catégories (les 5, chacune une fois) — D130 |

@@ -1,10 +1,11 @@
 'use client';
 
-// « Tout » et les 5 catégories, avec leurs icônes : les mêmes puces dans la rangée de la carte et dans la
+// « Tout » et les 5 catégories dans l'ordre de `lieux.ordreCategories` (D130), avec leurs icônes : les mêmes puces dans la rangée de la carte et dans la
 // feuille « Filtres » (remarque ② du professeur). Les deux lisent le même état (l'adresse de la page) : un
 // choix d'un côté se voit aussitôt de l'autre.
-import { CATEGORIES, type Categorie } from '@tourisme/commun';
+import type { Categorie } from '@tourisme/commun';
 import { Puce } from '@/components/ui/puce';
+import { parametres } from '@/config/parametres';
 import { APPARENCE_CATEGORIE, IconeCategorie } from '@/features/lieux/ui/icone-categorie';
 import { basculerCategorie } from '../filtres';
 
@@ -19,7 +20,7 @@ export function PucesCategories({ categories, surCategories }: Proprietes) {
       <Puce selectionnee={categories.length === 0} onClick={() => surCategories([])}>
         Tout
       </Puce>
-      {CATEGORIES.map((categorie) => (
+      {parametres.lieux.ordreCategories.map((categorie) => (
         <Puce
           key={categorie}
           selectionnee={categories.includes(categorie)}
