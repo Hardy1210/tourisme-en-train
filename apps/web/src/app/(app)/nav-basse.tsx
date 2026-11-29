@@ -15,7 +15,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useState, type ComponentProps, type ReactNode } from 'react';
 import { Feuille } from '@/components/ui/feuille';
 import { marque } from '@/config/marque';
-import { filtresDeLUrl, lienAvecDepart } from '@/features/explorer/filtres';
+import { filtresPropresDeLUrl, lienDOnglet } from '@/features/explorer/filtres';
 import { cn } from '@/lib/classes';
 
 const ENTREES = [
@@ -78,18 +78,18 @@ function ContenuEntree({
 }
 
 /**
- * Explorer et Lieux gardent la gare choisie, la date et leurs propres filtres : chaque onglet retient
- * ceux de son écran, en mémoire (D070). L'URL n'est connue que dans le navigateur.
+ * Explorer et Lieux partagent la gare, la date, les catégories et le temps de train (D128) ; chaque
+ * onglet retient en mémoire ses filtres propres (D070). L'URL n'est connue que dans le navigateur.
  */
 function LienEntree({ href, children, ...reste }: ComponentProps<typeof Link> & { href: string }) {
   const url = useSearchParams();
   const surCetEcran = usePathname() === href;
   const [filtres, setFiltres] = useState('');
-  const filtresActuels = filtresDeLUrl(url);
+  const filtresActuels = filtresPropresDeLUrl(url);
   if (surCetEcran && filtres !== filtresActuels) setFiltres(filtresActuels);
   const lien =
     href === '/' || href === '/lieux'
-      ? lienAvecDepart(href, url, surCetEcran ? filtresActuels : filtres)
+      ? lienDOnglet(href, url, surCetEcran ? filtresActuels : filtres)
       : href;
   return (
     <Link href={lien} {...reste}>
