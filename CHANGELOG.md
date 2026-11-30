@@ -7,6 +7,9 @@
 
 ## [Non publié]
 
+### Ajouté
+- « Y aller en train », sur la fiche d'un lieu, ouvre une page qui raconte tout le trajet : votre gare, le train (on peut toucher un autre horaire), la gare d'arrivée, la marche jusqu'au lieu avec l'itinéraire à pied, le retour (« Faisable dans la journée » pour le train choisi), le prix estimé et le billet. « Partager » envoie le lien de ce trajet, sans votre position.
+
 ### Corrigé
 - Sur la fiche d'un lieu, le bouton Retour reste en haut de l'écran quand on fait défiler la fiche, comme sur les autres fiches.
 

@@ -75,10 +75,12 @@ export function useRangeesLieux({ gare, date, categories, dureeMax }: OptionsRan
   });
 }
 
-export function useFicheLieu(cle: string) {
+/** Fiche d'un lieu ; `actif` faux : aucune demande (page « Y aller » sans lieu). */
+export function useFicheLieu(cle: string, actif = true) {
   const chemin = `/api/lieux/${encodeURIComponent(cle)}`;
   return useQuery({
     queryKey: ['fiche-lieu', chemin],
+    enabled: actif,
     queryFn: ({ signal }) => lireApi(chemin, schemaFicheLieu, signal),
   });
 }

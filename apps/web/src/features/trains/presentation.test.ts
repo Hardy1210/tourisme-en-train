@@ -79,6 +79,7 @@ describe('trainsAVenir', () => {
     aller: [train('aller')],
     retour: [train('retour')],
     dernierRetour: train('dernier'),
+    nbRetours: 1,
   };
 
   it('garde les trains à l’heure exacte du départ', () => {

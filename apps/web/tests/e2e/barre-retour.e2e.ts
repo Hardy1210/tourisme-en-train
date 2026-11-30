@@ -14,6 +14,8 @@ const FICHES = [
   ['lieu avec photo', '/lieux/echantillon-ECH_L02'],
   ['lieu sans photo', '/lieux/echantillon-ECH_L01'],
   ['lieu introuvable', '/lieux/echantillon-INEXISTANT'],
+  ['y aller', '/y-aller?depuis=EX000001&vers=EX000002&lieu=echantillon-ECH_L11&date=2026-11-18'],
+  ['y aller, adresse abîmée', '/y-aller?depuis=EX000001'],
   ['sources', '/sources'],
   ['à propos', '/a-propos'],
   ['mentions légales', '/mentions-legales'],

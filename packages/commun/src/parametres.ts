@@ -289,6 +289,8 @@ export const schemaParametres = z
       /** Feuille d'Explorer : destinations montrées d'abord, puis à chaque « Voir plus » (D122). */
       destinationsParPage: z.number().int().positive(),
       trains: z.number().int().positive(),
+      /** Page « Y aller » : horaires d'aller en pastilles avant « Tous ». */
+      pastillesHoraires: z.number().int().positive(),
       mobilites: z.number().int().positive(),
       /** Résultats de la recherche de ville (gares de la base d'abord, puis API Adresse). */
       geocodage: z.number().int().positive(),

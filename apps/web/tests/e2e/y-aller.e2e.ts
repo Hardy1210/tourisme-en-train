@@ -1,0 +1,88 @@
+// Parcours de la page « Y aller » (maquettes Architecture-Y-Aller-B et Etats-Y-Aller), sur l'échantillon
+// (données d'exemple, db/echantillon/) : Dijon (EX000001) → Beaune (EX000002), le 18/11/2026, un autre jour que
+// l'instant des tests (19/11) : toute la journée, 07:00 → 07:22 et 23:50 → 00:15 (+1) ; retours 07:10 et 18:44.
+import { expect, test, type Page } from './test';
+import { couperLeReseau } from './outils';
+
+const HOSPICES = 'echantillon-ECH_L11';
+const FICHE = `/lieux/${HOSPICES}?depuis=EX000001&date=2026-11-18`;
+const Y_ALLER = `/y-aller?depuis=EX000001&vers=EX000002&lieu=${HOSPICES}&date=2026-11-18`;
+
+const trajet = (page: Page) => page.getByRole('list', { name: 'Le trajet' });
+const retour = (page: Page) => page.getByRole('region', { name: 'Retour' });
+
+test.beforeEach(async ({ context, baseURL }) => {
+  await couperLeReseau(context, baseURL);
+});
+
+test('la fiche d’un lieu → « Y aller en train » → le trajet jusqu’au lieu', async ({ page }) => {
+  await page.goto(FICHE);
+  await page.getByRole('link', { name: 'Y aller en train' }).click();
+  await expect(page).toHaveURL(Y_ALLER);
+  await expect(page.getByRole('heading', { level: 1, name: 'Exemple - Hospices' })).toBeVisible();
+
+  // Sans position connue (Y6) : le trajet commence à la gare, sans « Vous ».
+  await expect(trajet(page).getByText('Gare choisie')).toBeVisible();
+  await expect(trajet(page).getByText('Vous', { exact: true })).toHaveCount(0);
+  await expect(trajet(page).getByText('07:00 → 07:22')).toBeVisible();
+  await expect(trajet(page).getByText(/horaires prévus/)).toBeVisible();
+  await expect(trajet(page).getByText('Gare d’arrivée')).toBeVisible();
+  await expect(trajet(page).getByRole('link', { name: /Itinéraire à pied/ })).toHaveAttribute(
+    'href',
+    /travelmode=walking/,
+  );
+
+  await expect(retour(page)).toContainText('Dernier direct 18:44');
+  await expect(retour(page)).toContainText('+ 1 retour après 07:22');
+  await expect(retour(page)).toContainText('Faisable dans la journée');
+  await expect(page.getByRole('link', { name: /Acheter mon billet/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Voir la gare de Beaune/ })).toHaveAttribute(
+    'href',
+    '/destinations/EX000002?depuis=EX000001&date=2026-11-18',
+  );
+});
+
+test('un autre horaire : l’adresse le garde, le retour se recompte (Y8)', async ({ page }) => {
+  await page.goto(Y_ALLER);
+  await page.getByRole('button', { name: 'Partir à 23:50' }).click();
+  await expect(page).toHaveURL(`${Y_ALLER}&aller=85800`);
+  await expect(page.getByRole('button', { name: 'Partir à 23:50' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(trajet(page).getByText('23:50 → 00:15 (+1)')).toBeVisible();
+  await expect(retour(page)).toContainText('Aucun retour direct après 00:15 (+1)');
+  await expect(retour(page)).toContainText('Retour tôt, plutôt sur 2 jours');
+
+  // L'adresse rouverte telle quelle (lien partagé) redonne le même train.
+  await page.reload();
+  await expect(trajet(page).getByText('23:50 → 00:15 (+1)')).toBeVisible();
+});
+
+test('« Partager » copie l’adresse de la page, sans position (règle 5)', async ({
+  context,
+  page,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(Y_ALLER);
+  await page.getByRole('button', { name: 'Partager' }).click();
+  await expect(page.getByRole('button', { name: 'Lien copié' })).toBeVisible();
+  const copie = await page.evaluate(() => navigator.clipboard.readText());
+  expect(new URL(copie).pathname + new URL(copie).search).toBe(Y_ALLER);
+  expect(copie).not.toMatch(/lat=|lon=/);
+});
+
+test('un lieu dans la ville de la gare de départ : la marche seule, sans train ni billet (Y10)', async ({
+  page,
+}) => {
+  await page.goto(`/y-aller?depuis=EX000002&vers=EX000002&lieu=${HOSPICES}`);
+  await expect(page.getByText('Ce lieu est dans votre ville : pas besoin de train.')).toBeVisible();
+  await expect(trajet(page).getByRole('link', { name: /Itinéraire à pied/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Acheter mon billet/ })).toHaveCount(0);
+  await expect(retour(page)).toHaveCount(0);
+});
+
+test('une adresse abîmée : un message simple, jamais une page cassée', async ({ page }) => {
+  await page.goto('/y-aller?depuis=EX000001');
+  await expect(page.getByText('Ce trajet n’existe pas ou plus')).toBeVisible();
+});

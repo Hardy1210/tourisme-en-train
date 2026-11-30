@@ -1,6 +1,6 @@
 # 01 — Architecture
 
-> **Version** 1.15 · **Date** 21/11/2026
+> **Version** 1.16 · **Date** 30/11/2026
 > **Dépend de :** `00-vision.md`, `GLOSSAIRE.md`
 > **Utilisé par :** tous les documents techniques (02 → 08), toutes les fiches d'étape
 > **Document de référence pour :** composants, couches, dépendances autorisées, organisation du code, environnements, choix techniques.
@@ -70,6 +70,7 @@ apps/web/src/
 │  ├─ impact/                           ← CO₂, prix estimé
 │  ├─ carte/                            ← composants de carte, couches, épingles
 │  ├─ explorer/                         ← composition de l'écran principal, filtres
+│  ├─ y-aller/                          ← page « Y aller » : le trajet jusqu'au lieu, sans route ni serveur à elle (D131)
 │  ├─ presentation/                     ← page « L'âme du produit », écran Sources
 │  └─ sante/                            ← route de santé (état de la base et des données, D047)
 ├─ components/ui/                       ← boutons, puces, feuilles, onglets (Radix sur tokens, D053)
@@ -135,7 +136,7 @@ tourisme-en-train/
 ├─ apps/web/src/
 │  ├─ app/                       ← pages et routes API, fines
 │  ├─ features/                  ← localisation/ gares/ lieux/ destinations/ trains/ mobilites/
-│  │                                impact/ carte/ explorer/ presentation/ sante/
+│  │                                impact/ carte/ explorer/ y-aller/ presentation/ sante/
 │  │                                chacune : ui/ · server/ · schemas.ts · types.ts · hooks.ts
 │  ├─ components/ui/             ← composants génériques (shadcn/ui sur tokens)
 │  ├─ config/                    ← marque.ts · parametres.ts (réexporte @tourisme/commun)
@@ -283,3 +284,4 @@ Toute nouvelle dépendance majeure : entrée dans `DECISIONS.md` **avant** insta
 | 06/11/2026 | 1.13 | § 1, § 3 bis, § 7 : infrastructure confiée à Hardy, sur Coolify — D076 |
 | 06/11/2026 | 1.14 | § 3 bis : contenu d'`infra/` — D076 |
 | 21/11/2026 | 1.15 | § 4 : règles vérifiées par ESLint, exception du fond de carte — D111 |
+| 30/11/2026 | 1.16 | § 3 et § 3 bis : `features/y-aller/` (page « Y aller ») — D131 |
