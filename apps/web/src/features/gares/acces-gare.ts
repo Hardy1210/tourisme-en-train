@@ -52,6 +52,14 @@ export function accesGareProche(
   return { texte: formaterDistanceVolOiseau(volOiseauM), distance: null, aVelo: false };
 }
 
+/**
+ * « Parking vélo à la gare » sous le nom de « Votre gare » : seulement quand la gare se rejoint à vélo, dont le
+ * parking est la preuve (D097). Sans distance connue (gare choisie à la main), jamais.
+ */
+export function parkingVeloUtile(volOiseauM: number | null, parkingVelo: boolean): boolean {
+  return volOiseauM !== null && accesGare(volOiseauM, parkingVelo).dureeVeloMin !== null;
+}
+
 /** Applications de cartes proposées (D096) : Plans n'existe que sur iPhone. */
 export type ApplicationCartes = 'plans' | 'google';
 
