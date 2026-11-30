@@ -2,8 +2,6 @@
 // corriger un texte : la logique (`recherche-destination.ts`) et l'écran n'en contiennent aucun.
 
 export const TEXTES_TRAJET = {
-  /** Billet de « Votre gare », destination choisie sans train restant : « Prochain direct : aucun aujourd'hui, vers Beaune ». */
-  aucunDepart: (autreJour: boolean) => `aucun ${autreJour ? 'ce jour-là' : "aujourd'hui"}`,
   /** Partie destination de la barre, sans recherche. */
   ouAller: 'Où aller ?',
   /** Nom accessible de la barre : « Trajet : Autour de Dijon, vers Où aller ? ». */

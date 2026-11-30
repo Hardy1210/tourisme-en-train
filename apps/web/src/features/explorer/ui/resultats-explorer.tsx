@@ -3,21 +3,20 @@
 import { dateDuJour } from '@tourisme/commun';
 import { useRef, useState } from 'react';
 import { parametres } from '@/config/parametres';
-import { dureeElargie } from '@/features/destinations/presentation';
-import { SectionDestinations } from '@/features/destinations/ui/section-destinations';
 import type { Destination } from '@/features/destinations/schemas';
 import { CarteExplorerDifferee } from '@/features/carte/ui/carte-explorer-differee';
 import { CarteVotreGare } from '@/features/gares/ui/carte-votre-gare';
 import { useLieuxAutour, useLieuxCarte, useLieuxGare } from '@/features/lieux/hooks';
 import { SectionAPied } from '@/features/lieux/ui/section-a-pied';
-import { ErreurClient } from '@/lib/http/client';
 import { billetVotreGare } from '../billet-votre-gare';
 import { suffixeDate } from '../date';
 import { plusProcheDifferente, type Depart } from '../depart';
 import type { PositionFeuille } from '../position-feuille';
+import { lienYAller } from '@/features/y-aller/adresse';
+import { CarteTrajetChoisi } from './carte-trajet-choisi';
+import { DestinationsExplorer } from './destinations-explorer';
 import { FeuilleResultats } from './feuille-resultats';
-import { FILTRES_PAR_DEFAUT, libelleDureeMax, libelleRayon, type Filtres } from '../filtres';
-import { TEXTES_TRAJET } from '../contenu-trajet';
+import { libelleRayon, type Filtres } from '../filtres';
 import { useDefilementVersDestination } from '../defilement-destination';
 import { useListeDestinations } from '../liste-destinations';
 import { sectionPresDe } from '../pres-de';
@@ -55,6 +54,13 @@ export function ResultatsExplorer({
   const [carteTouchee, setCarteTouchee] = useState(0);
   const { gare, point, origine } = depart;
   const plusProche = plusProcheDifferente(depart);
+  // Conseil « Plus proche » (D064), le même dans « Votre gare » et dans la carte de la destination choisie.
+  const conseil = plusProche && {
+    nom: plusProche.nom,
+    distanceM: plusProche.distanceM,
+    parkingVelo: plusProche.parkingVelo,
+    surChoix: () => surChoixGare(plusProche.uic),
+  };
   // Liste partagée avec la feuille « Où allez-vous ? » ; `liste` suit aussi la recherche (D084).
   const { requete: destinations, avantRecherche, liste } = useListeDestinations(gare.uic, filtres);
   const destinationChoisie =
@@ -118,8 +124,6 @@ export function ResultatsExplorer({
     return `/destinations/${destination.gare.uic}?${suite.toString()}`;
   };
 
-  const suivante = dureeElargie(filtres.dureeMax, parametres.durees.trainMaxOptionsMin);
-
   return (
     <div className="min-h-0 flex-1 lg:contents">
       {/* Relative à l'écran entier sur mobile : la carte passe sous l'en-tête (D072). */}
@@ -154,69 +158,56 @@ export function ResultatsExplorer({
       <div className="pointer-events-none relative h-full overflow-clip lg:contents">
         <FeuilleResultats ref={feuille} position={position} surPosition={surPosition}>
           <div className="flex flex-col gap-6 px-4 pb-6 lg:pt-4">
-            <CarteVotreGare
-              nom={gare.nom}
-              distanceM={gare.distanceM}
-              parkingVelo={gare.parkingVelo}
-              coordonnees={{ lat: gare.lat, lon: gare.lon }}
-              prochain={billetVotreGare(destinationChoisie, avantRecherche, filtres.date !== null)}
-              surChangement={surChangementGare}
-              plusProche={
-                plusProche && {
-                  nom: plusProche.nom,
-                  distanceM: plusProche.distanceM,
-                  parkingVelo: plusProche.parkingVelo,
-                  surChoix: () => surChoixGare(plusProche.uic),
-                }
-              }
-            />
-            {presDe.emplacement === 'haut' && sectionLieux}
-            <SectionDestinations
-              gareNom={gare.nom}
-              suffixeDate={suffixeDate(filtres.date, dateDuJour())}
-              destinations={liste}
-              chargement={destinations.isPending}
-              erreur={destinations.isError ? destinations.error.message : null}
-              lienDe={lienDe}
-              survolee={survolee}
-              choisie={filtres.destination}
-              surSurvol={(uic) => {
-                setSurvolee(uic);
-                if (uic !== null) setCarteTouchee((nombre) => nombre + 1);
-              }}
-              surReessai={() => void destinations.refetch()}
-              surAujourdhui={
-                destinations.error instanceof ErreurClient && destinations.error.statut === 400
-                  ? () => surModification({ date: null })
-                  : null
-              }
-              elargir={
-                suivante === null
-                  ? null
-                  : {
-                      libelle: `Élargir à ${libelleDureeMax(suivante)} de train`,
-                      action: () => surModification({ dureeMax: suivante }),
-                    }
-              }
-              surEffacer={() =>
-                surModification({
-                  categories: FILTRES_PAR_DEFAUT.categories,
-                  dureeMax: FILTRES_PAR_DEFAUT.dureeMax,
-                  faisable: FILTRES_PAR_DEFAUT.faisable,
-                })
-              }
-              recherche={
-                rechercheActive && avantRecherche
-                  ? {
-                      compte: TEXTES_TRAJET.compte(liste?.length ?? 0, avantRecherche.length),
-                      titreVide: TEXTES_TRAJET.aucune(filtres.recherche),
-                      texteVide: TEXTES_TRAJET.aucuneTexte,
-                      libelleEffacer: TEXTES_TRAJET.effacer,
-                      surEffacer: () => surModification({ recherche: '', destination: null }),
-                    }
-                  : null
-              }
-            />
+            {destinationChoisie ? (
+              // Destination choisie (D131) : une seule carte, sans le train écrit deux fois.
+              <CarteTrajetChoisi
+                gare={{
+                  nom: gare.nom,
+                  distanceM: gare.distanceM,
+                  parkingVelo: gare.parkingVelo,
+                  coordonnees: { lat: gare.lat, lon: gare.lon },
+                }}
+                surChangement={surChangementGare}
+                plusProche={conseil}
+                destination={destinationChoisie}
+                aujourdhui={suffixeDate(filtres.date, dateDuJour()) === ''}
+                liens={{
+                  sortie: lienDe(destinationChoisie),
+                  yAller: lienYAller({
+                    depuis: gare.uic,
+                    vers: destinationChoisie.gare.uic,
+                    date: filtres.date,
+                  }),
+                }}
+              />
+            ) : (
+              <>
+                <CarteVotreGare
+                  nom={gare.nom}
+                  distanceM={gare.distanceM}
+                  parkingVelo={gare.parkingVelo}
+                  coordonnees={{ lat: gare.lat, lon: gare.lon }}
+                  prochain={billetVotreGare(avantRecherche)}
+                  surChangement={surChangementGare}
+                  plusProche={conseil}
+                />
+                {presDe.emplacement === 'haut' && sectionLieux}
+                <DestinationsExplorer
+                  gareNom={gare.nom}
+                  filtres={filtres}
+                  requete={destinations}
+                  liste={liste}
+                  avantRecherche={avantRecherche}
+                  lienDe={lienDe}
+                  survolee={survolee}
+                  surSurvol={(uic) => {
+                    setSurvolee(uic);
+                    if (uic !== null) setCarteTouchee((nombre) => nombre + 1);
+                  }}
+                  surModification={surModification}
+                />
+              </>
+            )}
             {presDe.emplacement === 'bas' && sectionLieux}
           </div>
         </FeuilleResultats>

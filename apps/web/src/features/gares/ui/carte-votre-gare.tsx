@@ -1,5 +1,3 @@
-import { cn } from '@/lib/classes';
-
 import { parkingVeloUtile } from '../acces-gare';
 import { AccesVotreGare } from './acces-votre-gare';
 import { ConseilPlusProche, type PlusProche } from './conseil-plus-proche';
@@ -12,28 +10,20 @@ type Proprietes = {
   parkingVelo: boolean;
   /** Coordonnées de la gare : seule destination du lien « Voir l’itinéraire » (D096). */
   coordonnees: { lat: number; lon: number };
-  /**
-   * Billet : « 10:07 », ou « aucun aujourd'hui » (`aucun`), vers une destination ; null tant qu'on ne le
-   * connaît pas ou s'il n'y a plus de train.
-   */
-  prochain: { valeur: string; vers: string; aucun: boolean } | null;
+  /** Billet : « 10:07 » vers une destination ; null tant qu'on ne le connaît pas ou s'il n'y a plus de train. */
+  prochain: { valeur: string; vers: string } | null;
   surChangement: () => void;
   /** Quand la gare proposée n'est pas la plus proche (D064) : le dire, et y revenir d'un geste. */
   plusProche: PlusProche | null;
 };
 
-/** Billet « Prochain direct » de « Votre gare » : l'heure, ou « aucun aujourd'hui », vers une destination. */
+/** Billet « Prochain direct » de « Votre gare » : l'heure du premier train, vers sa destination. */
 function BilletVotreGare({ prochain }: { prochain: NonNullable<Proprietes['prochain']> }) {
   return (
     <p className="flex items-stretch rounded-md bg-tuile-sur-marque-bg">
       <span className="flex min-w-20 flex-col justify-center gap-0.5 px-3.5 py-3">
         <span className="text-xs text-hero-muted">Prochain direct</span>
-        <strong
-          className={cn(
-            'tabular font-display leading-none font-extrabold',
-            prochain.aucun ? 'text-lg leading-tight' : 'text-3xl text-action-sur-marque',
-          )}
-        >
+        <strong className="tabular font-display text-3xl leading-none font-extrabold text-action-sur-marque">
           {prochain.valeur}
         </strong>
       </span>

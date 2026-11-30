@@ -1,5 +1,5 @@
 // Section « Près de… » d'Explorer (maquette v6) et mode destination : une destination choisie fait passer la
-// section en bas, autour de sa gare (périmètre fixe des gares), donne le prochain train vers elle, et
+// section en bas, autour de sa gare (périmètre fixe des gares), réunit sa gare et le train en une carte (D131), et
 // « Filtres » ne garde que « Quand ? ». Échantillon (db/echantillon/), sans réseau, position au centre de Dijon.
 import { expect, test, type Page } from './test';
 import { couperLeReseau } from './outils';
@@ -48,20 +48,32 @@ test('sans destination : « Près de vous » en haut, avant les trains', async (
   await expect(presDeBeaune(page)).toHaveCount(0);
 });
 
-test('destination choisie : « Près de la gare de Beaune » en bas, à 2 km, et le train vers Beaune', async ({
+// D131 : une seule carte (« Votre gare » et la destination), sans le train écrit deux fois, puis les lieux.
+test('destination choisie : une seule carte, puis « Près de la gare de Beaune » à 2 km', async ({
   page,
 }) => {
   await page.goto(AVEC_BEAUNE);
+  const carte = page.locator('section[data-destination="EX000002"]');
+  await expect(carte.getByRole('heading', { name: 'Dijon-Ville' })).toBeVisible();
+  await expect(carte.getByRole('group', { name: /^Prochain train : / })).toBeVisible();
+  await expect(carte).toContainText('Beaune');
+  // Plus de liste « En train direct » : la destination n'est plus écrite deux fois.
+  await expect(titreTrains(page)).toHaveCount(0);
+  await expect(carte.getByRole('link', { name: 'Y aller' })).toHaveAttribute(
+    'href',
+    `/y-aller?depuis=EX000001&vers=EX000002&date=${DATE}`,
+  );
+  await expect(carte.getByRole('link', { name: 'Voir la sortie' })).toHaveAttribute(
+    'href',
+    /^\/destinations\/EX000002\?depuis=EX000001/,
+  );
+
   const section = presDeBeaune(page);
   await expect(section).toBeAttached();
   await expect(presDeVous(page)).toHaveCount(0);
-  expect(await avant(titreTrains(page), section)).toBe(true);
+  expect(await avant(carte, section)).toBe(true);
   await expect(section).toContainText('à moins de 2 km');
   await expect(section.getByRole('listitem').first()).toBeAttached();
-  // Billet de « Votre gare » : le prochain train vers la destination choisie (« Vers », jamais « Direction »).
-  const billet = page.getByText('Prochain direct').locator('../..');
-  await expect(billet).toContainText('Vers');
-  await expect(billet).toContainText('Beaune');
 });
 
 // D114 : « Réinitialiser » remet à zéro tout ce que la feuille montre (catégories et date), rien d'autre.
