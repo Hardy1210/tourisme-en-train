@@ -10,6 +10,10 @@ import {
   formaterDuree,
   formaterKg,
   formaterPrix,
+  libelleCo2Accessible,
+  libelleFaisable,
+  libelleJournee,
+  motTrainsParJour,
   prochainTrainDirect,
   sansTrainsPartis,
 } from './presentation';
@@ -193,5 +197,30 @@ describe('billetDestination', () => {
   it('train annoncé déjà parti : mise à jour, jamais « plus de train »', () => {
     const d = { ...avec(null, null), prochainPerime: true };
     expect(billetDestination(d, true)).toEqual({ etat: 'miseAJour' });
+  });
+});
+
+describe('textes de la carte de destination (repris par la carte d’Explorer avec destination)', () => {
+  it('« 1er 05:09 · dernier retour 22:39 » ; sans retour direct, le premier départ seul', () => {
+    const premierDepart = heure(18540, '05:09');
+    expect(libelleJournee({ premierDepart, dernierRetour: heure(81540, '22:39') })).toBe(
+      '1er 05:09 · dernier retour 22:39',
+    );
+    expect(libelleJournee({ premierDepart, dernierRetour: null })).toBe('1er 05:09');
+  });
+
+  it('« 27 trains/jour » au pluriel, « 1 train/jour » au singulier', () => {
+    expect(motTrainsParJour(27)).toBe('trains/jour');
+    expect(motTrainsParJour(2)).toBe('trains/jour');
+    expect(motTrainsParJour(1)).toBe('train/jour');
+  });
+
+  it('la pastille de la journée : faisable, ou retour tôt', () => {
+    expect(libelleFaisable(true)).toBe('Faisable dans la journée');
+    expect(libelleFaisable(false)).toBe('Retour tôt, plutôt sur 2 jours');
+  });
+
+  it('le CO₂ lu à voix haute, avec la virgule française', () => {
+    expect(libelleCo2Accessible(4.8)).toBe('4,8 kilos de CO₂ économisés, aller-retour');
   });
 });

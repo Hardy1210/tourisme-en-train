@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { accesGare, accesGareProche, lienItineraire } from './acces-gare';
+import { accesGare, accesGareProche, lienItineraire, parkingVeloUtile } from './acces-gare';
 
 // Paramètres du dépôt (`acces`, D091) : marche 4,5 km/h, détour 1,3, à pied jusqu'à 2 000 m mesurés avec le
 // détour, soit 1 538 m à vol d'oiseau.
@@ -103,5 +103,17 @@ describe('lienItineraire : la gare seule, jamais la position (règle 5)', () => 
     expect(lien.pathname).toBe('/maps/dir/');
     expect(lien.searchParams.get('destination')).toBe('47.32319,5.02731');
     expect([...lien.searchParams.keys()].sort()).toEqual(['api', 'destination']);
+  });
+});
+
+describe('parkingVeloUtile : la ligne « Parking vélo à la gare » de « Votre gare » (D097)', () => {
+  it('à 3,2 km avec un parking vélo : la ligne s’affiche ; sans parking, non', () => {
+    expect(parkingVeloUtile(3200, true)).toBe(true);
+    expect(parkingVeloUtile(3200, false)).toBe(false);
+  });
+
+  it('à pied (1 538 m) : pas de ligne, même avec un parking ; sans distance connue : jamais', () => {
+    expect(parkingVeloUtile(1538, true)).toBe(false);
+    expect(parkingVeloUtile(null, true)).toBe(false);
   });
 });

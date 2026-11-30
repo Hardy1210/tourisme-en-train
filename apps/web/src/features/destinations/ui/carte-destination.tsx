@@ -9,7 +9,11 @@ import {
   couleurTranche,
   formaterKg,
   formaterPrix,
+  libelleCo2Accessible,
+  libelleFaisable,
+  libelleJournee,
   MENTION_ESTIMATION,
+  motTrainsParJour,
 } from '../presentation';
 import type { DestinationAffichee } from '../presentation';
 import { BilletProchainTrain } from './billet-prochain-train';
@@ -36,7 +40,6 @@ export function CarteDestination({
   enAvant,
   surSurvol,
 }: Proprietes) {
-  const trains = d.nbTrains > 1 ? 'trains' : 'train';
   return (
     <Carte
       // Repère pour faire défiler la feuille jusqu'à la première destination trouvée (D084).
@@ -65,7 +68,7 @@ export function CarteDestination({
             )}
           </div>
           <span className="tabular mt-0.5 text-sm whitespace-nowrap text-muted-foreground">
-            <strong className="text-foreground">{d.nbTrains}</strong> {trains}/jour
+            <strong className="text-foreground">{d.nbTrains}</strong> {motTrainsParJour(d.nbTrains)}
           </span>
         </div>
 
@@ -77,10 +80,7 @@ export function CarteDestination({
 
         <p className="tabular flex items-center gap-1.5 text-sm text-muted-foreground">
           <TrainFront aria-hidden="true" className="size-4 flex-none" />
-          <span>
-            1er {d.premierDepart.texte}
-            {d.dernierRetour && ` · dernier retour ${d.dernierRetour.texte}`}
-          </span>
+          <span>{libelleJournee(d)}</span>
         </p>
 
         <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -95,11 +95,11 @@ export function CarteDestination({
             ) : (
               <Moon aria-hidden="true" className="size-3.5" />
             )}
-            {d.faisableJournee ? 'Faisable dans la journée' : 'Retour tôt, plutôt sur 2 jours'}
+            {libelleFaisable(d.faisableJournee)}
           </span>
           {d.co2EconomiseKg !== null && (
             <span
-              aria-label={`${formaterKg(d.co2EconomiseKg)} kilos de CO₂ économisés, aller-retour`}
+              aria-label={libelleCo2Accessible(d.co2EconomiseKg)}
               className="tabular flex items-center gap-1 text-sm font-bold whitespace-nowrap text-eco"
             >
               <Leaf aria-hidden="true" className="size-4" />−{formaterKg(d.co2EconomiseKg)} kg CO₂

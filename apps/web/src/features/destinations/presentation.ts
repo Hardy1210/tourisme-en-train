@@ -124,6 +124,24 @@ export const MENTION_ESTIMATION = 'estimation';
 /** « 3,2 » : la virgule française, un chiffre après. */
 export const formaterKg = (kg: number): string => kg.toFixed(1).replace('.', ',');
 
+/** « 27 trains/jour », « 1 train/jour » : le mot seul, le nombre est écrit à part (en gras). */
+export const motTrainsParJour = (nombre: number): string =>
+  nombre > 1 ? 'trains/jour' : 'train/jour';
+
+/** « 1er 05:09 · dernier retour 22:39 » ; sans retour direct ce jour, le premier départ seul. */
+export function libelleJournee(d: Pick<Destination, 'premierDepart' | 'dernierRetour'>): string {
+  const premier = `1er ${d.premierDepart.texte}`;
+  return d.dernierRetour ? `${premier} · dernier retour ${d.dernierRetour.texte}` : premier;
+}
+
+/** Pastille de la journée : un aller-retour dans la journée, ou pas (`faisable_journee`, D040). */
+export const libelleFaisable = (faisable: boolean): string =>
+  faisable ? 'Faisable dans la journée' : 'Retour tôt, plutôt sur 2 jours';
+
+/** Ce que lit un lecteur d'écran pour « −3,2 kg CO₂ » : l'aller-retour, comparé à la voiture. */
+export const libelleCo2Accessible = (kg: number): string =>
+  `${formaterKg(kg)} kilos de CO₂ économisés, aller-retour`;
+
 /** Prochaine durée à proposer quand rien ne correspond ; null si c'est déjà la plus grande. */
 export function dureeElargie(actuelle: number, options: readonly number[]): number | null {
   return [...options].sort((a, b) => a - b).find((option) => option > actuelle) ?? null;
