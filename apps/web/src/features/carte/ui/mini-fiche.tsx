@@ -74,16 +74,22 @@ function PastilleCategorie({ categorie }: { categorie: Categorie }) {
   );
 }
 
+/**
+ * Une seule ligne, l'icône de pas collée au texte, au format des cartes de lieux (« ≈ 9 min · 626 m », l'icône dit
+ * « à pied ») ; trop longue, elle finit par « … » (Hardy, 01/12).
+ */
 const LigneAPied = ({ children }: { children: ReactNode }) => (
-  <p className="tabular flex items-center gap-1 text-sm text-muted-foreground">
+  <p className="tabular flex min-w-0 items-center gap-1 text-sm text-muted-foreground">
     <Footprints aria-hidden="true" className="size-4 flex-none" />
-    <span className="min-w-0">{children}</span>
+    <span className="min-w-0 truncate">{children}</span>
   </p>
 );
 
 /**
  * Corps commun des mini-fiches de lieu : la vignette en arc bordée de jaune (`vignette-arc`, comme les lieux de
- * la fiche destination) ; sans photo, l'icône de la catégorie en grand et en transparence.
+ * la fiche destination) ; sans photo, l'icône de la catégorie en grand et en transparence. Sa hauteur fixe donne
+ * celle de la mini-fiche : le texte (catégorie sur une ligne, nom sur deux au plus, temps à pied sur une) tient
+ * toujours dedans, l'arc ne bouge donc jamais (Hardy, 01/12).
  */
 function CorpsLieu({
   lieu,
@@ -115,7 +121,7 @@ function CorpsLieu({
           )}
         </span>
       </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-1 py-3 pl-3">
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-2 pl-1.5">
         {lieu ? (
           <>
             <PastilleCategorie categorie={lieu.categorie} />
@@ -155,7 +161,7 @@ export function MiniFicheLieu({
         surFermeture={surFermeture}
         trajet={
           <LigneAPied>
-            {formaterDureeEstimee(lieu.dureeMarcheMin)} à pied · {formaterDistance(lieu.distanceM)}
+            {formaterDureeEstimee(lieu.dureeMarcheMin)} · {formaterDistance(lieu.distanceM)}
           </LigneAPied>
         }
       />
@@ -186,10 +192,12 @@ export function MiniFicheLieuCarte({
         trajet={
           gare ? (
             <LigneAPied>
-              {formaterDureeEstimee(gare.dureeMarcheMin)} à pied de la gare de {gare.nom}
+              {formaterDureeEstimee(gare.dureeMarcheMin)} · gare de {gare.nom}
             </LigneAPied>
           ) : (
-            lieu?.commune && <p className="text-sm text-muted-foreground">{lieu.commune}</p>
+            lieu?.commune && (
+              <p className="truncate text-sm text-muted-foreground">{lieu.commune}</p>
+            )
           )
         }
       />
