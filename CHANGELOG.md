@@ -15,6 +15,9 @@
 - Les catégories s'affichent dans un nouvel ordre, le même partout : Patrimoine, Nature, Culture, Enfants, Parcs (barre des catégories, « Filtres », fiche d'une destination).
 - Les catégories et le temps de train choisis sur Explorer sont déjà choisis en arrivant sur l'onglet Lieux, et l'inverse. La distance autour de vous reste propre à Explorer : Lieux montre toujours les lieux à pied des gares.
 
+### Corrigé
+- Le Jardin Darcy, à Dijon, n'apparaît plus deux fois : la fiche « Square Darcy » d'OpenStreetMap était le même jardin.
+
 ## [0.6.0] — 27/11/2026
 
 ### Ajouté

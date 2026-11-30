@@ -205,3 +205,4 @@ datatourisme;"https://data.datatourisme.fr/6/6035fa21-3b06-33c1-b99e-4d1a2d80623
 osm;"node/2096361650";"Pierrier";osm;"node/8068060292";"Perrier";51;0.6;non
 osm;"node/3017636740";"Pierrier";osm;"node/8068060292";"Perrier";59;0.6;non
 osm;"node/3630073664";"Borne-colonne";osm;"node/6418517588";"Borne-colonne de Brienne";37;0.62;oui
+datatourisme;"https://data.datatourisme.fr/6/e40292ea-0502-3fd8-870c-a0faba9b873c";"Jardin Darcy";osm;"way/23575397";"Square Darcy";99;0.30;oui
