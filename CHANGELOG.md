@@ -7,6 +7,9 @@
 
 ## [Non publié]
 
+### Modifié
+- Pendant le chargement, la page « Y aller » et l'onglet Lieux montrent déjà leur forme en gris, aux bonnes hauteurs : rien ne saute quand les réponses arrivent, même sur un réseau lent.
+
 ### Ajouté
 - « Y aller en train », sur la fiche d'un lieu, ouvre une page qui raconte tout le trajet : votre gare, le train (on peut toucher un autre horaire), la gare d'arrivée, la marche jusqu'au lieu avec l'itinéraire à pied, le retour (« Faisable dans la journée » pour le train choisi), le prix estimé et le billet. « Partager » envoie le lien de ce trajet, sans votre position.
 
