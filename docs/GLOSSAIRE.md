@@ -1,6 +1,6 @@
 # Glossaire
 
-> **Version** 1.31 · **Date** 29/11/2026
+> **Version** 1.32 · **Date** 30/11/2026
 > **Dépend de :** —
 > **Utilisé par :** tous les documents et tout le code
 > **Rôle :** un terme = un sens = un nom dans le code. Avant de nommer une variable, une table ou un composant, vérifier ici. Un terme absent ? L'ajouter ici **avant** de l'utiliser.
@@ -32,6 +32,8 @@
 | **Recherche de destination** | Filtre d'Explorer par le nom d'une destination (ville, commune ou gare), sans changer la gare de départ : texte tapé, ou destination touchée dans la liste (D084) | `Recherche`, `recherche`, `destination` (UIC) | *(interface seulement, dans l'adresse de la page)* | Recherche de ville (→ départ, API Adresse) |
 | **Barre du trajet** | Bouton d'une ligne en haut d'Explorer : « Autour de Dijon → Où aller ? » ; le départ ouvre « D'où partez-vous ? », la destination « Où allez-vous ? » (D084) ; sur téléphone, la page « Trajet » (D085) | `BarreTrajet` | — | Puce de localisation (écran Lieux) |
 | **Page « Trajet »** | Sur téléphone, page plein écran avec les champs Départ et Destination, ouverte par la barre du trajet (D085) | `PageTrajet`, `PagePleinEcran` | — | Feuille (sur ordinateur) |
+| **Page « Y aller »** | Page du trajet jusqu'à un lieu (ou jusqu'à une gare) : vous, votre gare, le train choisi, la gare d'arrivée, la marche jusqu'au lieu, le retour, le prix estimé et la billetterie ; ouverte par « Y aller en train » de la fiche d'un lieu ; son adresse est son seul état et se partage (D131) | `EcranYAller`, `AdresseYAller`, `lienYAller` | — | Page « Trajet » (choix du départ et de l'arrivée) ; fiche destination |
+| **Train choisi** | Train aller de la page « Y aller » : celui de l'adresse (`aller`, secondes GTFS du départ) s'il n'est pas encore parti, sinon le prochain (D131) | `trainChoisi`, `aller` | — | Prochain train (carte de destination) |
 | **Mode destination** | État d'Explorer quand une destination est choisie : section « Près de la gare de… » en bas, train vers elle, « Filtres » réduit à « Quand ? » (D089) | `sectionPresDe`, `modeDestination` | — | Recherche de destination (le texte tapé) |
 | **Bulle (carte)** | Groupe de lieux proches sur la carte, avec leur nombre ; elle se divise en zoomant, jusqu'aux icônes (D092 ; remplace la bulle par gare de D088) | `CoucheLieux`, `COUCHE_BULLES` | — | Point de la gare, icône de lieu |
 | **Niveau d'accès** | Comment rejoindre un lieu depuis la gare, d'après sa distance à pied : « pied » (≤ `acces.rayonPiedM`), « vélo » (≤ `acces.rayonVeloM`), sinon « loin » (D091) | `NiveauAcces`, `niveauAcces` | — | Distance à pied |
@@ -180,3 +182,4 @@
 | 26/11/2026 | 1.29 | Description ajoutée — D123 |
 | 26/11/2026 | 1.30 | Lieu ajouté, accès particulier, bloc de fiche (prévus, E19) |
 | 29/11/2026 | 1.31 | Incontournable — D129 |
+| 30/11/2026 | 1.32 | Page « Y aller », train choisi — D131 |

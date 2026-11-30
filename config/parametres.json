@@ -165,6 +165,7 @@
     "destinations": 150,
     "destinationsParPage": 10,
     "trains": 20,
+    "pastillesHoraires": 3,
     "mobilites": 20,
     "geocodage": 6
   },

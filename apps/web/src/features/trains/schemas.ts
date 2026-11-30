@@ -37,6 +37,12 @@ export const schemaReponseTrains = z.object({
   aller: z.array(schemaTrain),
   retour: z.array(schemaTrain),
   dernierRetour: schemaTrain.nullable(),
+  /**
+   * Nombre de retours directs après l'arrivée du premier aller, **avant** la limite de la liste
+   * (`limites.trains`) : « + 15 retours après 10:25 » de la page « Y aller ». Absent des réponses gardées
+   * hors ligne avant son ajout : lu comme null, et la ligne ne s'affiche pas.
+   */
+  nbRetours: z.number().int().nullable().default(null),
 });
 
 /** Arrêts du prochain train direct, du départ à l'arrivée : la ligne dessinée sur la carte (D074). */

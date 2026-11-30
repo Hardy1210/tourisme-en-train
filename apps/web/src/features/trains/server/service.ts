@@ -50,6 +50,7 @@ export async function trains(
     aller: allers.map(versTrain),
     retour: retours.slice(0, limite).map(versTrain),
     dernierRetour: dernier ? versTrain(dernier) : null,
+    nbRetours: retours.length,
   };
 }
 

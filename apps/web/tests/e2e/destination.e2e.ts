@@ -152,9 +152,7 @@ test('une destination inconnue et une date hors horaires ont leur message', asyn
   await expect(page.getByRole('button', { name: /Revenir à aujourd/ })).toBeVisible();
 });
 
-test('la fiche d’un lieu s’ouvre, propose le train et revient à la destination', async ({
-  page,
-}) => {
+test('la fiche d’un lieu s’ouvre et propose le trajet en train jusqu’à lui', async ({ page }) => {
   await page.goto(lien(BEAUNE));
   await page
     .getByRole('link', { name: /Exemple - / })
@@ -163,9 +161,10 @@ test('la fiche d’un lieu s’ouvre, propose le train et revient à la destinat
   await expect(page).toHaveURL(/\/lieux\/.+\?depuis=EX000001&date=2026-11-18$/);
   await expect(page.getByRole('heading', { level: 1, name: /Exemple - / })).toBeVisible();
 
+  // Page « Y aller » (30/11) : le trajet jusqu'au lieu, depuis la même gare et la même date.
   await page.getByRole('link', { name: 'Y aller en train' }).click();
-  await expect(page).toHaveURL(/onglet=trains/);
-  await expect(page.getByRole('region', { name: 'Aller' })).toBeVisible();
+  await expect(page).toHaveURL(/\/y-aller\?depuis=EX000001&vers=EX000002&lieu=.+&date=2026-11-18$/);
+  await expect(page.getByRole('list', { name: 'Le trajet' })).toBeVisible();
 });
 
 test('le bouton repère met le lieu en avant sur la carte ; Échap referme la pilule', async ({

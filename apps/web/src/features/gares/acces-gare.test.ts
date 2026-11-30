@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { accesGare, accesGareProche, lienItineraire, parkingVeloUtile } from './acces-gare';
+import {
+  accesGare,
+  accesGareProche,
+  lienItineraire,
+  ligneAcces,
+  parkingVeloUtile,
+} from './acces-gare';
 
 // Paramètres du dépôt (`acces`, D091) : marche 4,5 km/h, détour 1,3, à pied jusqu'à 2 000 m mesurés avec le
 // détour, soit 1 538 m à vol d'oiseau.
@@ -106,6 +112,26 @@ describe('lienItineraire : la gare seule, jamais la position (règle 5)', () => 
   });
 });
 
+// Page « Y aller » : de la gare d'arrivée au lieu, deux points connus d'avance, jamais la position.
+describe('lienItineraire avec un départ : à pied, de la gare d’arrivée au lieu', () => {
+  const gare = { lat: 47.02193, lon: 4.83901 };
+  const lieu = { lat: 47.02101, lon: 4.83749 };
+
+  it('Plans : départ, arrivée et mode à pied', () => {
+    const lien = new URL(lienItineraire(lieu, 'plans', gare));
+    expect(lien.searchParams.get('saddr')).toBe('47.02193,4.83901');
+    expect(lien.searchParams.get('daddr')).toBe('47.02101,4.83749');
+    expect(lien.searchParams.get('dirflg')).toBe('w');
+  });
+
+  it('Google Maps : départ, arrivée et mode à pied, jamais en voiture', () => {
+    const lien = new URL(lienItineraire(lieu, 'google', gare));
+    expect(lien.searchParams.get('origin')).toBe('47.02193,4.83901');
+    expect(lien.searchParams.get('destination')).toBe('47.02101,4.83749');
+    expect(lien.searchParams.get('travelmode')).toBe('walking');
+  });
+});
+
 describe('parkingVeloUtile : la ligne « Parking vélo à la gare » de « Votre gare » (D097)', () => {
   it('à 3,2 km avec un parking vélo : la ligne s’affiche ; sans parking, non', () => {
     expect(parkingVeloUtile(3200, true)).toBe(true);
@@ -115,5 +141,29 @@ describe('parkingVeloUtile : la ligne « Parking vélo à la gare » de « Votre
   it('à pied (1 538 m) : pas de ligne, même avec un parking ; sans distance connue : jamais', () => {
     expect(parkingVeloUtile(1538, true)).toBe(false);
     expect(parkingVeloUtile(null, true)).toBe(false);
+  });
+});
+
+describe('ligneAcces : la ligne d’accès de « Votre gare » et de la page « Y aller »', () => {
+  it('à 1 538 m : à pied, avec la distance ; à 1 540 m sans parking : à vol d’oiseau', () => {
+    expect(ligneAcces(1538, false)).toEqual({
+      mode: 'pied',
+      fort: '≈ 27 min à pied',
+      discret: '· 1,5 km',
+    });
+    expect(ligneAcces(1540, false)).toEqual({
+      mode: 'volOiseau',
+      fort: '1,5 km',
+      discret: "à vol d'oiseau",
+    });
+  });
+
+  it('à 3,2 km avec un parking vélo : à vélo ; sans parking : à vol d’oiseau', () => {
+    expect(ligneAcces(3200, true)).toEqual({
+      mode: 'velo',
+      fort: '≈ 17 min à vélo',
+      discret: '· 3,2 km',
+    });
+    expect(ligneAcces(3200, false).mode).toBe('volOiseau');
   });
 });

@@ -14,6 +14,7 @@ import { CarteLieuxDifferee } from '@/features/carte/ui/carte-lieux-differee';
 import { useDateDuJour } from '@/lib/utiliser-date-du-jour';
 import { ErreurClient } from '@/lib/http/client';
 import { useRetour } from '@/lib/utiliser-retour';
+import { lienYAller } from '@/features/y-aller/adresse';
 import { useFicheLieu } from '../hooks';
 import type { ContexteTrajet } from '../liens';
 import { APPARENCE_CATEGORIE, IconeCategorie } from './icone-categorie';
@@ -157,12 +158,14 @@ export function EcranLieu({ cle, trajet }: { cle: string; trajet: ContexteTrajet
       {trajet && gareProche && (
         <PiedFiche>
           <Bouton asChild className="w-full">
+            {/* Page « Y aller » : le trajet jusqu'au lieu, depuis la gare de départ choisie (maquette B, 30/11). */}
             <Link
-              href={`/destinations/${gareProche.uic}?${new URLSearchParams({
+              href={lienYAller({
                 depuis: trajet.depuis,
-                onglet: 'trains',
-                ...(trajet.date ? { date: trajet.date } : {}),
-              }).toString()}`}
+                vers: gareProche.uic,
+                lieu: lieu.cle,
+                date: trajet.date,
+              })}
             >
               <TrainFront aria-hidden="true" className="size-4.5" />Y aller en train
             </Link>

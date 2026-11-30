@@ -53,6 +53,30 @@ export function accesGareProche(
 }
 
 /**
+ * Ligne d'accès à sa gare (« Votre gare », page « Y aller »), d'après `accesGare` : le mode, puis un texte fort et
+ * un texte discret, « ≈ 12 min à pied » · « · 900 m », ou « 2,9 km » · « à vol d'oiseau » (D097, D102).
+ */
+export function ligneAcces(
+  volOiseauM: number,
+  parkingVelo: boolean,
+): { mode: 'pied' | 'velo' | 'volOiseau'; fort: string; discret: string } {
+  const acces = accesGare(volOiseauM, parkingVelo);
+  if (acces.dureeMarcheMin !== null)
+    return {
+      mode: 'pied',
+      fort: `${formaterDureeEstimee(acces.dureeMarcheMin)} à pied`,
+      discret: `· ${acces.distance}`,
+    };
+  if (acces.dureeVeloMin !== null)
+    return {
+      mode: 'velo',
+      fort: `${formaterDureeEstimee(acces.dureeVeloMin)} à vélo`,
+      discret: `· ${acces.distance}`,
+    };
+  return { mode: 'volOiseau', fort: formaterDistance(volOiseauM), discret: "à vol d'oiseau" };
+}
+
+/**
  * « Parking vélo à la gare » sous le nom de « Votre gare » : seulement quand la gare se rejoint à vélo, dont le
  * parking est la preuve (D097). Sans distance connue (gare choisie à la main), jamais.
  */
@@ -64,20 +88,29 @@ export function parkingVeloUtile(volOiseauM: number | null, parkingVelo: boolean
 export type ApplicationCartes = 'plans' | 'google';
 
 /**
- * Lien vers l'application de cartes, avec la gare pour seule destination : le téléphone part de sa propre
- * position, que Wagoo ne met jamais dans le lien (règle 5). Aucun calcul d'itinéraire chez nous (règle 6).
+ * Lien vers l'application de cartes. Sans `depuis` : la gare pour seule destination, le téléphone part de sa
+ * propre position, que Wagoo ne met jamais dans le lien (règle 5). Avec `depuis` (la gare d'arrivée, page « Y
+ * aller ») : le trajet **à pied** de ce point connu jusqu'au lieu, jamais en voiture. Aucun calcul d'itinéraire
+ * chez nous (règle 6).
  */
 export function lienItineraire(
-  gare: { lat: number; lon: number },
+  arrivee: { lat: number; lon: number },
   application: ApplicationCartes,
+  depuis?: { lat: number; lon: number },
 ): string {
-  const destination = `${gare.lat},${gare.lon}`;
+  const destination = `${arrivee.lat},${arrivee.lon}`;
+  const origine = depuis && `${depuis.lat},${depuis.lon}`;
   const { apple, google } = parametres.itineraire;
   const lien = new URL(application === 'plans' ? apple : google);
-  if (application === 'plans') lien.searchParams.set('daddr', destination);
-  else {
+  if (application === 'plans') {
+    if (origine) lien.searchParams.set('saddr', origine);
+    lien.searchParams.set('daddr', destination);
+    if (origine) lien.searchParams.set('dirflg', 'w');
+  } else {
     lien.searchParams.set('api', '1');
+    if (origine) lien.searchParams.set('origin', origine);
     lien.searchParams.set('destination', destination);
+    if (origine) lien.searchParams.set('travelmode', 'walking');
   }
   return lien.toString();
 }

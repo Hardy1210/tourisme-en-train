@@ -160,6 +160,8 @@ describe('/api/trains', () => {
     expect(reponse.aller[0]?.arrivee.texte).toBe('07:22');
     expect(reponse.retour.map((t) => t.depart.texte)).toEqual(['18:44']);
     expect(reponse.dernierRetour?.arrivee.texte).toBe('19:06');
+    // Page « Y aller » : le nombre de retours, compté avant la limite de la liste.
+    expect(reponse.nbRetours).toBe(1);
   });
 
   it('depuis=08:00 : le train de 07:00 disparaît ; premier aller 23:50 (arrivée 00:15) → plus aucun retour utile, dernier retour indiqué', async () => {
@@ -167,6 +169,7 @@ describe('/api/trains', () => {
     expect(reponse.aller.map((t) => t.depart.texte)).toEqual(['23:50']);
     expect(reponse.retour).toEqual([]);
     expect(reponse.dernierRetour?.depart.texte).toBe('18:44');
+    expect(reponse.nbRetours).toBe(0);
   });
 
   it('aujourd’hui à 07:30 (sans « depuis ») : à partir de l’heure actuelle', async () => {

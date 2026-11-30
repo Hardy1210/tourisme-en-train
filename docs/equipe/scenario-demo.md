@@ -1,7 +1,7 @@
 # Scénario de la démo mobile (5 minutes)
 
 > **État : BROUILLON d'entraînement, à valider par Hardy** après le parcours complet sur l'iPhone.
-> **Version** 0.3 · **Date** 29/11/2026
+> **Version** 0.4 · **Date** 30/11/2026
 > **Dépend de :** `docs/00-vision.md` § 1 à 3, `docs/equipe/pitch.md`, `docs/etapes/E16-livraison-soutenance.md`
 > **Utilisé par :** la soutenance du 03/12 (démo en direct, ou vidéo enregistrée à l'avance, D126)
 > **Document de référence pour :** le déroulé de la démo, les gestes et les phrases à dire.
@@ -61,7 +61,7 @@ Et aussi l'habitant de la région, qui découvre des lieux proches qu'il ne conn
 - **Geste :**
   1. Onglet **Lieux** → les rangées par gare, avec leurs photos.
   2. Ouvrir **l'Hôtel-Dieu – Hospices de Beaune** (16 min à pied de la gare) : photo, texte de Wikipédia avec son crédit, horaires.
-  3. « **Y aller en train** » → les horaires depuis Dijon. ⚠ Défaut vu par Hardy le 27/11 (voir plus bas) : à corriger ou à éviter avant la répétition.
+  3. « **Y aller en train** » → la page « Y aller » (D131) : le train depuis Dijon, la marche de la gare de Beaune jusqu'aux Hospices, le retour (« Faisable dans la journée »), le prix estimé et « Acheter mon billet ». Toucher un autre horaire : le retour se recompte.
 - **À dire :** « Un touriste ne connaît pas les noms des villes. Il part d'une envie, d'une photo, et Wagoo lui donne le train pour y aller. »
 
 ### 3:30 – 4:20 · Personne 3 : le voyageur dont le train a du retard
@@ -88,7 +88,7 @@ Hardy fait le parcours complet de la démo sur le téléphone ; chaque défaut e
 
 | Point | Ce qu'on sait (27/11) | À faire |
 |---|---|---|
-| **« Y aller en train » n'affiche pas d'horaires** (fiche d'un lieu ouverte depuis l'onglet Lieux) | Le bouton ouvre l'onglet Trains de la gare la plus proche du lieu, depuis la gare de départ choisie. Pistes à vérifier : lieu dont la gare est **la gare de départ elle-même** (un lieu de Dijon depuis Dijon : aucun train Dijon → Dijon), gare sans train direct ce jour-là, ou affichage qui ne se met pas à jour | **Reporté par Hardy (29/11)** : à reprendre plus tard, avec plus de précision (`A-FAIRE` § 3) ; dans la démo, ne pas toucher « Y aller en train » |
+| **« Y aller en train » n'affiche pas d'horaires** (fiche d'un lieu ouverte depuis l'onglet Lieux) | Le bouton ouvrait l'onglet Trains de la gare la plus proche du lieu, et Dijon → Dijon n'a aucun train | **Réglé le 30/11 (D131)** : le bouton ouvre la page « Y aller » ; un lieu de la ville de départ y montre la marche seule. À essayer sur l'iPhone avant la répétition |
 | **Onglet Lieux : quels lieux en premier ?** | Décidé le 29/11 (D129) : une rangée « Les incontournables » en tête, d'après la fréquentation 2024 ; les rangées des gares ne changent pas | Construite le 29/11 (#220, #221) : depuis Dijon, 10 lieux en tête (Hospices de Beaune d'abord) ; essai de Hardy sur l'iPhone, puis fusion ; à montrer au touriste (personne 2) |
 | **Ordre des catégories** | Fait le 29/11 (D130) : patrimoine, nature, culture, enfants, parcs, partout (barre d'Explorer et de Lieux, « Filtres », fiche destination) ; réglage `lieux.ordreCategories` | Vérifier sur l'iPhone que la barre d'Explorer reste lisible (« Patrimoine » est plus long) |
 | **Écran Sources** | Classé par usage (trains, lieux, transports, carte et calculs). Vérifié le 29/11 : « API SNCF (temps réel) » et « Lignes par région » **ne sont pas affichées** (`affichee: false`, pas encore utilisées) ; 30 sources en ligne ; les deux documents de fréquentation des incontournables s'y ajoutent | Rien à corriger ; le signalement du 27/11 venait d'une lecture du fichier de configuration (L98) |
@@ -104,3 +104,4 @@ Hardy fait le parcours complet de la démo sur le téléphone ; chaque défaut e
 | 0.1 | 27/11/2026 | Premier déroulé : 5 minutes, trois personnes (mère de famille, touriste, train en retard), points à vérifier sur l'iPhone |
 | 0.2 | 28/11/2026 | « À vérifier » : gel après plusieurs gestes, mesures dans un téléphone simulé et deux suspects |
 | 0.3 | 29/11/2026 | « À vérifier » : gel non reproduit sur l'iPhone, « Y aller en train » reporté, « Les incontournables » décidés (D129) |
+| 0.4 | 30/11/2026 | Personne 2, geste 3 : la page « Y aller » ; « Y aller en train » réglé (D131) |

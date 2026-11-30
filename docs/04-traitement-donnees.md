@@ -1,6 +1,6 @@
 # 04 — Traitement des données (ETL) et calculs métier
 
-> **Version** 1.36 · **Date** 29/11/2026
+> **Version** 1.37 · **Date** 30/11/2026
 > **Dépend de :** `02-sources-donnees.md`, `03-base-de-donnees.md`, `GLOSSAIRE.md`
 > **Utilisé par :** fiches E02 → E07, E09 (calculs d'impact), `05-api.md`
 > **Document de référence pour :** le pipeline ETL, ses algorithmes, le fichier `config/parametres.json`, les formules de distance, durée, CO₂ et prix.
@@ -78,7 +78,7 @@ Validé par **un seul schéma Zod**, dans `packages/commun/src/parametres.ts`, i
   ],
   "regroupementParcChateau": { "distanceM": 500 },
   "mobilite": { "regroupementQuaisM": 100 },
-  "limites": { "gares": 3, "lieux": 50, "lieuxParRangee": 8, "rangeesParPage": 6, "lieuxParCategorie": 5, "destinations": 150, "destinationsParPage": 10, "trains": 20, "mobilites": 20, "geocodage": 6 },
+  "limites": { "gares": 3, "lieux": 50, "lieuxParRangee": 8, "rangeesParPage": 6, "incontournablesMax": 20, "lieuxParCategorie": 5, "destinations": 150, "destinationsParPage": 10, "trains": 20, "pastillesHoraires": 3, "mobilites": 20, "geocodage": 6 },
   "impact": {
     "source": "ADEME — Impact CO2",
     "dateReleve": "2026-11-03",
@@ -535,3 +535,4 @@ Implémentés dans `apps/web/src/lib/geo`, `lib/dates`, `lib/impact`, testés en
 | 26/11/2026 | 1.34 | § 4.5 : « retirer » masque le lieu au lieu de le supprimer — D124 |
 | 29/11/2026 | 1.35 | § 3 et § 4.6 quinquies : « Les incontournables » (`incontournables`), marche à suivre pour modifier la liste — D129 |
 | 29/11/2026 | 1.36 | § 2 : `lieux.ordreCategories`, ordre d'affichage des catégories (les 5, chacune une fois) — D130 |
+| 30/11/2026 | 1.37 | § 2 : `limites.pastillesHoraires` (page « Y aller ») et `limites.incontournablesMax`, absente de l'exemple — D131 |

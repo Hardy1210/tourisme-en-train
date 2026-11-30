@@ -1,7 +1,6 @@
 import { Bike, Footprints, MapPin } from 'lucide-react';
-import { formaterDistance, formaterDureeEstimee } from '@/lib/geo/formats';
 
-import { accesGare } from '../acces-gare';
+import { ligneAcces } from '../acces-gare';
 import { LienItineraire } from './lien-itineraire';
 
 type Proprietes = {
@@ -13,15 +12,13 @@ type Proprietes = {
   coordonnees: { lat: number; lon: number };
 };
 
+/** Icône de chaque mode d'accès, la même partout (« Votre gare », page « Y aller »). */
+export const ICONES_ACCES = { pied: Footprints, velo: Bike, volOiseau: MapPin } as const;
+
 /** Ligne d'accès : à pied jusqu'à `rayonPiedM`, à vélo avec un parking, sinon à vol d'oiseau (D097, D102). */
 function LigneAcces({ distanceM, parkingVelo }: { distanceM: number; parkingVelo: boolean }) {
-  const acces = accesGare(distanceM, parkingVelo);
-  const [Icone, fort, discret] =
-    acces.dureeMarcheMin !== null
-      ? [Footprints, `${formaterDureeEstimee(acces.dureeMarcheMin)} à pied`, `· ${acces.distance}`]
-      : acces.dureeVeloMin !== null
-        ? [Bike, `${formaterDureeEstimee(acces.dureeVeloMin)} à vélo`, `· ${acces.distance}`]
-        : [MapPin, formaterDistance(distanceM), "à vol d'oiseau"];
+  const { mode, fort, discret } = ligneAcces(distanceM, parkingVelo);
+  const Icone = ICONES_ACCES[mode];
   return (
     <>
       <span className="flex size-8 flex-none items-center justify-center rounded-pill bg-tuile-sur-marque-bg">
@@ -43,7 +40,7 @@ export function AccesVotreGare({ distanceM, parkingVelo, coordonnees }: Propriet
   return (
     <div className="flex items-center gap-2.5">
       {distanceM !== null && <LigneAcces distanceM={distanceM} parkingVelo={parkingVelo} />}
-      <LienItineraire gare={coordonnees} surMarque />
+      <LienItineraire vers={coordonnees} apparence="surMarque" />
     </div>
   );
 }
