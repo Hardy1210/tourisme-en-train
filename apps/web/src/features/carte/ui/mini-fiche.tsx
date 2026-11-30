@@ -1,10 +1,13 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Footprints, MapPinOff, TrainFront, X } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Bouton, BoutonFermer } from '@/components/ui/bouton';
+import type { Categorie } from '@tourisme/commun';
+import { Bouton } from '@/components/ui/bouton';
+import { Squelette } from '@/components/ui/squelette';
 import {
   formaterDuree,
   formaterNombreLieux,
+  motTrainsParJour,
   totalLieux,
 } from '@/features/destinations/presentation';
 import { PastillesCategories } from '@/features/destinations/ui/pastilles-categories';
@@ -12,106 +15,128 @@ import type { Destination } from '@/features/destinations/schemas';
 import type { LieuResume } from '@/features/lieux/schemas';
 import { useFicheLieu } from '@/features/lieux/hooks';
 import { lienLieu } from '@/features/lieux/liens';
-import { APPARENCE_CATEGORIE } from '@/features/lieux/ui/icone-categorie';
-import { BoutonCreditPhoto, PhotoLieu } from '@/features/lieux/ui/photo-lieu';
+import { APPARENCE_CATEGORIE, IconeCategorie } from '@/features/lieux/ui/icone-categorie';
+import { PhotoLieu } from '@/features/lieux/ui/photo-lieu';
 import { formaterDistance, formaterDureeEstimee } from '@/lib/geo/formats';
 
-function Cadre({
-  titre,
-  surFermeture,
-  children,
-}: {
-  titre: string;
-  surFermeture: () => void;
-  children: ReactNode;
-}) {
+// Mini-fiches de la carte d'Explorer (maquettes Popups-Retenus et Popups-Gare-Boutons V1, 30/11) : un lieu ou une
+// gare, ✕ en haut à droite, un rond jaune en bas à droite qui ouvre sa fiche. Pas de ⓘ de crédit : il est sur
+// la fiche du lieu (D103, Hardy, 30/11).
+
+/** Place de la mini-fiche : juste au-dessus de la feuille, qu'elle suit (D072) ; cachée feuille tout en haut. */
+function Cadre({ titre, children }: { titre: string; children: ReactNode }) {
   return (
-    // Sur mobile, la carte passe sous l'en-tête, pas la feuille : ce cadre part du même point qu'elle (D072).
-    // Feuille tout en haut : plus de carte à voir, la fiche se cache et revient quand la feuille redescend.
     <div className="pointer-events-none absolute inset-x-3 top-(--en-tete-hauteur) bottom-0 lg:top-0 max-lg:in-data-[feuille=plein]:hidden">
-      <div className="pointer-events-auto absolute inset-x-0 top-[calc(var(--resultats-haut)-2rem)] flex -translate-y-full flex-col gap-1 rounded-lg bg-surface-raised px-3 py-2 shadow-float transition-[top] duration-(--duree-feuille) ease-feuille">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="min-w-0 truncate text-lg font-bold">{titre}</h3>
-          <BoutonFermer className="-mr-2" onClick={surFermeture} />
-        </div>
+      <section
+        aria-label={titre}
+        className="pointer-events-auto absolute inset-x-0 top-[calc(var(--resultats-haut)-2rem)] flex -translate-y-full overflow-hidden rounded-carte bg-surface-raised shadow-float transition-[top] duration-(--duree-feuille) ease-feuille"
+      >
         {children}
-      </div>
+      </section>
     </div>
   );
 }
 
-export function MiniFicheDestination({
-  destination: d,
-  lien,
-  surFermeture,
-}: {
-  destination: Destination;
-  lien: string;
-  surFermeture: () => void;
-}) {
-  const nombre = totalLieux(d.lieuxParCategorie);
+/** Le rond jaune de la maquette : ouvre la fiche ; son nom (« Voir le lieu ») reste lu par VoiceOver. */
+function RondOuvrir({ lien, nom }: { lien: string; nom: string }) {
   return (
-    <Cadre titre={d.titre} surFermeture={surFermeture}>
-      <p className="tabular text-sm text-muted-foreground">
-        {formaterDuree(d.dureeMin)} en train direct · {d.nbTrains}{' '}
-        {d.nbTrains > 1 ? 'trains' : 'train'}/jour
-      </p>
-      {nombre > 0 && (
-        <>
-          <p className="tabular text-sm font-semibold">
-            {formaterNombreLieux(nombre)} à voir à pied depuis la gare
-          </p>
-          <PastillesCategories lieuxParCategorie={d.lieuxParCategorie} className="mt-0.5" />
-        </>
-      )}
-      <Bouton variante="sortie" asChild className="mt-1 self-end">
-        <Link href={lien}>
-          Voir la sortie
-          <ArrowRight aria-hidden="true" className="size-4" />
-        </Link>
-      </Bouton>
-    </Cadre>
+    <Bouton variante="sortie" forme="icone" asChild className="rounded-pill">
+      <Link href={lien} aria-label={nom}>
+        <ArrowRight aria-hidden="true" className="size-5" />
+      </Link>
+    </Bouton>
   );
 }
+
+/** ✕ dans un petit rond (maquette), au centre d'une zone de toucher de 44 px, en haut à droite. */
+function Fermer({ surFermeture }: { surFermeture: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label="Fermer"
+      onClick={surFermeture}
+      className="-mt-1.5 -mr-1.5 flex size-touch flex-none cursor-pointer items-center justify-center"
+    >
+      <span className="flex size-7 items-center justify-center rounded-pill bg-primary-soft text-primary-soft-foreground">
+        <X aria-hidden="true" className="size-4" />
+      </span>
+    </button>
+  );
+}
+
+/** Pastille de catégorie de la maquette : icône et libellé. */
+function PastilleCategorie({ categorie }: { categorie: Categorie }) {
+  return (
+    <span className="inline-flex items-center gap-1 self-start rounded-pill bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary-soft-foreground">
+      <IconeCategorie categorie={categorie} className="size-3.5" />
+      {APPARENCE_CATEGORIE[categorie].libelle}
+    </span>
+  );
+}
+
+const LigneAPied = ({ children }: { children: ReactNode }) => (
+  <p className="tabular flex items-center gap-1 text-sm text-muted-foreground">
+    <Footprints aria-hidden="true" className="size-4 flex-none" />
+    <span className="min-w-0">{children}</span>
+  </p>
+);
 
 /**
- * Corps commun des mini-fiches de lieu : vignette carrée à gauche (si le lieu a une photo), dans la hauteur
- * du texte et du bouton, pour que la mini-fiche ne grandisse pas (D103) ; ⓘ dans son coin.
+ * Corps commun des mini-fiches de lieu : la vignette en arc bordée de jaune (`vignette-arc`, comme les lieux de
+ * la fiche destination) ; sans photo, l'icône de la catégorie en grand et en transparence.
  */
-function CorpsMiniFicheLieu({
+function CorpsLieu({
   lieu,
-  texte,
   cle,
+  trajet,
+  surFermeture,
 }: {
   lieu: Pick<LieuResume, 'nom' | 'categorie' | 'photo'> | null;
-  texte: ReactNode;
   cle: string;
+  /** « ≈ 16 min à pied · 1,2 km », ou la commune. */
+  trajet: ReactNode;
+  surFermeture: () => void;
 }) {
   return (
-    <div className="flex items-end gap-3">
-      {lieu?.photo && (
-        <div className="relative flex-none">
-          <PhotoLieu
-            photo={lieu.photo}
-            nom={lieu.nom}
-            categorie={lieu.categorie}
-            format="vignette"
-            className="size-16 rounded-lg"
-            classeIcone="size-7"
-          />
-          <BoutonCreditPhoto photo={lieu.photo} className="absolute -right-3.5 -bottom-3.5" />
-        </div>
-      )}
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        {texte}
-        <Bouton variante="sortie" asChild className="self-end">
-          <Link href={lienLieu(cle)}>
-            Voir le lieu
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
-        </Bouton>
+    <>
+      <span className="vignette-arc">
+        <span className="vignette-arc-contenu">
+          {lieu ? (
+            <PhotoLieu
+              photo={lieu.photo}
+              nom={lieu.nom}
+              categorie={lieu.categorie}
+              format="vignette"
+              className="size-full items-start justify-start bg-hero-bg p-3"
+              classeIcone="size-16 text-hero-foreground opacity-40"
+            />
+          ) : (
+            <span className="block size-full bg-hero-bg" />
+          )}
+        </span>
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-1 py-3 pl-3">
+        {lieu ? (
+          <>
+            <PastilleCategorie categorie={lieu.categorie} />
+            <h3 className="line-clamp-2 font-display text-md leading-tight font-extrabold">
+              {lieu.nom}
+            </h3>
+            {trajet}
+          </>
+        ) : (
+          <>
+            <Squelette className="h-5 w-20 rounded-pill" />
+            <Squelette className="h-5 w-36" />
+            <Squelette className="h-4 w-28" />
+          </>
+        )}
       </div>
-    </div>
+      <div className="flex flex-none flex-col items-end justify-between py-2 pr-2">
+        <Fermer surFermeture={surFermeture} />
+        <RondOuvrir lien={lienLieu(cle)} nom="Voir le lieu" />
+      </div>
+    </>
   );
 }
 
@@ -123,15 +148,15 @@ export function MiniFicheLieu({
   surFermeture: () => void;
 }) {
   return (
-    <Cadre titre={lieu.nom} surFermeture={surFermeture}>
-      <CorpsMiniFicheLieu
+    <Cadre titre={lieu.nom}>
+      <CorpsLieu
         lieu={lieu}
         cle={lieu.cle}
-        texte={
-          <p className="tabular text-sm text-muted-foreground">
-            {APPARENCE_CATEGORIE[lieu.categorie].libelle} ·{' '}
+        surFermeture={surFermeture}
+        trajet={
+          <LigneAPied>
             {formaterDureeEstimee(lieu.dureeMarcheMin)} à pied · {formaterDistance(lieu.distanceM)}
-          </p>
+          </LigneAPied>
         }
       />
     </Cadre>
@@ -139,8 +164,8 @@ export function MiniFicheLieu({
 }
 
 /**
- * Mini-fiche d'un lieu touché parmi tous les lieux de la carte (D091) : la carte ne connaît que sa clé,
- * le nom et la catégorie arrivent avec sa fiche.
+ * Mini-fiche d'un lieu touché parmi tous les lieux de la carte (D091) : la carte ne connaît que sa clé, le reste
+ * arrive avec sa fiche. Le temps à pied est celui de sa gare la plus proche (Hardy, 30/11), sinon sa commune.
  */
 export function MiniFicheLieuCarte({
   cle,
@@ -150,20 +175,80 @@ export function MiniFicheLieuCarte({
   surFermeture: () => void;
 }) {
   const fiche = useFicheLieu(cle);
+  const lieu = fiche.data ?? null;
+  const gare = lieu?.garesProches[0];
   return (
-    <Cadre titre={fiche.data?.nom ?? 'Chargement…'} surFermeture={surFermeture}>
-      <CorpsMiniFicheLieu
-        lieu={fiche.data ?? null}
+    <Cadre titre={lieu?.nom ?? 'Chargement…'}>
+      <CorpsLieu
+        lieu={lieu}
         cle={cle}
-        texte={
-          fiche.data && (
-            <p className="text-sm text-muted-foreground">
-              {APPARENCE_CATEGORIE[fiche.data.categorie].libelle}
-              {fiche.data.commune ? ` · ${fiche.data.commune}` : ''}
-            </p>
+        surFermeture={surFermeture}
+        trajet={
+          gare ? (
+            <LigneAPied>
+              {formaterDureeEstimee(gare.dureeMarcheMin)} à pied de la gare de {gare.nom}
+            </LigneAPied>
+          ) : (
+            lieu?.commune && <p className="text-sm text-muted-foreground">{lieu.commune}</p>
           )
         }
       />
+    </Cadre>
+  );
+}
+
+/** Mini-fiche d'une gare de destination (maquette Popups-Gare-Boutons, V1 : rond jaune à droite). */
+export function MiniFicheDestination({
+  destination: d,
+  lien,
+  surFermeture,
+}: {
+  destination: Destination;
+  lien: string;
+  surFermeture: () => void;
+}) {
+  const nombre = totalLieux(d.lieuxParCategorie);
+  const avecLieux = d.lieuxCharges && nombre > 0;
+  return (
+    <Cadre titre={d.titre}>
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-3">
+        <div className="flex items-start gap-2.5">
+          <span className="flex size-10 flex-none items-center justify-center rounded-md bg-hero-bg text-hero-foreground">
+            <TrainFront aria-hidden="true" className="size-5" />
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <h3 className="truncate font-display text-lg leading-tight font-extrabold">
+              {d.titre}
+            </h3>
+            <p className="tabular flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
+              <span className="rounded-pill bg-pastille-train-bg px-2 text-xs leading-5 font-bold text-pastille-train-texte">
+                {formaterDuree(d.dureeMin)} direct
+              </span>
+              {d.nbTrains} {motTrainsParJour(d.nbTrains)}
+            </p>
+          </div>
+          <Fermer surFermeture={surFermeture} />
+        </div>
+        {avecLieux && (
+          <p className="tabular text-sm font-semibold">
+            {formaterNombreLieux(nombre)} à pied de la gare
+          </p>
+        )}
+        {/* Une seule ligne : les catégories, ou « Hors région », puis le rond jaune. */}
+        <div className="flex items-center justify-between gap-2">
+          {avecLieux ? (
+            <PastillesCategories lieuxParCategorie={d.lieuxParCategorie} />
+          ) : !d.lieuxCharges ? (
+            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              <MapPinOff aria-hidden="true" className="size-4 flex-none" />
+              Hors région · trains seulement
+            </p>
+          ) : (
+            <span />
+          )}
+          <RondOuvrir lien={lien} nom="Voir la sortie" />
+        </div>
+      </div>
     </Cadre>
   );
 }
