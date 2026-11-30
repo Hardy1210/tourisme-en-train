@@ -159,3 +159,43 @@ test('un lien « à pied » partagé, sans position : le lieu et l’itinéraire
     /travelmode=walking/,
   );
 });
+
+// Hardy, 30/11 : position autorisée, la page « Y aller » commence par « Vous » ; pendant le chargement, sa place
+// est déjà là (Y3), et « Autour de … » et la distance jusqu'à la gare, qui arrivent après, ne poussent rien.
+test.describe('réseau lent, position connue (Y3)', () => {
+  test.use({ geolocation: { latitude: 47.3233, longitude: 5.0272 }, permissions: ['geolocation'] });
+
+  test('Explorer → « Y aller » : « Vous » a sa place pendant le chargement, rien ne saute', async ({
+    page,
+  }) => {
+    await page.goto('/?date=2026-11-18&recherche=Beaune&destination=EX000002');
+    const yAller = page.getByRole('link', { name: 'Y aller', exact: true });
+    await expect(yAller).toBeVisible();
+    // La position est en mémoire ; à partir d'ici, toutes les réponses arrivent 1,5 s après la page.
+    await page.route('**/api/**', async (requete) => {
+      await new Promise((fin) => setTimeout(fin, 1500));
+      await requete.fallback();
+    });
+    await page.evaluate(() => {
+      const fenetreJs = window as unknown as { decalage: number };
+      fenetreJs.decalage = 0;
+      new PerformanceObserver((liste) => {
+        for (const entree of liste.getEntries() as (PerformanceEntry & {
+          value: number;
+          hadRecentInput: boolean;
+        })[]) {
+          if (!entree.hadRecentInput) fenetreJs.decalage += entree.value;
+        }
+      }).observe({ type: 'layout-shift' });
+    });
+    await yAller.click();
+    await expect(page).toHaveURL(/\/y-aller\?/);
+    await expect(retour(page)).toContainText('Dernier direct 18:44');
+    await expect(trajet(page).getByText('Vous', { exact: true })).toBeVisible();
+    await page.waitForTimeout(1500);
+    const decalage = await page.evaluate(
+      () => (window as unknown as { decalage: number }).decalage,
+    );
+    expect(decalage, 'CLS de « Y aller », position connue').toBeLessThan(0.1);
+  });
+});

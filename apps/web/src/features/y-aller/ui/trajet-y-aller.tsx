@@ -73,6 +73,18 @@ export function TrajetYAller({ y, actions }: { y: YAller; actions: Actions }) {
     // Maquette Y3 : la structure du trajet dès l'ouverture, aux hauteurs du contenu qui arrive.
     return (
       <ol aria-label="Le trajet" aria-busy="true" className="flex flex-col">
+        {/* Position connue : la place de « Vous » et du chemin jusqu'à la gare (Hardy, 30/11). */}
+        {y.vous && (
+          <>
+            <PointSquelette />
+            <TronconTrajet mode="pied">
+              <Squelette className="h-5 w-44" />
+              <div className="flex min-h-touch items-center">
+                <Squelette className="h-7 w-48 rounded-pill" />
+              </div>
+            </TronconTrajet>
+          </>
+        )}
         <PointSquelette />
         <TronconTrajet mode="train">
           <HorairesAller trains={{ etat: 'chargement' }} surReessai={y.reessayer} {...actions} />
