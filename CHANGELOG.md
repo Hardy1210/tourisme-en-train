@@ -8,6 +8,7 @@
 ## [Non publié]
 
 ### Ajouté
+- Dans Explorer, une destination choisie tient en une seule carte : votre gare, le prochain train direct vers elle, la journée, le prix estimé, puis « Voir la sortie » et « Y aller ». Le train n'est plus écrit deux fois.
 - « Y aller en train », sur la fiche d'un lieu, ouvre une page qui raconte tout le trajet : votre gare, le train (on peut toucher un autre horaire), la gare d'arrivée, la marche jusqu'au lieu avec l'itinéraire à pied, le retour (« Faisable dans la journée » pour le train choisi), le prix estimé et le billet. « Partager » envoie le lien de ce trajet, sans votre position.
 
 ### Corrigé
