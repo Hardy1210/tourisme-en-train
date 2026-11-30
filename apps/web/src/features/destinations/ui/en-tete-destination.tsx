@@ -7,7 +7,7 @@ import { Bouton } from '@/components/ui/bouton';
 import { Puce } from '@/components/ui/puce';
 import { useDateDuJour } from '@/lib/utiliser-date-du-jour';
 import { joursDuWeekEnd, libelleDate } from '@/features/explorer/date';
-import { formaterDuree } from '../presentation';
+import { formaterDuree, libelleFaisable, motTrainsParJour } from '../presentation';
 import type { FicheDestination } from '../schemas';
 
 type Proprietes = {
@@ -55,15 +55,13 @@ export function EnTeteDestination({ fiche, date, surRetour, surOuvrirDate, surDa
             <strong className="font-semibold text-page-marque-texte">
               {formaterDuree(liaison.dureeMin)} direct
             </strong>
-            · {liaison.nbTrains} {liaison.nbTrains > 1 ? 'trains' : 'train'}/jour
+            · {liaison.nbTrains} {motTrainsParJour(liaison.nbTrains)}
           </p>
         )}
         {liaison && (
           <Badge variante={liaison.faisableJournee ? 'eco' : 'neutre'} className="self-start">
             {liaison.faisableJournee ? <Check aria-hidden="true" /> : <Moon aria-hidden="true" />}
-            {liaison.faisableJournee
-              ? 'Faisable dans la journée'
-              : 'Retour tôt, plutôt sur 2 jours'}
+            {libelleFaisable(liaison.faisableJournee)}
           </Badge>
         )}
       </div>
