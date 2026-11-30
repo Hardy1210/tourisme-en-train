@@ -24,6 +24,26 @@
 
 ---
 
+## 30/11/2026 — Étapes E11/E12/E17 — 0.7.0 en ligne, page « Y aller », Retour fixe, « Y aller » à pied
+**Fait :**
+- Problème UI/UX de Hardy écouté : avec une destination choisie, la feuille d'Explorer écrivait deux fois le même train ; la fiche d'un lieu menait à la page de la ville, sans dire comment y aller. Diagramme de flux en page (artifact privé, 5 versions), idées de Hardy évaluées une à une, avis de l'autre Claude comparé (chemin à pied calculé à l'avance par OSRM ou Valhalla : juste ; « Voir la sortie » oublié dans Explorer : juste) ; maquettes de Hardy `Architecture-Y-Aller-B` et `Etats-Y-Aller` (Y1 à Y12) ; étude d'impact validée (3 PR, « Changer » retiré de la première version)
+- **0.7.0 en ligne** : sauvegarde du poste, horaires rechargés (fenêtre 30/11 → 29/01/2027, 2 993 trajets, 276 952 liaisons ; Dijon → Beaune le 03/12 inchangé), Darcy (#224), version (#225) ; sauvegarde du VPS, Redeploy (migration `0019`), contrôle, données (empreinte et 13 comptages identiques), Redeploy, contrôle (`dateDonnees` 30/11, 10 incontournables depuis Dijon), iPhone bon, tag `v0.7.0`
+- **#226** (remise en ordre de « Votre gare » et des textes de la carte, sans changement visible : classes comparées une à une) ; **#227** (page « Y aller » : adresse seul état, `useYAller` unique, `trajet.ts` pur, `nbRetours` ajouté à `/api/trains`, « Itinéraire à pied » depuis la gare, « Partager ») ; retours de Hardy sur l'iPhone : pied de la fiche destination tel quel, « Voir la gare » en bouton `sur-marque` dans le bloc Retour, petites pastilles ; **#228** (Retour fixe sur la fiche d'un lieu, test d'abord) ; les trois fusionnées
+- **#229** (Explorer : une seule carte quand une destination est choisie, « Voir la sortie » et « Y aller » ; plus de défilement automatique vers elle, test d'abord), **#230** (garde-fous du chargement : CLS de 0 à 0,058 sur 5 écrans, réseau et photos ralentis ; aucun à corriger), **#231** (« Y aller » à pied depuis vous : le Château de Pouilly n'a aucune gare à pied ; bouton de la fiche par une règle pure, position jamais dans l'adresse, L99 pour le jury) : ouvertes
+**Décisions :** D131 (page « Y aller »), D132 (à pied depuis vous, dans #231)
+**Problèmes rencontrés :**
+- `photos --hors-ligne` et `descriptions_wikipedia --hors-ligne` en échec dans une copie de travail : `data/brut` n'y est pas ; fichiers copiés, relancés, rien d'écrit entre-temps
+- `verifier` oublié dans deux copies avant de pousser : un test unitaire de `BarreRetour` (#228) et deux `console.log` de tests (#230) ; corrigés, règle ajoutée au § 9
+- Le premier test du défilement passait sur l'ancien code : ouvrir l'adresse ne déclenche pas le défilement de la page « Trajet » ; refait avec le vrai geste, puis en comptant les demandes de centrage (1 à 2 avant, 0 après)
+- Tunnel Cloudflare refusé (429) après plusieurs lancements : accepté une minute plus tard
+- Parcours `explorer.e2e.ts:128`, `:145`, `:185`, `:200` en échec sur GitHub ou en local ; `:200` (mobile) aussi sur `main` le 30/11
+**À valider par Hardy :**
+- #229 et #231 sur l'iPhone, puis les fusions ; le ménage du VPS ; redémarrer le VPS après la soutenance seulement
+**Prochaine action :**
+- Fusions #229 → #230 → #231 (reportée sur `main`), puis 0.8.0 (`CLAUDE.md` § 9)
+**Vérifications :** `pnpm verifier` ✅ sur `main` (`5672d51`, 909 tests), #229 (907), #230 (909), #231 (914) ; intégration ✅ (233) sur #227 ; parcours des sujets ✅ (#227 : 105 ; #229 : 117 ; #231 : 54) ; GitHub : `verifier`, `integration`, `image` ✅ sur chaque PR
+**Commit :** sauvegarde dans une PR de contexte
+
 ## 29/11/2026 (soir) — Étapes E11/E16 — Incontournables fusionnés, ordre des catégories, écran Sources vérifié
 **Fait :**
 - #219 (sauvegarde), #220 (incontournables, données) et #221 (la rangée) fusionnées par Hardy ; conflits réglés à chaque fois (`DECISIONS` : D128 avant D129 ; `A-FAIRE` et `HISTORIQUE-CLAUDE` : les deux côtés gardés ; `config/sources.json` : les deux documents de fréquentation visibles, voulu par #221)
