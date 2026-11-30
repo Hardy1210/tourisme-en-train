@@ -1,6 +1,7 @@
 import { Bandeau } from '@/components/ui/bandeau';
 import { Bouton } from '@/components/ui/bouton';
 import { Squelette } from '@/components/ui/squelette';
+import type { ContexteTrajet } from '../liens';
 import type { LieuResume } from '../schemas';
 import { CarteLieuSurPhoto } from './carte-lieu-sur-photo';
 
@@ -11,6 +12,8 @@ type Proprietes = {
   chargement: boolean;
   erreur: boolean;
   surReessai: () => void;
+  /** Gare de départ et date : la fiche du lieu propose le trajet (« Y aller », « Y aller en train »). */
+  trajet: ContexteTrajet;
 };
 
 /**
@@ -24,6 +27,7 @@ export function SectionAPied({
   chargement,
   erreur,
   surReessai,
+  trajet,
 }: Proprietes) {
   return (
     <section aria-labelledby="a-pied" className="flex flex-col gap-3">
@@ -60,7 +64,7 @@ export function SectionAPied({
       {lieux !== undefined && lieux.length > 0 && (
         <ul className="scrollbar-none -mx-4 flex snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pt-0.5 pb-2 lg:mx-0 lg:px-0">
           {lieux.map((lieu) => (
-            <CarteLieuSurPhoto key={lieu.cle} lieu={lieu} />
+            <CarteLieuSurPhoto key={lieu.cle} lieu={lieu} trajet={trajet} />
           ))}
         </ul>
       )}

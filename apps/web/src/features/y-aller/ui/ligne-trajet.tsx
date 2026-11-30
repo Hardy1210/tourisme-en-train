@@ -1,6 +1,8 @@
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Squelette } from '@/components/ui/squelette';
+import { ligneAcces } from '@/features/gares/acces-gare';
+import { ICONES_ACCES } from '@/features/gares/ui/acces-votre-gare';
 import { cn } from '@/lib/classes';
 
 // Ligne du trajet de la page « Y aller » (maquette B, 3a) : des points (vous, les gares, le lieu) reliés par des
@@ -68,5 +70,26 @@ export function PointSquelette() {
         <Squelette className="h-3.5 w-24" />
       </div>
     </li>
+  );
+}
+
+/**
+ * Accès, même règle que « Votre gare » (D097) : à pied, à vélo avec un parking, ou la distance à vol d'oiseau.
+ * Vers sa gare de départ, ou vers le lieu depuis vous (sans parking : à pied ou la distance, D132).
+ */
+export function LigneAcces({
+  distanceM,
+  parkingVelo,
+}: {
+  distanceM: number;
+  parkingVelo: boolean;
+}) {
+  const { mode, fort, discret } = ligneAcces(distanceM, parkingVelo);
+  const Icone = ICONES_ACCES[mode];
+  return (
+    <span className="tabular flex items-center gap-1.5 text-sm font-semibold">
+      <Icone aria-hidden="true" className="size-4 flex-none" />
+      {fort} {discret}
+    </span>
   );
 }

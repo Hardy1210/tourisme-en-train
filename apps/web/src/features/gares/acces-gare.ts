@@ -90,13 +90,15 @@ export type ApplicationCartes = 'plans' | 'google';
 /**
  * Lien vers l'application de cartes. Sans `depuis` : la gare pour seule destination, le téléphone part de sa
  * propre position, que Wagoo ne met jamais dans le lien (règle 5). Avec `depuis` (la gare d'arrivée, page « Y
- * aller ») : le trajet **à pied** de ce point connu jusqu'au lieu, jamais en voiture. Aucun calcul d'itinéraire
+ * aller ») : le trajet **à pied** de ce point connu jusqu'au lieu, jamais en voiture. `aPied` sans `depuis` : à pied
+ * depuis la position du téléphone, qu'il connaît seul (page « Y aller » à pied). Aucun calcul d'itinéraire
  * chez nous (règle 6).
  */
 export function lienItineraire(
   arrivee: { lat: number; lon: number },
   application: ApplicationCartes,
   depuis?: { lat: number; lon: number },
+  aPied: boolean = depuis !== undefined,
 ): string {
   const destination = `${arrivee.lat},${arrivee.lon}`;
   const origine = depuis && `${depuis.lat},${depuis.lon}`;
@@ -105,12 +107,12 @@ export function lienItineraire(
   if (application === 'plans') {
     if (origine) lien.searchParams.set('saddr', origine);
     lien.searchParams.set('daddr', destination);
-    if (origine) lien.searchParams.set('dirflg', 'w');
+    if (aPied) lien.searchParams.set('dirflg', 'w');
   } else {
     lien.searchParams.set('api', '1');
     if (origine) lien.searchParams.set('origin', origine);
     lien.searchParams.set('destination', destination);
-    if (origine) lien.searchParams.set('travelmode', 'walking');
+    if (aPied) lien.searchParams.set('travelmode', 'walking');
   }
   return lien.toString();
 }

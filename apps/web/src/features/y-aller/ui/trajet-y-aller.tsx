@@ -1,31 +1,17 @@
 import { Footprints, LocateFixed, MapPin, TrainFront } from 'lucide-react';
-import { ligneAcces } from '@/features/gares/acces-gare';
-import { ICONES_ACCES } from '@/features/gares/ui/acces-votre-gare';
 import { Squelette } from '@/components/ui/squelette';
 import { LienItineraire } from '@/features/gares/ui/lien-itineraire';
 import { formaterDistance, formaterDureeEstimee } from '@/lib/geo/formats';
 import { TEXTES_Y_ALLER as T } from '../contenu';
 import type { YAller } from '../use-y-aller';
 import { HorairesAller } from './horaires-aller';
-import { PointSquelette, PointTrajet, TronconTrajet } from './ligne-trajet';
+import { LigneAcces, PointSquelette, PointTrajet, TronconTrajet } from './ligne-trajet';
 
 type Actions = {
   surChoix: (departS: number) => void;
   surDemain: () => void;
   surAutreDate: () => void;
 };
-
-/** Accès à sa gare de départ, même règle que « Votre gare » (D097) : à pied, à vélo avec un parking, ou la distance. */
-function LigneAcces({ distanceM, parkingVelo }: { distanceM: number; parkingVelo: boolean }) {
-  const { mode, fort, discret } = ligneAcces(distanceM, parkingVelo);
-  const Icone = ICONES_ACCES[mode];
-  return (
-    <span className="tabular flex items-center gap-1.5 text-sm font-semibold">
-      <Icone aria-hidden="true" className="size-4 flex-none" />
-      {fort} {discret}
-    </span>
-  );
-}
 
 /** La marche et le lieu en attente (maquette Y3) : mêmes hauteurs que la marche chargée. */
 function MarcheSquelette() {
@@ -87,6 +73,18 @@ export function TrajetYAller({ y, actions }: { y: YAller; actions: Actions }) {
     // Maquette Y3 : la structure du trajet dès l'ouverture, aux hauteurs du contenu qui arrive.
     return (
       <ol aria-label="Le trajet" aria-busy="true" className="flex flex-col">
+        {/* Position connue : la place de « Vous » et du chemin jusqu'à la gare (Hardy, 30/11). */}
+        {y.vous && (
+          <>
+            <PointSquelette />
+            <TronconTrajet mode="pied">
+              <Squelette className="h-5 w-44" />
+              <div className="flex min-h-touch items-center">
+                <Squelette className="h-7 w-48 rounded-pill" />
+              </div>
+            </TronconTrajet>
+          </>
+        )}
         <PointSquelette />
         <TronconTrajet mode="train">
           <HorairesAller trains={{ etat: 'chargement' }} surReessai={y.reessayer} {...actions} />

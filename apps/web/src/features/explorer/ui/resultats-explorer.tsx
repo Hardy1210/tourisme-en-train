@@ -122,6 +122,7 @@ export function ResultatsExplorer({
       chargement={lieux.isPending}
       erreur={lieux.isError}
       surReessai={() => void lieux.refetch()}
+      trajet={{ depuis: gare.uic, date: filtres.date }}
     />
   );
 

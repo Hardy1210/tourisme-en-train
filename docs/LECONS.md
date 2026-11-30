@@ -1,6 +1,6 @@
 # Leçons réutilisables
 
-> **Version** 1.32 · **Date** 30/11/2026
+> **Version** 1.33 · **Date** 30/11/2026
 > **Dépend de :** `DECISIONS.md`, `JOURNAL.md`
 > **Utilisé par :** Hardy (révision, soutenance, futurs projets) ; aucun document ni code n'en dépend
 > **Rôle :** ce que le projet nous a appris **et qui servira ailleurs** : problème → cause → solution → comment l'éviter. `DECISIONS.md` dit ce qu'on a choisi **pour ce projet** ; ici, on garde ce qui est **transposable**.
@@ -711,6 +711,14 @@ Valeurs en g CO₂e/km.
 - **À retenir :** un fichier de configuration dit ce qui peut s'afficher, l'écran dit ce qui s'affiche ; un défaut se prouve là où l'utilisateur le verrait.
 - **Origine :** écran Sources, 29/11.
 
+### L99 — Se servir de la position sans jamais la transmettre (question probable du jury)
+- **Problème :** la page « Y aller » doit montrer « Vous → 12 min à pied → Château de Pouilly », et son lien se partage ; or la règle 5 interdit d'enregistrer ou d'envoyer la position de l'utilisateur.
+- **Cause :** l'habitude est de mettre tout l'état d'une page dans son adresse (pratique pour partager) ; la position y serait alors écrite, puis copiée, envoyée, gardée dans l'historique.
+- **Solution :** l'adresse ne contient que des choses publiques (gares, lieu, date, train). La position reste **en mémoire dans le téléphone, le temps de la visite** : la page la relit pour calculer la distance, sur le téléphone lui-même, sans appel au serveur. « Itinéraire à pied » ouvre Plans ou Google Maps en mode à pied **sans donner de point de départ** : c'est le téléphone qui sait où il est. Un lien partagé ne transmet donc rien : la personne qui le reçoit voit le lieu, et l'itinéraire part de chez elle.
+- **À dire au jury :** « La position ne quitte jamais le téléphone : ni la base, ni les journaux, ni les liens partagés. On s'en sert sur place, puis elle disparaît. Les tests le vérifient : l'adresse copiée par Partager ne contient ni latitude ni longitude. »
+- **À retenir :** séparer ce qui se partage (l'adresse) de ce qui est personnel (la mémoire de l'app) ; un calcul qui peut se faire sur le téléphone n'a pas besoin d'envoyer la donnée.
+- **Origine :** page « Y aller » à pied, 30/11 (D132, règle 5, D058).
+
 ---
 
 
@@ -751,3 +759,4 @@ Valeurs en g CO₂e/km.
 | 28/11/2026 | 1.30 | L96 (reprendre depuis l'état publié, pas depuis la copie locale) |
 | 29/11/2026 | 1.31 | L97 (un classement fait de deux sources de détail différent) |
 | 30/11/2026 | 1.32 | L98 (un défaut d'écran se constate sur l'écran) |
+| 30/11/2026 | 1.33 | L99 (se servir de la position sans jamais la transmettre) |

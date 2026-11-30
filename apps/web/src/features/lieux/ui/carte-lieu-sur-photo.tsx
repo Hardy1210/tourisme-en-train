@@ -24,7 +24,7 @@ export function CarteLieuSurPhoto({
   gare,
 }: {
   lieu: LieuResume;
-  /** Rangées de Lieux : la fiche propose « Y aller en train » ; « Près de vous » : sans trajet. */
+  /** Gare de départ et date (rangées de Lieux, « Près de vous ») : la fiche propose le trajet ; sans : rien. */
   trajet?: ContexteTrajet;
   /** Incontournables : la gare d'arrivée et le temps de train, que la rangée ne dit pas. */
   gare?: { nom: string; dureeTrainMin: number };

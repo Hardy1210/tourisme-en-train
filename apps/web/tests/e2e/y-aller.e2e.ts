@@ -121,3 +121,81 @@ test('réseau lent : la page « Y aller » ne saute pas quand les réponses arri
   const decalage = await page.evaluate(() => (window as unknown as { decalage: number }).decalage);
   expect(decalage, 'CLS de la page « Y aller »').toBeLessThan(0.1);
 });
+
+// D132 : un lieu à pied de vous (« Près de vous ») propose « Y aller », à pied depuis votre position, qui reste
+// dans la mémoire de l'app et n'entre jamais dans l'adresse (règle 5).
+test.describe('à pied depuis vous (D132)', () => {
+  test.use({ geolocation: { latitude: 47.3233, longitude: 5.0272 }, permissions: ['geolocation'] });
+
+  test('« Près de vous » → la fiche → « Y aller » : vous, la marche, le lieu, sans train', async ({
+    page,
+  }) => {
+    await page.goto('/?date=2026-11-18');
+    const presDeVous = page.getByRole('region', { name: 'Près de vous' });
+    await presDeVous.getByRole('link').first().click();
+    await expect(page).toHaveURL(/\/lieux\/.+\?depuis=/);
+    await page.getByRole('link', { name: 'Y aller', exact: true }).click();
+
+    await expect(page).toHaveURL(/\/y-aller\?lieu=[^&]+$/);
+    await expect(page.getByText('Ce lieu est près de vous : pas besoin de train.')).toBeVisible();
+    await expect(trajet(page).getByText('Vous', { exact: true })).toBeVisible();
+    await expect(trajet(page).getByText(/min à pied/)).toBeVisible();
+    const itineraire = trajet(page).getByRole('link', { name: /Itinéraire à pied/ });
+    await expect(itineraire).toHaveAttribute('href', /travelmode=walking/);
+    await expect(itineraire).not.toHaveAttribute('href', /origin=/);
+    await expect(page.getByRole('link', { name: /Acheter mon billet/ })).toHaveCount(0);
+  });
+});
+
+test('un lien « à pied » partagé, sans position : le lieu et l’itinéraire depuis là où l’on est', async ({
+  page,
+}) => {
+  await page.goto('/y-aller?lieu=echantillon-ECH_L01');
+  await expect(page.getByRole('heading', { level: 1, name: /Exemple - / })).toBeVisible();
+  await expect(page.getByText('L’itinéraire à pied part de là où vous êtes.')).toBeVisible();
+  await expect(page.getByText('Vous', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Itinéraire à pied/ })).toHaveAttribute(
+    'href',
+    /travelmode=walking/,
+  );
+});
+
+// Hardy, 30/11 : position autorisée, la page « Y aller » commence par « Vous » ; pendant le chargement, sa place
+// est déjà là (Y3), et « Autour de … » et la distance jusqu'à la gare, qui arrivent après, ne poussent rien.
+test.describe('réseau lent, position connue (Y3)', () => {
+  test.use({ geolocation: { latitude: 47.3233, longitude: 5.0272 }, permissions: ['geolocation'] });
+
+  test('Explorer → « Y aller » : « Vous » a sa place pendant le chargement, rien ne saute', async ({
+    page,
+  }) => {
+    await page.goto('/?date=2026-11-18&recherche=Beaune&destination=EX000002');
+    const yAller = page.getByRole('link', { name: 'Y aller', exact: true });
+    await expect(yAller).toBeVisible();
+    // La position est en mémoire ; à partir d'ici, toutes les réponses arrivent 1,5 s après la page.
+    await page.route('**/api/**', async (requete) => {
+      await new Promise((fin) => setTimeout(fin, 1500));
+      await requete.fallback();
+    });
+    await page.evaluate(() => {
+      const fenetreJs = window as unknown as { decalage: number };
+      fenetreJs.decalage = 0;
+      new PerformanceObserver((liste) => {
+        for (const entree of liste.getEntries() as (PerformanceEntry & {
+          value: number;
+          hadRecentInput: boolean;
+        })[]) {
+          if (!entree.hadRecentInput) fenetreJs.decalage += entree.value;
+        }
+      }).observe({ type: 'layout-shift' });
+    });
+    await yAller.click();
+    await expect(page).toHaveURL(/\/y-aller\?/);
+    await expect(retour(page)).toContainText('Dernier direct 18:44');
+    await expect(trajet(page).getByText('Vous', { exact: true })).toBeVisible();
+    await page.waitForTimeout(1500);
+    const decalage = await page.evaluate(
+      () => (window as unknown as { decalage: number }).decalage,
+    );
+    expect(decalage, 'CLS de « Y aller », position connue').toBeLessThan(0.1);
+  });
+});

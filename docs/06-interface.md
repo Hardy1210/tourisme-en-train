@@ -1,6 +1,6 @@
 # 06 — Interface, design system et PWA
 
-> **Version** 1.64 · **Date** 30/11/2026
+> **Version** 1.65 · **Date** 30/11/2026
 > **Dépend de :** `00-vision.md`, `05-api.md`, `GLOSSAIRE.md`, `apps/web/src/styles/globals.css`
 > **Utilisé par :** fiches E10 → E14
 > **Document de référence pour :** écrans, états, composants, règles d'usage du design system, carte, PWA, accessibilité, textes.
@@ -110,7 +110,7 @@ Rail de navigation à gauche (88 px, `--rail-largeur`) + panneau de 440 px (en-t
 - **Fiche lieu** (maquette `design/maquettes/Fiche-Lieu.dc.html`) : toute la fiche sur le fond de la marque, cartes sur les surfaces de marque (D106). **Haut** : photo pleine largeur, jusqu'en haut de l'écran derrière l'heure et la batterie (`CadreFiche hautPlein`), découpée par un grand cercle bordé de jaune (`entete-arc`, mesures en `cqw`) ; sans photo, même courbe plus basse, icône de la catégorie. Puis titre, pastille de catégorie, Qualité Tourisme, carte des gares, description, bloc horaires + adresse, « Site officiel » à bord fin, mini-carte, source.
 - **Barre du haut de toutes les fiches** (`BarreRetour`) : Retour à gauche, une action à droite (ⓘ de la photo, date de la destination). **Une seule position** (`--retour-haut`, `--retour-bord`, `--retour-zone`, utilitaire `barre-retour`) et **un seul dessin** (rond sombre, `sur-photo`) : aucun écran ne place son bouton Retour lui-même. **Fixe au défilement** : la barre est posée hors de la zone qui défile ; sur la fiche d'un lieu, le crédit ⓘ de la photo reste sur la photo et défile avec elle (Hardy, 30/11). Les pages de lecture (Sources, À propos, Mentions légales, `CadrePage`) ont la même barre depuis le 21/11 ; les pages plein écran d'Explorer (Départ, Trajet), avec un champ de saisie, gardent leur « ← Retour » en texte (choix de Hardy). Vérifié par `barre-retour.e2e.ts`.
 - **Pied des fiches** (`PiedFiche`) : celui de la fiche destination, haut arrondi des feuilles et leur ombre, hauteur qui suit le contenu.
-- **« Y aller en train »** (pied de la fiche d'un lieu ouverte avec une gare de départ) : **depuis D131**, ouvre la page « Y aller » (§ 4 septies) vers la gare la plus proche du lieu ; avant, l'onglet Trains de la fiche destination.
+- **« Y aller en train »** (pied de la fiche d'un lieu ouverte avec une gare de départ) : **depuis D131**, ouvre la page « Y aller » (§ 4 septies) vers la gare la plus proche du lieu ; avant, l'onglet Trains de la fiche destination. **Depuis D132**, le bouton du pied dit **« Y aller »** (icône à pied) quand le lieu est à pied de vous (position déjà connue) ou de la gare de départ, sinon « Y aller en train » ; les cartes de « Près de vous » et « Près de la gare de… » ouvrent aussi la fiche avec la gare de départ.
 
 ## 4 septies. Page « Y aller » (D131)
 Maquettes `design/maquettes/Architecture-Y-Aller-B.dc.html` (3a) et `Etats-Y-Aller.dc.html` (Y1 à Y12). Une vraie page, `/y-aller?depuis=…&vers=…[&lieu=…][&date=…][&aller=…]` : **l'adresse est son seul état** (gares, lieu, date, train choisi), jamais la position.
@@ -119,6 +119,7 @@ Maquettes `design/maquettes/Architecture-Y-Aller-B.dc.html` (3a) et `Etats-Y-All
 - **Retour** (carte) : « Dernier direct 22:39 », « + 15 retours après 10:25 » (ou « Aucun retour direct après … »), pastille « Faisable dans la journée » **pour le train choisi** (le dernier retour laisse la visite et la marche, sans heure affichée) ou « Retour tôt, plutôt sur 2 jours ».
 - **Pied** : **celui de la fiche destination, tel quel** (`PiedDestination`, Hardy, 30/11) : CO₂ économisé et « Comparer », prix estimé (règle 7), « Acheter mon billet » ; rien tant qu'aucun train n'est choisi. « Voir la gare de <gare> › » est un bouton `sur-marque` (forme de « Acheter mon billet », tuile de la marque) en bas du bloc Retour, vers la fiche destination. Les pastilles « Itinéraire jusqu'à la gare » et « Itinéraire à pied » ont la forme de la pastille du CO₂, aux couleurs de la marque, dans une zone de toucher de 44 px.
 - **États** : chargement (« On cherche les trains… »), erreur des horaires (« Impossible de charger les trains », « Réessayer ») ; plus de train aujourd'hui (lune, « Voir demain », « Choisir une date », ni prix ni billet) ; pas de train ce jour-là ; un lieu de la ville de départ (« Ce lieu est dans votre ville : pas besoin de train. », la marche seule, sans billet, Y10) ; hors ligne (« Hors ligne · horaires de votre dernière visite (10:02). ») ; adresse abîmée, gare ou lieu inconnus, date hors des horaires (message simple, barre de retour).
+- **À pied depuis vous (D132)** : `/y-aller?lieu=…`, le lieu seul dans l'adresse. Position connue : « Ce lieu est près de vous : pas besoin de train. », vous (« Autour de <commune> »), la marche (`LigneAcces`, sans parking : à pied ou la distance), « Itinéraire à pied » sans point de départ, le lieu ; ni train, ni retour, ni billet. Sans position (lien partagé) : « L'itinéraire à pied part de là où vous êtes. », le lieu et « Itinéraire à pied ».
 - **Plus tard** (`A-FAIRE` § 3) : la petite carte de la gare au lieu (pointillé, puis vrai chemin calculé à l'avance), « Changer » de gare, des horaires qu'on touche dans l'onglet Trains.
 
 ## 4 quinquies. Horaires d'ouverture d'un lieu (D108)
@@ -265,3 +266,4 @@ Un écran à la fois, celui que Hardy indique ; montré avant de passer au suiva
 | 30/11/2026 | 1.62 | § 4 sexies : Retour fixe au défilement sur la fiche d'un lieu |
 | 30/11/2026 | 1.63 | § 4 sexies et § 4 septies : page « Y aller », ouverte par « Y aller en train » — D131 |
 | 30/11/2026 | 1.64 | § 3 : une seule carte quand une destination est choisie, « Y aller » et « Voir la sortie » — D131 |
+| 30/11/2026 | 1.65 | § 4 sexies et septies : « Y aller » à pied depuis vous — D132 |

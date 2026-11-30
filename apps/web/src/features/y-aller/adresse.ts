@@ -52,3 +52,14 @@ export function lienYAller({
   if (aller !== null) suite.set('aller', String(aller));
   return `/y-aller?${suite.toString()}`;
 }
+
+/** Page « Y aller » à pied depuis vous (D132) : le lieu seul, jamais la position (règle 5). */
+export const lienYAllerAPied = (lieu: string): string =>
+  `/y-aller?${new URLSearchParams({ lieu }).toString()}`;
+
+/** Le lieu d'une adresse « à pied » (ni départ ni arrivée) ; null sinon. */
+export function lireLieuAPied(url: URLSearchParams): string | null {
+  if (url.has('depuis') || url.has('vers')) return null;
+  const lu = schemaCleLieu.safeParse(url.get('lieu'));
+  return lu.success ? lu.data : null;
+}

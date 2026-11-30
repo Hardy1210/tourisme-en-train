@@ -6,7 +6,6 @@ import { useState } from 'react';
 import { BarreRetour } from '@/components/ui/barre-retour';
 import { Bouton } from '@/components/ui/bouton';
 import { CadreFiche } from '@/components/ui/cadre-fiche';
-import { EtatVide } from '@/components/ui/etat-vide';
 import { Squelette } from '@/components/ui/squelette';
 import { lienDestination } from '@/features/destinations/liens';
 import { PiedDestination } from '@/features/destinations/ui/pied-destination';
@@ -21,37 +20,14 @@ import { useRetour } from '@/lib/utiliser-retour';
 import type { AdresseYAller } from '../adresse';
 import { TEXTES_Y_ALLER as T } from '../contenu';
 import { useAdresseYAller } from '../use-adresse-y-aller';
-import { type ProblemeYAller, useYAller } from '../use-y-aller';
+import { useYAller } from '../use-y-aller';
 import { BlocRetour, BlocRetourSquelette } from './bloc-retour';
 import { BoutonPartager } from './bouton-partager';
+import { PageAPied } from './page-a-pied';
+import { PageProbleme } from './page-probleme';
 import { TrajetYAller } from './trajet-y-aller';
 
 type Changer = ReturnType<typeof useAdresseYAller>['changer'];
-
-/** Lien abîmé, gare ou lieu inconnus, date hors des horaires, réseau : un message simple, la barre de retour. */
-function PageProbleme({ probleme, changer }: { probleme: ProblemeYAller; changer: Changer }) {
-  const surRetour = useRetour();
-  const [titre, texte] =
-    probleme === 'introuvable'
-      ? [T.introuvable, T.introuvableTexte]
-      : probleme === 'date'
-        ? [T.dateIndisponible, T.dateIndisponibleTexte]
-        : [T.probleme, T.problemeTexte];
-  return (
-    <CadreFiche fond="marque" carte={null} hautPlein>
-      <BarreRetour surRetour={surRetour} />
-      <div className="flex flex-col gap-3 px-4 pb-4 sous-barre-retour">
-        <EtatVide titre={titre} texte={texte}>
-          {probleme === 'date' && (
-            <Bouton variante="secondaire" onClick={() => changer({ date: null })}>
-              {T.revenirAujourdhui}
-            </Bouton>
-          )}
-        </EtatVide>
-      </div>
-    </CadreFiche>
-  );
-}
 
 function PageYAller({ adresse, changer }: { adresse: AdresseYAller; changer: Changer }) {
   const y = useYAller(adresse);
@@ -61,7 +37,8 @@ function PageYAller({ adresse, changer }: { adresse: AdresseYAller; changer: Cha
   const [feuilleDate, setFeuilleDate] = useState(false);
   const [comparer, setComparer] = useState(false);
 
-  if (y.probleme !== null) return <PageProbleme probleme={y.probleme} changer={changer} />;
+  if (y.probleme !== null)
+    return <PageProbleme probleme={y.probleme} surAujourdhui={() => changer({ date: null })} />;
 
   const pret = y.trains.etat === 'pret' ? y.trains : null;
   const actions = {
@@ -157,7 +134,9 @@ function PageYAller({ adresse, changer }: { adresse: AdresseYAller; changer: Cha
 
 /** Page « Y aller » (maquettes Architecture-Y-Aller-B et Etats-Y-Aller, 30/11) : l'adresse est son seul état. */
 export function EcranYAller() {
-  const { adresse, changer } = useAdresseYAller();
-  if (adresse === null) return <PageProbleme probleme="introuvable" changer={changer} />;
-  return <PageYAller adresse={adresse} changer={changer} />;
+  const { adresse, lieuAPied, changer } = useAdresseYAller();
+  if (adresse !== null) return <PageYAller adresse={adresse} changer={changer} />;
+  // À pied depuis vous (D132) : le lieu seul dans l'adresse.
+  if (lieuAPied !== null) return <PageAPied cle={lieuAPied} />;
+  return <PageProbleme probleme="introuvable" />;
 }
