@@ -1,31 +1,17 @@
 import { Footprints, LocateFixed, MapPin, TrainFront } from 'lucide-react';
-import { ligneAcces } from '@/features/gares/acces-gare';
-import { ICONES_ACCES } from '@/features/gares/ui/acces-votre-gare';
 import { Squelette } from '@/components/ui/squelette';
 import { LienItineraire } from '@/features/gares/ui/lien-itineraire';
 import { formaterDistance, formaterDureeEstimee } from '@/lib/geo/formats';
 import { TEXTES_Y_ALLER as T } from '../contenu';
 import type { YAller } from '../use-y-aller';
 import { HorairesAller } from './horaires-aller';
-import { PointSquelette, PointTrajet, TronconTrajet } from './ligne-trajet';
+import { LigneAcces, PointSquelette, PointTrajet, TronconTrajet } from './ligne-trajet';
 
 type Actions = {
   surChoix: (departS: number) => void;
   surDemain: () => void;
   surAutreDate: () => void;
 };
-
-/** Accès à sa gare de départ, même règle que « Votre gare » (D097) : à pied, à vélo avec un parking, ou la distance. */
-function LigneAcces({ distanceM, parkingVelo }: { distanceM: number; parkingVelo: boolean }) {
-  const { mode, fort, discret } = ligneAcces(distanceM, parkingVelo);
-  const Icone = ICONES_ACCES[mode];
-  return (
-    <span className="tabular flex items-center gap-1.5 text-sm font-semibold">
-      <Icone aria-hidden="true" className="size-4 flex-none" />
-      {fort} {discret}
-    </span>
-  );
-}
 
 /** La marche et le lieu en attente (maquette Y3) : mêmes hauteurs que la marche chargée. */
 function MarcheSquelette() {

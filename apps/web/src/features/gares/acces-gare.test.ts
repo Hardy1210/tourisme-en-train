@@ -132,6 +132,23 @@ describe('lienItineraire avec un départ : à pied, de la gare d’arrivée au l
   });
 });
 
+describe('lienItineraire à pied sans départ : depuis la position du téléphone, jamais écrite (règle 5)', () => {
+  const lieu = { lat: 47.33, lon: 5.04 };
+
+  it('Google Maps : mode à pied, aucune origine ; sans « à pied » : aucun mode', () => {
+    const aPied = new URL(lienItineraire(lieu, 'google', undefined, true));
+    expect(aPied.searchParams.get('travelmode')).toBe('walking');
+    expect(aPied.searchParams.has('origin')).toBe(false);
+    expect(new URL(lienItineraire(lieu, 'google')).searchParams.has('travelmode')).toBe(false);
+  });
+
+  it('Plans : mode à pied, aucune origine', () => {
+    const lien = new URL(lienItineraire(lieu, 'plans', undefined, true));
+    expect(lien.searchParams.get('dirflg')).toBe('w');
+    expect(lien.searchParams.has('saddr')).toBe(false);
+  });
+});
+
 describe('parkingVeloUtile : la ligne « Parking vélo à la gare » de « Votre gare » (D097)', () => {
   it('à 3,2 km avec un parking vélo : la ligne s’affiche ; sans parking, non', () => {
     expect(parkingVeloUtile(3200, true)).toBe(true);

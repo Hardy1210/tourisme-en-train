@@ -38,6 +38,8 @@ type Proprietes = {
   apparence?: 'lien' | 'surMarque' | 'pastille';
   /** Départ connu d'avance (la gare d'arrivée, page « Y aller ») : l'itinéraire à pied depuis ce point. */
   aPiedDepuis?: { lat: number; lon: number };
+  /** À pied depuis la position du téléphone (page « Y aller » à pied) : le mode seul, jamais la position. */
+  aPied?: boolean;
   /** Texte visible, qui devient le nom accessible ; par défaut « Itinéraire » sur la marque. */
   texte?: string;
 };
@@ -46,6 +48,7 @@ export function LienItineraire({
   vers,
   apparence = 'lien',
   aPiedDepuis,
+  aPied,
   texte: libelle,
 }: Proprietes) {
   const appareil = useAppareil();
@@ -71,7 +74,8 @@ export function LienItineraire({
         <ArrowUpRight aria-hidden="true" className="size-4" />
       </>
     );
-  const lien = (application: 'plans' | 'google') => lienItineraire(vers, application, aPiedDepuis);
+  const lien = (application: 'plans' | 'google') =>
+    lienItineraire(vers, application, aPiedDepuis, aPied ?? aPiedDepuis !== undefined);
 
   if (!appareil.startsWith('iphone')) {
     return (

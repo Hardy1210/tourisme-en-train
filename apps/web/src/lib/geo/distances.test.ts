@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  distanceVolOiseauM,
   distanceMarcheM,
   dureeMarcheDepuisAPiedMin,
   dureeMarcheMin,
@@ -63,5 +64,22 @@ describe('niveauAcces', () => {
   it('à vélo jusqu’à 6 000 m compris, loin dès 6 001 m', () => {
     expect(niveauAcces(6000)).toBe('velo');
     expect(niveauAcces(6001)).toBe('loin');
+  });
+});
+
+describe('distanceVolOiseauM : la distance à vol d’oiseau entre deux points', () => {
+  // Gare de Dijon-Ville → place de la Libération (palais des ducs) : environ 1,1 km mesuré sur la carte.
+  const gare = { lat: 47.32319, lon: 5.02731 };
+  const liberation = { lat: 47.32156, lon: 5.04131 };
+
+  it('de la gare de Dijon à la place de la Libération : entre 1 050 et 1 100 m', () => {
+    const distance = distanceVolOiseauM(gare, liberation);
+    expect(distance).toBeGreaterThan(1050);
+    expect(distance).toBeLessThan(1100);
+  });
+
+  it('le même point : 0 m ; dans les deux sens : la même distance', () => {
+    expect(distanceVolOiseauM(gare, gare)).toBe(0);
+    expect(distanceVolOiseauM(liberation, gare)).toBe(distanceVolOiseauM(gare, liberation));
   });
 });

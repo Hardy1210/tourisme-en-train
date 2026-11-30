@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { type AdresseYAller, lienYAller, lireAdresseYAller } from './adresse';
+import { type AdresseYAller, lienYAller, lireAdresseYAller, lireLieuAPied } from './adresse';
 
 /**
  * L'adresse de la page, lue et changée dans l'URL : le seul état de la page. Remplace l'entrée d'historique :
@@ -9,7 +9,10 @@ import { type AdresseYAller, lienYAller, lireAdresseYAller } from './adresse';
  */
 export function useAdresseYAller() {
   const routeur = useRouter();
-  const adresse = lireAdresseYAller(useSearchParams());
+  const url = useSearchParams();
+  const adresse = lireAdresseYAller(url);
+  /** Adresse à pied (D132) : le lieu seul. */
+  const lieuAPied = adresse === null ? lireLieuAPied(url) : null;
 
   /** Un autre train ; une autre date, qui oublie le train choisi. */
   const changer = (modification: { aller: number } | { date: string | null }) => {
@@ -21,5 +24,5 @@ export function useAdresseYAller() {
     routeur.replace(lienYAller(suite), { scroll: false });
   };
 
-  return { adresse, changer };
+  return { adresse, lieuAPied, changer };
 }

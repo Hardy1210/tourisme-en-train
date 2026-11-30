@@ -8,6 +8,8 @@ export const TEXTES_Y_ALLER = {
   lienCopie: 'Lien copié',
   /** Texte envoyé avec le lien : « Hôtel-Dieu - Hospices de Beaune, en train depuis Dijon (Wagoo) ». */
   partage: (titre: string, depart: string) => `${titre}, en train depuis ${depart} (${marque.nom})`,
+  /** Partage de la page à pied : « Château de Pouilly, à pied (Wagoo) ». */
+  partageAPied: (titre: string) => `${titre}, à pied (${marque.nom})`,
   vous: 'Vous',
   autourDe: (commune: string) => `Autour de ${commune}`,
   itineraireGare: 'Itinéraire jusqu’à la gare',
@@ -35,6 +37,12 @@ export const TEXTES_Y_ALLER = {
   pasCeJour: 'Pas de train direct ce jour-là',
   voirDemain: 'Voir demain',
   choisirDate: 'Choisir une date',
+  /** Bouton de la fiche d'un lieu (D132) : à pied, ou en train. */
+  boutonAPied: 'Y aller',
+  boutonTrain: 'Y aller en train',
+  /** Page à pied depuis vous (D132). */
+  presDeVous: 'Ce lieu est près de vous : pas besoin de train.',
+  sansPosition: 'L’itinéraire à pied part de là où vous êtes.',
   /** Maquette Y10 : un lieu dans la ville de la gare de départ. */
   memeVille: 'Ce lieu est dans votre ville : pas besoin de train.',
   horsLigne: (heure: string) => `Hors ligne · horaires de votre dernière visite (${heure}).`,

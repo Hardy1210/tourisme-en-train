@@ -56,3 +56,23 @@ export function niveauAcces(distanceM: number): NiveauAcces {
 export function rayonVolOiseauM(distanceAPiedM: number): number {
   return distanceAPiedM / acces.coefDetour;
 }
+
+/** Rayon moyen de la Terre (m) : une constante physique, pas un réglage. */
+const RAYON_TERRE_M = 6_371_000;
+
+/**
+ * Distance à vol d'oiseau (m, arrondie) entre deux points, formule de haversine : la même mesure que PostGIS
+ * (`ST_Distance` sur `geography`) à quelques mètres près. Sert à la page « Y aller » quand la position est
+ * déjà en mémoire (règle 5 : elle ne sort jamais du téléphone).
+ */
+export function distanceVolOiseauM(
+  a: { lat: number; lon: number },
+  b: { lat: number; lon: number },
+): number {
+  const rad = (degres: number) => (degres * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLon = rad(b.lon - a.lon);
+  const h =
+    Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return Math.round(2 * RAYON_TERRE_M * Math.asin(Math.sqrt(h)));
+}

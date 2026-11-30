@@ -121,3 +121,41 @@ test('réseau lent : la page « Y aller » ne saute pas quand les réponses arri
   const decalage = await page.evaluate(() => (window as unknown as { decalage: number }).decalage);
   expect(decalage, 'CLS de la page « Y aller »').toBeLessThan(0.1);
 });
+
+// D132 : un lieu à pied de vous (« Près de vous ») propose « Y aller », à pied depuis votre position, qui reste
+// dans la mémoire de l'app et n'entre jamais dans l'adresse (règle 5).
+test.describe('à pied depuis vous (D132)', () => {
+  test.use({ geolocation: { latitude: 47.3233, longitude: 5.0272 }, permissions: ['geolocation'] });
+
+  test('« Près de vous » → la fiche → « Y aller » : vous, la marche, le lieu, sans train', async ({
+    page,
+  }) => {
+    await page.goto('/?date=2026-11-18');
+    const presDeVous = page.getByRole('region', { name: 'Près de vous' });
+    await presDeVous.getByRole('link').first().click();
+    await expect(page).toHaveURL(/\/lieux\/.+\?depuis=/);
+    await page.getByRole('link', { name: 'Y aller', exact: true }).click();
+
+    await expect(page).toHaveURL(/\/y-aller\?lieu=[^&]+$/);
+    await expect(page.getByText('Ce lieu est près de vous : pas besoin de train.')).toBeVisible();
+    await expect(trajet(page).getByText('Vous', { exact: true })).toBeVisible();
+    await expect(trajet(page).getByText(/min à pied/)).toBeVisible();
+    const itineraire = trajet(page).getByRole('link', { name: /Itinéraire à pied/ });
+    await expect(itineraire).toHaveAttribute('href', /travelmode=walking/);
+    await expect(itineraire).not.toHaveAttribute('href', /origin=/);
+    await expect(page.getByRole('link', { name: /Acheter mon billet/ })).toHaveCount(0);
+  });
+});
+
+test('un lien « à pied » partagé, sans position : le lieu et l’itinéraire depuis là où l’on est', async ({
+  page,
+}) => {
+  await page.goto('/y-aller?lieu=echantillon-ECH_L01');
+  await expect(page.getByRole('heading', { level: 1, name: /Exemple - / })).toBeVisible();
+  await expect(page.getByText('L’itinéraire à pied part de là où vous êtes.')).toBeVisible();
+  await expect(page.getByText('Vous', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Itinéraire à pied/ })).toHaveAttribute(
+    'href',
+    /travelmode=walking/,
+  );
+});

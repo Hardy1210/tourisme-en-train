@@ -1,6 +1,13 @@
 'use client';
 
-import { ArrowUpRight, BadgeCheck, CalendarRange, MapPin, TrainFront } from 'lucide-react';
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  CalendarRange,
+  Footprints,
+  MapPin,
+  TrainFront,
+} from 'lucide-react';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Bouton } from '@/components/ui/bouton';
@@ -14,7 +21,8 @@ import { CarteLieuxDifferee } from '@/features/carte/ui/carte-lieux-differee';
 import { useDateDuJour } from '@/lib/utiliser-date-du-jour';
 import { ErreurClient } from '@/lib/http/client';
 import { useRetour } from '@/lib/utiliser-retour';
-import { lienYAller } from '@/features/y-aller/adresse';
+import { usePosition } from '@/features/localisation/fournisseur-position';
+import { actionYAller } from '@/features/y-aller/action-lieu';
 import { useFicheLieu } from '../hooks';
 import type { ContexteTrajet } from '../liens';
 import { APPARENCE_CATEGORIE, IconeCategorie } from './icone-categorie';
@@ -27,6 +35,8 @@ export function EcranLieu({ cle, trajet }: { cle: string; trajet: ContexteTrajet
   const fiche = useFicheLieu(cle);
   const grandEcran = useGrandEcran();
   const surRetour = useRetour();
+  // La position, seulement si elle est déjà connue (jamais demandée ici) : « Y aller » à pied (D132).
+  const { position } = usePosition(false);
   const aujourdhui = useDateDuJour();
 
   if (fiche.isPending) {
@@ -66,7 +76,13 @@ export function EcranLieu({ cle, trajet }: { cle: string; trajet: ContexteTrajet
 
   const lieu = fiche.data;
   const { libelle } = APPARENCE_CATEGORIE[lieu.categorie];
-  const gareProche = lieu.garesProches[0];
+  const action = actionYAller({
+    cle: lieu.cle,
+    lieu: { lat: lieu.lat, lon: lieu.lon },
+    garesProches: lieu.garesProches,
+    trajet,
+    position: position.etat === 'trouvee' ? { lat: position.lat, lon: position.lon } : null,
+  });
   const carte = (
     <CarteLieuxDifferee
       gare={null}
@@ -155,19 +171,17 @@ export function EcranLieu({ cle, trajet }: { cle: string; trajet: ContexteTrajet
         </div>
       </div>
 
-      {trajet && gareProche && (
+      {action && (
         <PiedFiche>
+          {/* Page « Y aller » : à pied depuis vous, ou en train depuis la gare de départ (D131, D132). */}
           <Bouton asChild className="w-full">
-            {/* Page « Y aller » : le trajet jusqu'au lieu, depuis la gare de départ choisie (maquette B, 30/11). */}
-            <Link
-              href={lienYAller({
-                depuis: trajet.depuis,
-                vers: gareProche.uic,
-                lieu: lieu.cle,
-                date: trajet.date,
-              })}
-            >
-              <TrainFront aria-hidden="true" className="size-4.5" />Y aller en train
+            <Link href={action.lien}>
+              {action.aPied ? (
+                <Footprints aria-hidden="true" className="size-4.5" />
+              ) : (
+                <TrainFront aria-hidden="true" className="size-4.5" />
+              )}
+              {action.libelle}
             </Link>
           </Bouton>
         </PiedFiche>
