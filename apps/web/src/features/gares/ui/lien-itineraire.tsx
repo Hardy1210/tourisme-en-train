@@ -15,9 +15,14 @@ const CLASSES_LIEN =
 /** Sur la surface de la marque (billet de « Votre gare ») : « Itinéraire » en jaune, zone de toucher de 44 px. */
 const CLASSES_LIEN_SUR_MARQUE =
   'flex min-h-touch flex-none cursor-pointer items-center gap-1 text-sm font-bold whitespace-nowrap text-action-sur-marque underline-offset-4 hover:underline';
-/** Page « Y aller » : la même action en pastille, sur une tuile de la marque. */
+/**
+ * Page « Y aller » : la même action en petite pastille, de la forme de celle du CO₂ (Hardy, 30/11), aux couleurs de
+ * la marque ; la zone de toucher garde 44 px, invisible autour d'elle, comme « Changer » de « Votre gare ».
+ */
+const CLASSES_ZONE_PASTILLE =
+  'inline-flex min-h-touch flex-none cursor-pointer items-center self-start whitespace-nowrap';
 const CLASSES_PASTILLE_SUR_MARQUE =
-  'inline-flex min-h-touch flex-none cursor-pointer items-center gap-1.5 self-start rounded-pill bg-tuile-sur-marque-bg px-3 text-sm font-semibold whitespace-nowrap text-action-sur-marque';
+  'inline-flex items-center gap-1 rounded-pill bg-tuile-sur-marque-bg px-2.5 py-1 text-sm font-semibold text-action-sur-marque';
 const CLASSES_LIGNE =
   'flex min-h-14 w-full items-center gap-3 rounded-md px-1 text-left hover:bg-surface-sunken';
 
@@ -52,23 +57,33 @@ export function LienItineraire({
           className: CLASSES_LIEN_SUR_MARQUE,
           ...(libelle === undefined && { 'aria-label': 'Voir l’itinéraire' }),
         }
-      : { className: apparence === 'pastille' ? CLASSES_PASTILLE_SUR_MARQUE : CLASSES_LIEN };
+      : { className: apparence === 'pastille' ? CLASSES_ZONE_PASTILLE : CLASSES_LIEN };
   const texte = libelle ?? (apparence === 'surMarque' ? 'Itinéraire' : 'Voir l’itinéraire');
+  const contenu =
+    apparence === 'pastille' ? (
+      <span className={CLASSES_PASTILLE_SUR_MARQUE}>
+        {texte}
+        <ArrowUpRight aria-hidden="true" className="size-3.5" />
+      </span>
+    ) : (
+      <>
+        {texte}
+        <ArrowUpRight aria-hidden="true" className="size-4" />
+      </>
+    );
   const lien = (application: 'plans' | 'google') => lienItineraire(vers, application, aPiedDepuis);
 
   if (!appareil.startsWith('iphone')) {
     return (
       <a href={lien('google')} target="_blank" rel="noopener" {...proprietes}>
-        {texte}
-        <ArrowUpRight aria-hidden="true" className="size-4" />
+        {contenu}
       </a>
     );
   }
   return (
     <>
       <button type="button" onClick={() => setOuverte(true)} {...proprietes}>
-        {texte}
-        <ArrowUpRight aria-hidden="true" className="size-4" />
+        {contenu}
       </button>
       <Feuille ouverte={ouverte} surChangement={setOuverte} titre="Ouvrir l’itinéraire avec">
         <ul className="flex flex-col gap-1">

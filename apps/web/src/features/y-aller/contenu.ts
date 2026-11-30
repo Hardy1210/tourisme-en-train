@@ -38,8 +38,6 @@ export const TEXTES_Y_ALLER = {
   /** Maquette Y10 : un lieu dans la ville de la gare de départ. */
   memeVille: 'Ce lieu est dans votre ville : pas besoin de train.',
   horsLigne: (heure: string) => `Hors ligne · horaires de votre dernière visite (${heure}).`,
-  connexionBillet: 'Connexion nécessaire pour acheter le billet',
-  acheter: 'Acheter mon billet',
   voirGare: (gare: string) => `Voir la gare de ${gare}`,
   voirGareDetail: 'tous les trains, les autres lieux',
   introuvable: 'Ce trajet n’existe pas ou plus',

@@ -9,8 +9,10 @@ import { CadreFiche } from '@/components/ui/cadre-fiche';
 import { EtatVide } from '@/components/ui/etat-vide';
 import { Squelette } from '@/components/ui/squelette';
 import { lienDestination } from '@/features/destinations/liens';
+import { PiedDestination } from '@/features/destinations/ui/pied-destination';
 import { libelleDate } from '@/features/explorer/date';
 import { FeuilleDate } from '@/features/explorer/ui/feuille-date';
+import { FeuilleComparer } from '@/features/impact/ui/feuille-comparer';
 import { decalerJours } from '@/lib/dates/calendrier';
 import { secondesVersHeure } from '@/lib/dates/heures';
 import { useEnLigne } from '@/lib/use-en-ligne';
@@ -22,7 +24,7 @@ import { useAdresseYAller } from '../use-adresse-y-aller';
 import { type ProblemeYAller, useYAller } from '../use-y-aller';
 import { BlocRetour } from './bloc-retour';
 import { BoutonPartager } from './bouton-partager';
-import { PiedYAller } from './pied-y-aller';
+import { LienGare } from './lien-gare';
 import { TrajetYAller } from './trajet-y-aller';
 
 type Changer = ReturnType<typeof useAdresseYAller>['changer'];
@@ -58,6 +60,7 @@ function PageYAller({ adresse, changer }: { adresse: AdresseYAller; changer: Cha
   const enLigne = useEnLigne();
   const aujourdhui = useDateDuJour();
   const [feuilleDate, setFeuilleDate] = useState(false);
+  const [comparer, setComparer] = useState(false);
 
   if (y.probleme !== null) return <PageProbleme probleme={y.probleme} changer={changer} />;
 
@@ -116,22 +119,27 @@ function PageYAller({ adresse, changer }: { adresse: AdresseYAller; changer: Cha
 
         <TrajetYAller y={y} actions={actions} />
         {pret && <BlocRetour retour={pret.retour} choisi={pret.choisi} />}
+        {y.arrivee && !y.memeGare && (
+          <LienGare
+            nom={y.arrivee.nom}
+            lien={lienDestination(y.arrivee.uic, { depuis: adresse.depuis, date: adresse.date })}
+          />
+        )}
       </div>
 
-      <PiedYAller
-        billet={pret && y.liaison}
-        enLigne={enLigne}
-        gare={
-          y.arrivee && !y.memeGare
-            ? {
-                nom: y.arrivee.nom,
-                lien: lienDestination(y.arrivee.uic, {
-                  depuis: adresse.depuis,
-                  date: adresse.date,
-                }),
-              }
-            : null
-        }
+      {/* Le pied de la fiche destination, tel quel (Hardy, 30/11) ; rien tant qu'aucun train n'est choisi (Y7). */}
+      {pret && y.liaison && (
+        <PiedDestination
+          co2EconomiseKg={y.liaison.co2EconomiseKg}
+          prixEstime={y.liaison.prixEstime}
+          surComparer={() => setComparer(true)}
+        />
+      )}
+      <FeuilleComparer
+        ouverte={comparer}
+        surChangement={setComparer}
+        depart={adresse.depuis}
+        arrivee={adresse.vers}
       />
       <FeuilleDate
         ouverte={feuilleDate}
