@@ -63,3 +63,33 @@ for (const [nom, chemin, attendu] of ECRANS) {
     expect(valeur, `CLS ${nom}`).toBeLessThan(0.1);
   });
 }
+
+// Hardy, 30/11 : avec « Les incontournables », Lieux sautait de 0,334 avec les vraies données ; l'échantillon n'en
+// a pas. La réponse reçoit donc deux incontournables (données d'exemple), comme dans `lieux.e2e.ts`.
+test('réseau lent : Lieux avec « Les incontournables » ne saute pas quand ils arrivent', async ({
+  page,
+}) => {
+  await page.route('**/api/lieux/rangees?*', async (requete) => {
+    await new Promise((fin) => setTimeout(fin, 1500));
+    const reponse = await requete.fetch();
+    type Gare = { gare: object; dureeTrainMin: number; lieux: object[] };
+    const corps = (await reponse.json()) as { rangees: Gare[] };
+    const premiere = corps.rangees[0]!;
+    const enTete = {
+      type: 'incontournables',
+      lieux: premiere.lieux
+        .slice(0, 2)
+        .map((l) => ({ ...l, gare: premiere.gare, dureeTrainMin: premiere.dureeTrainMin })),
+      sources: [
+        { nom: 'Exemple', producteur: 'BFC Tourisme — exemple', url: 'https://example.org/bfc' },
+        { nom: 'Exemple', producteur: "Côte-d'Or — exemple", url: 'https://example.org/cotedor' },
+      ],
+    };
+    await requete.fulfill({ json: { ...corps, rangees: [enTete, ...corps.rangees] } });
+  });
+  await page.goto('/lieux?date=2026-11-18');
+  await expect(page.getByRole('region', { name: 'Les incontournables' })).toBeVisible({
+    timeout: 15000,
+  });
+  expect(await decalage(page), 'CLS Lieux avec les incontournables').toBeLessThan(0.1);
+});
