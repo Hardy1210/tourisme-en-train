@@ -40,6 +40,7 @@ export function EcranLieux() {
         />
         {pret && (
           <RangeeFiltres
+            surMarque={!grandEcran}
             categories={filtres.categories}
             surCategories={(categories) => changer({ categories })}
             nombre={nombreFiltresLieux(filtres, aujourdhui)}
