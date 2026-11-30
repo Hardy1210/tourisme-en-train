@@ -6,7 +6,9 @@ import { BarreRetour } from './barre-retour';
 describe('BarreRetour', () => {
   it('place le bouton Retour par la règle commune, avec le dessin rond sombre', () => {
     const html = renderToStaticMarkup(<BarreRetour surRetour={() => undefined} />);
-    expect(html).toMatch(/^<div class="barre-retour">/);
+    expect(html).toMatch(/^<div class="barre-retour[ "]/);
+    // Le vide de la barre laisse passer le toucher, ses boutons non (Hardy, 30/11).
+    expect(html).toContain('pointer-events-none *:pointer-events-auto');
     expect(html).toContain('aria-label="Retour"');
     expect(html).toContain('bg-sur-photo-bouton');
   });
