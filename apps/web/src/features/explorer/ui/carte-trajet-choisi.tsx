@@ -50,6 +50,7 @@ export function CarteTrajetChoisi({
   return (
     <section
       aria-labelledby="votre-gare"
+      // Repère de la carte de la destination (parcours) ; la feuille ne défile plus vers elle (Hardy, 30/11).
       data-destination={d.gare.uic}
       className="flex flex-col gap-3.5 rounded-carte bg-hero-bg p-4 text-hero-foreground shadow-carte"
     >

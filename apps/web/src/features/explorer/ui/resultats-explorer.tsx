@@ -103,7 +103,14 @@ export function ResultatsExplorer({
           },
   );
   const rechercheActive = filtres.recherche !== '';
-  useDefilementVersDestination(feuille, demandeDefilement, rechercheActive, liste);
+  // Une liste filtrée par la recherche défile jusqu'à sa première destination (D084) ; une destination choisie
+  // a sa carte en haut et toute la feuille la concerne : aucun défilement (Hardy, 30/11).
+  useDefilementVersDestination(
+    feuille,
+    demandeDefilement,
+    rechercheActive && destinationChoisie === undefined,
+    liste,
+  );
 
   // Destination hors région : pas de lieux chargés, donc pas de section en bas.
   const avecSection = autourDeMoi || destinationChoisie?.lieuxCharges === true;

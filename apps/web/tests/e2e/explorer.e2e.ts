@@ -388,6 +388,37 @@ test.describe('position acceptée', () => {
     expect(changee).toBe(false);
   });
 
+  // Hardy, 30/11 : une destination choisie fait de toute la feuille une seule information (D131) ; elle reste
+  // en haut, sans défiler vers la carte. La liste filtrée d'une recherche, elle, garde son défilement (D084).
+  test('destination choisie dans la page « Trajet » : la feuille ne défile pas vers la carte', async ({
+    page,
+    isMobile,
+  }) => {
+    // Chaque demande de centrage est comptée : c'est elle que Safari suivait sur l'iPhone.
+    await page.addInitScript(() => {
+      const fenetreJs = window as unknown as { centrages: number };
+      fenetreJs.centrages = 0;
+      const original = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function (options) {
+        fenetreJs.centrages += 1;
+        original.call(this, options);
+      };
+    });
+    await page.goto(ECRAN_ETE);
+    await expect(sorties(page).first()).toBeVisible();
+    const { fenetre, champ } = await ouvrirDestination(page);
+    await champ.fill('besancon');
+    await fenetre.getByRole('button', { name: /^Besançon Franche-Comté TGV/ }).click();
+    await attendreFermeture(page, isMobile);
+    await expect(page.locator('section[data-destination]')).toBeVisible();
+    // La feuille monte (transition) : un centrage viendrait à sa fin.
+    await page.waitForTimeout(1500);
+    const centrages = await page.evaluate(
+      () => (window as unknown as { centrages: number }).centrages,
+    );
+    expect(centrages).toBe(0);
+  });
+
   test('« xyz » : message dans la page ; par un lien, état vide et ses deux boutons', async ({
     page,
   }) => {
