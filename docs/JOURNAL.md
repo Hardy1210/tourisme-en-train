@@ -24,6 +24,20 @@
 
 ---
 
+## 01/12/2026 — Étapes E11/E17 — « Y aller » fusionné, mini-fiches de la carte, barre de filtres V2
+**Fait :**
+- **#229, #230, #231 fusionnées** par Hardy (une seule carte dans Explorer, squelettes Y3 de « Y aller » et de Lieux, « Y aller » à pied depuis vous) ; `main` = `c5c4876`, pas encore en ligne (0.8.0 à faire)
+- **#233 ouverte** : mini-fiches de la carte d'après `Popups-Retenus` et `Popups-Gare-Boutons` (V1) ; sans ⓘ de crédit (Hardy : déjà sur la fiche) ; puis correctif « texte long » (ligne à pied sur une ligne, marge gauche réduite, 108 px mesurés pour 5 cas). **Hardy a changé d'avis le 01/12 :** nouvelle maquette `Popups-Style-Onglet` (fond violet comme les cartes de l'onglet Lieux ; gare « G2 billet violet ») à appliquer sur #233, en gardant ses remarques
+- **#234 ouverte, approuvée par Hardy** : « Filtres » en rond fixé à gauche de la rangée des catégories (maquette `Filtres-V2`), blanc sur le fond violet de Lieux, compteur en pastille jaune ; barre du trajet et ordre D130 inchangés
+**Décisions :** aucune nouvelle (choix de design notés dans `06` § 3 et les PR)
+**Problèmes rencontrés :**
+- `explorer.e2e.ts:185` et `:200` (téléphone) en échec sur #233 : relancés 3 fois, 1 échec sur 6 sur la branche comme sur `main` (instables connus)
+- Sur Lieux, le rond violet de la maquette était invisible sur le fond violet : rond blanc, vu sur capture
+- J'ai raccourci la ligne à pied (« ≈ 21 min · gare de … ») sans le demander : Hardy veut garder « ≈ X min à pied » et « ≈ X min à pied de la gare de … » ; à remettre
+**À valider par Hardy :** #233 refaite d'après `Popups-Style-Onglet` ; fusions #233 puis #234 (conflit `CHANGELOG` à régler à la seconde) ; 0.8.0
+
+---
+
 ## 30/11/2026 — Étapes E11/E12/E17 — 0.7.0 en ligne, page « Y aller », Retour fixe, « Y aller » à pied
 **Fait :**
 - Problème UI/UX de Hardy écouté : avec une destination choisie, la feuille d'Explorer écrivait deux fois le même train ; la fiche d'un lieu menait à la page de la ville, sans dire comment y aller. Diagramme de flux en page (artifact privé, 5 versions), idées de Hardy évaluées une à une, avis de l'autre Claude comparé (chemin à pied calculé à l'avance par OSRM ou Valhalla : juste ; « Voir la sortie » oublié dans Explorer : juste) ; maquettes de Hardy `Architecture-Y-Aller-B` et `Etats-Y-Aller` (Y1 à Y12) ; étude d'impact validée (3 PR, « Changer » retiré de la première version)
