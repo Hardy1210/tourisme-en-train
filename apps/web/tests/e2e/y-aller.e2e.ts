@@ -110,8 +110,14 @@ test('réseau lent : la page « Y aller » ne saute pas quand les réponses arri
     await requete.fallback();
   });
   await page.goto(Y_ALLER);
+  // Pendant le chargement, le squelette du trajet est déjà là, à la hauteur du trajet chargé (Y3).
+  await expect(page.getByText('On cherche les trains…')).toBeVisible();
+  await expect(trajet(page)).toHaveAttribute('aria-busy', 'true');
+  const pendant = (await trajet(page).boundingBox())?.height ?? 0;
   await expect(retour(page)).toContainText('Dernier direct 18:44');
   await page.waitForTimeout(500);
+  const apres = (await trajet(page).boundingBox())?.height ?? 0;
+  expect(Math.abs(apres - pendant), 'hauteur du trajet : squelette et chargé').toBeLessThan(12);
   const decalage = await page.evaluate(() => (window as unknown as { decalage: number }).decalage);
   expect(decalage, 'CLS de la page « Y aller »').toBeLessThan(0.1);
 });

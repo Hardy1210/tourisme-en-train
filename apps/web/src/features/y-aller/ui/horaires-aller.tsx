@@ -38,11 +38,23 @@ export function HorairesAller({
 
   if (trains.etat === 'chargement') {
     return (
-      <div className="flex flex-col gap-2">
-        <span className="text-sm text-page-marque-texte-muted">{T.chargement}</span>
-        <Squelette className="h-7 w-48 rounded-md" />
-        <Squelette className="h-touch w-56 rounded-pill" />
-      </div>
+      // Même forme que le train chargé (maquette Y3) : la ligne des heures, puis 3 pastilles et « Tous ».
+      <>
+        <div className="flex flex-wrap items-center gap-2">
+          <Squelette className="h-7.5 w-44" />
+          <Squelette className="h-6 w-16 rounded-pill" />
+        </div>
+        {/* À la place du type de train (« TER Mobigo · direct »), qui passe sur sa propre ligne. */}
+        <span role="status" className="text-sm text-page-marque-texte-muted">
+          {T.chargement}
+        </span>
+        <div className="flex gap-2">
+          <Squelette className="h-touch w-16 rounded-pill" />
+          <Squelette className="h-touch w-16 rounded-pill" />
+          <Squelette className="h-touch w-16 rounded-pill" />
+          <Squelette className="h-touch w-20 rounded-pill" />
+        </div>
+      </>
     );
   }
   if (trains.etat === 'erreur') {
