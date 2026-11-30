@@ -7,6 +7,9 @@
 
 ## [Non publié]
 
+### Corrigé
+- Sur la fiche d'un lieu, le bouton Retour reste en haut de l'écran quand on fait défiler la fiche, comme sur les autres fiches.
+
 ## [0.7.0] — 30/11/2026
 
 ### Ajouté
