@@ -60,7 +60,6 @@ for (const [nom, chemin, attendu] of ECRANS) {
     await page.goto(chemin);
     await expect(page.getByText(attendu).first()).toBeVisible({ timeout: 15000 });
     const valeur = await decalage(page);
-    console.log(`CLS ${nom} : ${valeur.toFixed(3)}`);
-    expect(valeur).toBeLessThan(0.1);
+    expect(valeur, `CLS ${nom}`).toBeLessThan(0.1);
   });
 }

@@ -113,6 +113,5 @@ test('réseau lent : la page « Y aller » ne saute pas quand les réponses arri
   await expect(retour(page)).toContainText('Dernier direct 18:44');
   await page.waitForTimeout(500);
   const decalage = await page.evaluate(() => (window as unknown as { decalage: number }).decalage);
-  console.log(`CLS de la page « Y aller » : ${decalage.toFixed(3)}`);
-  expect(decalage).toBeLessThan(0.1);
+  expect(decalage, 'CLS de la page « Y aller »').toBeLessThan(0.1);
 });
