@@ -38,7 +38,7 @@
 - Tunnel Cloudflare refusé (429) après plusieurs lancements : accepté une minute plus tard
 - Parcours `explorer.e2e.ts:128`, `:145`, `:185`, `:200` en échec sur GitHub ou en local ; `:200` (mobile) aussi sur `main` le 30/11
 **À valider par Hardy :**
-- #229 et #231 sur l'iPhone, puis les fusions ; le ménage du VPS ; redémarrer le VPS après la soutenance seulement
+- #229 et #231 sur l'iPhone, puis les fusions ; redémarrer le VPS après la soutenance seulement (ménage du VPS fait le 30/11)
 **Prochaine action :**
 - Fusions #229 → #230 → #231 (reportée sur `main`), puis 0.8.0 (`CLAUDE.md` § 9)
 **Vérifications :** `pnpm verifier` ✅ sur `main` (`5672d51`, 909 tests), #229 (907), #230 (909), #231 (914) ; intégration ✅ (233) sur #227 ; parcours des sujets ✅ (#227 : 105 ; #229 : 117 ; #231 : 54) ; GitHub : `verifier`, `integration`, `image` ✅ sur chaque PR
