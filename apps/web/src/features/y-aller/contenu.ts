@@ -39,7 +39,6 @@ export const TEXTES_Y_ALLER = {
   memeVille: 'Ce lieu est dans votre ville : pas besoin de train.',
   horsLigne: (heure: string) => `Hors ligne · horaires de votre dernière visite (${heure}).`,
   voirGare: (gare: string) => `Voir la gare de ${gare}`,
-  voirGareDetail: 'tous les trains, les autres lieux',
   introuvable: 'Ce trajet n’existe pas ou plus',
   introuvableTexte: 'Retrouvez toutes les sorties possibles depuis l’écran Explorer.',
   dateIndisponible: 'Cette date n’est pas disponible',

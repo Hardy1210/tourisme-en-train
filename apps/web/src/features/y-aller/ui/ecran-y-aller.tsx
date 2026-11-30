@@ -24,7 +24,6 @@ import { useAdresseYAller } from '../use-adresse-y-aller';
 import { type ProblemeYAller, useYAller } from '../use-y-aller';
 import { BlocRetour } from './bloc-retour';
 import { BoutonPartager } from './bouton-partager';
-import { LienGare } from './lien-gare';
 import { TrajetYAller } from './trajet-y-aller';
 
 type Changer = ReturnType<typeof useAdresseYAller>['changer'];
@@ -118,11 +117,14 @@ function PageYAller({ adresse, changer }: { adresse: AdresseYAller; changer: Cha
         {y.memeGare && <p className="text-md font-semibold">{T.memeVille}</p>}
 
         <TrajetYAller y={y} actions={actions} />
-        {pret && <BlocRetour retour={pret.retour} choisi={pret.choisi} />}
-        {y.arrivee && !y.memeGare && (
-          <LienGare
-            nom={y.arrivee.nom}
-            lien={lienDestination(y.arrivee.uic, { depuis: adresse.depuis, date: adresse.date })}
+        {pret && y.arrivee && (
+          <BlocRetour
+            retour={pret.retour}
+            choisi={pret.choisi}
+            gare={{
+              nom: y.arrivee.nom,
+              lien: lienDestination(y.arrivee.uic, { depuis: adresse.depuis, date: adresse.date }),
+            }}
           />
         )}
       </div>
