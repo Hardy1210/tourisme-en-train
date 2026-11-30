@@ -13,7 +13,7 @@ import { distanceVolOiseauM } from '@/lib/geo/distances';
 import { useRetour } from '@/lib/utiliser-retour';
 import { TEXTES_Y_ALLER as T } from '../contenu';
 import { BoutonPartager } from './bouton-partager';
-import { LigneAcces, PointTrajet, TronconTrajet } from './ligne-trajet';
+import { LigneAcces, PointSquelette, PointTrajet, TronconTrajet } from './ligne-trajet';
 import { PageProbleme } from './page-probleme';
 
 /**
@@ -59,6 +59,21 @@ export function PageAPied({ cle }: { cle: string }) {
         </header>
         <p className="text-md font-semibold">{point ? T.presDeVous : T.sansPosition}</p>
 
+        {!versLieu && (
+          // Maquette Y3 : la marche et le lieu en attente, aux hauteurs du contenu qui arrive.
+          <ol aria-label="Le trajet" aria-busy="true" className="flex flex-col">
+            {point && <PointSquelette />}
+            {point && (
+              <TronconTrajet mode="pied">
+                <Squelette className="h-5 w-44" />
+                <div className="flex min-h-touch items-center">
+                  <Squelette className="h-7 w-36 rounded-pill" />
+                </div>
+              </TronconTrajet>
+            )}
+            <PointSquelette />
+          </ol>
+        )}
         {versLieu && (
           <ol aria-label="Le trajet" className="flex flex-col">
             {point && (
