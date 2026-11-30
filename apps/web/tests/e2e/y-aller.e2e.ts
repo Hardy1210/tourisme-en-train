@@ -86,3 +86,38 @@ test('une adresse abîmée : un message simple, jamais une page cassée', async 
   await page.goto('/y-aller?depuis=EX000001');
   await expect(page.getByText('Ce trajet n’existe pas ou plus')).toBeVisible();
 });
+
+// Hardy, 30/11 (maquette Y3) : sur un réseau lent, la page ne saute pas quand les réponses arrivent. Mesure du
+// navigateur : la somme des décalages de mise en page (CLS), « bonne » sous 0,1. Toutes les réponses de l'API
+// arrivent 1,5 s après la page.
+test('réseau lent : la page « Y aller » ne saute pas quand les réponses arrivent (Y3)', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const fenetreJs = window as unknown as { decalage: number };
+    fenetreJs.decalage = 0;
+    new PerformanceObserver((liste) => {
+      for (const entree of liste.getEntries() as (PerformanceEntry & {
+        value: number;
+        hadRecentInput: boolean;
+      })[]) {
+        if (!entree.hadRecentInput) fenetreJs.decalage += entree.value;
+      }
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.route('**/api/**', async (requete) => {
+    await new Promise((fin) => setTimeout(fin, 1500));
+    await requete.fallback();
+  });
+  await page.goto(Y_ALLER);
+  // Pendant le chargement, le squelette du trajet est déjà là, à la hauteur du trajet chargé (Y3).
+  await expect(page.getByText('On cherche les trains…')).toBeVisible();
+  await expect(trajet(page)).toHaveAttribute('aria-busy', 'true');
+  const pendant = (await trajet(page).boundingBox())?.height ?? 0;
+  await expect(retour(page)).toContainText('Dernier direct 18:44');
+  await page.waitForTimeout(500);
+  const apres = (await trajet(page).boundingBox())?.height ?? 0;
+  expect(Math.abs(apres - pendant), 'hauteur du trajet : squelette et chargé').toBeLessThan(12);
+  const decalage = await page.evaluate(() => (window as unknown as { decalage: number }).decalage);
+  expect(decalage, 'CLS de la page « Y aller »').toBeLessThan(0.1);
+});

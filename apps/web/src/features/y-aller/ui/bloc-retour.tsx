@@ -2,6 +2,7 @@ import { Check, ChevronRight, Moon } from 'lucide-react';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Bouton } from '@/components/ui/bouton';
+import { Squelette } from '@/components/ui/squelette';
 import { libelleFaisable } from '@/features/destinations/presentation';
 import { formaterHeure } from '@/features/trains/presentation';
 import type { Train } from '@/features/trains/schemas';
@@ -59,5 +60,22 @@ export function BlocRetour({
         </Link>
       </Bouton>
     </section>
+  );
+}
+
+/** Le bloc Retour pendant le chargement (maquette Y3) : même carte, mêmes lignes, le bouton en attente. */
+export function BlocRetourSquelette() {
+  return (
+    <div
+      aria-hidden="true"
+      className="flex flex-col gap-3 rounded-carte bg-carte-sur-marque-bg p-3.5 shadow-carte"
+    >
+      <div className="flex flex-col gap-1.5">
+        <Squelette className="h-3.5 w-16" />
+        <Squelette className="h-5 w-40" />
+        <Squelette className="h-4 w-32" />
+      </div>
+      <Squelette className="h-touch w-full rounded-pill" />
+    </div>
   );
 }

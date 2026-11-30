@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { Squelette } from '@/components/ui/squelette';
 import { cn } from '@/lib/classes';
 
 // Ligne du trajet de la page « Y aller » (maquette B, 3a) : des points (vous, les gares, le lieu) reliés par des
@@ -53,6 +54,19 @@ export function TronconTrajet({ mode, children }: { mode: 'pied' | 'train'; chil
         />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-2 pt-1.5 pb-3.5">{children}</div>
+    </li>
+  );
+}
+
+/** Un point du trajet pendant le chargement (maquette Y3) : même rond, même hauteur, le nom en attente. */
+export function PointSquelette() {
+  return (
+    <li className="flex items-center gap-3">
+      <span aria-hidden="true" className="size-7 flex-none rounded-pill bg-tuile-sur-marque-bg" />
+      <div className="flex flex-col gap-1.5 py-0.5">
+        <Squelette className="h-4.5 w-36" />
+        <Squelette className="h-3.5 w-24" />
+      </div>
     </li>
   );
 }

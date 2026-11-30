@@ -22,7 +22,7 @@ import type { AdresseYAller } from '../adresse';
 import { TEXTES_Y_ALLER as T } from '../contenu';
 import { useAdresseYAller } from '../use-adresse-y-aller';
 import { type ProblemeYAller, useYAller } from '../use-y-aller';
-import { BlocRetour } from './bloc-retour';
+import { BlocRetour, BlocRetourSquelette } from './bloc-retour';
 import { BoutonPartager } from './bouton-partager';
 import { TrajetYAller } from './trajet-y-aller';
 
@@ -87,7 +87,7 @@ function PageYAller({ adresse, changer }: { adresse: AdresseYAller; changer: Cha
               {T.surtitre}
             </span>
             {y.titre === null ? (
-              <Squelette className="h-8 w-64 rounded-md" />
+              <Squelette className="h-7 w-64 rounded-md" />
             ) : (
               <h1 className="text-2xl leading-tight font-extrabold text-pretty">{y.titre}</h1>
             )}
@@ -127,6 +127,8 @@ function PageYAller({ adresse, changer }: { adresse: AdresseYAller; changer: Cha
             }}
           />
         )}
+        {/* Maquette Y3 : la place du bloc Retour, tant que les trains arrivent. */}
+        {!y.memeGare && y.trains.etat === 'chargement' && <BlocRetourSquelette />}
       </div>
 
       {/* Le pied de la fiche destination, tel quel (Hardy, 30/11) ; rien tant qu'aucun train n'est choisi (Y7). */}

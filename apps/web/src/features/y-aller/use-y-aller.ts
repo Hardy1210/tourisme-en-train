@@ -70,6 +70,8 @@ export function useYAller(adresse: AdresseYAller) {
   return {
     /** Le lieu visé, ou la gare d'arrivée sans lieu ; null en chargement. */
     titre: cleLieu === null ? (gareArrivee?.titre ?? null) : (lieu.data?.nom ?? null),
+    /** Un lieu est visé : la marche et le lieu suivent la gare d'arrivée (aussi pendant le chargement). */
+    vise: cleLieu !== null,
     probleme: probleme([destination.error, depart.error, lieu.error]),
     memeGare,
     vous:
