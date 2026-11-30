@@ -2,22 +2,15 @@
 
 // Haut de la fiche lieu (maquette Fiche-Lieu, 20/11) : la photo sur toute la largeur, jusqu'en haut de
 // l'écran derrière l'heure et la batterie (`CadreFiche hautPlein`), découpée par un grand cercle et bordée
-// de jaune (`entete-arc`, globals.css). Barre du haut commune (`BarreRetour`) : Retour à gauche, crédit ⓘ à
-// droite, seulement quand la photo est à l'écran (D103). Sans photo : même courbe, plus basse, sur le fond
-// de la marque, avec l'icône de la catégorie.
+// de jaune (`entete-arc`, globals.css). Le crédit ⓘ, à la place de droite de la barre du haut (`barre-retour`),
+// seulement quand la photo est à l'écran (D103), défile avec elle ; Retour, lui, reste fixe (`EcranLieu`, Hardy,
+// 30/11). Sans photo : même courbe, plus basse, sur le fond de la marque, avec l'icône de la catégorie.
 import { useState } from 'react';
-import { BarreRetour } from '@/components/ui/barre-retour';
 import { cn } from '@/lib/classes';
 import type { FicheLieu } from '../schemas';
 import { BoutonCreditPhoto, PhotoLieu } from './photo-lieu';
 
-export function EnTeteLieu({
-  lieu,
-  surRetour,
-}: {
-  lieu: Pick<FicheLieu, 'photo' | 'nom' | 'categorie'>;
-  surRetour: () => void;
-}) {
+export function EnTeteLieu({ lieu }: { lieu: Pick<FicheLieu, 'photo' | 'nom' | 'categorie'> }) {
   const [affichee, setAffichee] = useState(false);
   return (
     <div className="@container relative flex-none">
@@ -34,14 +27,12 @@ export function EnTeteLieu({
           />
         </div>
       </div>
-      {/* Retour et crédit : la barre commune, même place que sur toutes les fiches. */}
-      <BarreRetour
-        surRetour={surRetour}
-        droite={
-          lieu.photo &&
-          affichee && <BoutonCreditPhoto photo={lieu.photo} surPhoto alignement="end" />
-        }
-      />
+      {/* Le crédit, à droite de la barre du haut : même place que sur toutes les fiches. */}
+      {lieu.photo && affichee && (
+        <div className="barre-retour pointer-events-none justify-end *:pointer-events-auto">
+          <BoutonCreditPhoto photo={lieu.photo} surPhoto alignement="end" />
+        </div>
+      )}
     </div>
   );
 }
