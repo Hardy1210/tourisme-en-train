@@ -79,8 +79,10 @@ export function EcranLieu({ cle, trajet }: { cle: string; trajet: ContexteTrajet
   // marque (D106) ; photo en arc en haut, « Y aller en train » dans une feuille en bas.
   return (
     <CadreFiche carte={grandEcran ? carte : null} fond="marque" hautPlein>
+      {/* Hors de la zone qui défile : Retour reste à sa place, comme sur la fiche destination (Hardy, 30/11). */}
+      <BarreRetour surRetour={surRetour} />
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-6">
-        <EnTeteLieu lieu={lieu} surRetour={surRetour} />
+        <EnTeteLieu lieu={lieu} />
 
         <div className="flex flex-col gap-4 px-4 pt-2.5">
           <div className="flex flex-col gap-3 px-1">

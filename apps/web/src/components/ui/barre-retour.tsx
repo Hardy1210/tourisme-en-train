@@ -9,7 +9,8 @@ import { BoutonRetour } from './bouton';
  */
 export function BarreRetour({ surRetour, droite }: { surRetour: () => void; droite?: ReactNode }) {
   return (
-    <div className="barre-retour">
+    // Le vide entre les deux boutons laisse passer le toucher vers la fiche qui défile dessous.
+    <div className="barre-retour pointer-events-none *:pointer-events-auto">
       <BoutonRetour surPhoto onClick={surRetour} />
       {droite}
     </div>

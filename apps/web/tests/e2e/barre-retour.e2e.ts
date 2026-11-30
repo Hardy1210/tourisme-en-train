@@ -43,3 +43,28 @@ test('le bouton Retour a la même place et le même dessin sur toutes les fiches
   expect(reference?.x).toBeGreaterThan(0);
   expect(reference?.y).toBeGreaterThan(0);
 });
+
+// Hardy, 30/11 : sur la fiche d'un lieu, Retour partait avec la photo au défilement ; il reste à sa place, comme
+// sur la fiche destination et la page « Y aller ». Le crédit ⓘ de la photo, lui, défile avec elle.
+test('fiche d’un lieu : Retour reste à sa place quand on fait défiler la fiche', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.goto('/lieux/echantillon-ECH_L02');
+  const retour = page.getByRole('button', { name: 'Retour' });
+  await expect(retour).toBeVisible();
+  const avant = await retour.boundingBox();
+
+  // La zone qui défile : le premier parent du titre dont le contenu dépasse.
+  const defile = await page.getByRole('heading', { level: 1 }).evaluate((titre) => {
+    let element = titre.parentElement;
+    while (element && element.scrollHeight <= element.clientHeight) element = element.parentElement;
+    if (!element) return 0;
+    element.scrollTop = 250;
+    return element.scrollTop;
+  });
+  expect(defile).toBeGreaterThan(0);
+
+  await expect(retour).toBeVisible();
+  expect(await retour.boundingBox()).toEqual(avant);
+});
