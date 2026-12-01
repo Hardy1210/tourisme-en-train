@@ -1,6 +1,6 @@
 # Glossaire
 
-> **Version** 1.32 · **Date** 30/11/2026
+> **Version** 1.33 · **Date** 01/12/2026
 > **Dépend de :** —
 > **Utilisé par :** tous les documents et tout le code
 > **Rôle :** un terme = un sens = un nom dans le code. Avant de nommer une variable, une table ou un composant, vérifier ici. Un terme absent ? L'ajouter ici **avant** de l'utiliser.
@@ -27,6 +27,7 @@
 | **Code INSEE** | Code officiel d'une commune, 5 caractères (ex. `21231` Dijon, `2A004` Ajaccio) | `codeInsee` | `code_insee` | Code postal, code UIC |
 | **Contour** | Limite d'une commune de la région ; un lieu appartient à la commune dont le contour contient son point (D041) | `contour` | `commune.contour` | Emprise (rectangle de la région, `parametres.region.emprise`) |
 | **Gare de départ** | Gare d'où part l'utilisateur (la plus proche ou choisie) | `gareDepart` | `gare_depart_id` | — |
+| **Gare desservie** | Gare d'où part au moins un train direct pendant la période chargée (une ligne de `liaison_directe` comme départ) ; une gare non desservie reste en base, cachée, et revient seule au prochain import qui lui redonne des trains (D134, prévu après la soutenance, `etudes/perimetre-gares.md`) | `desservie` | — | Gare fermée, gare supprimée |
 | **Gare d'arrivée** | Gare de la destination | `gareArrivee` | `gare_arrivee_id` | — |
 | **Destination** | Une **ville** atteignable en train direct depuis la gare de départ (ses gares d'arrivée regroupées par commune), avec les lieux à pied de sa gare en tête ; la fiche, elle, est celle d'une gare (D047) | `Destination` | *(vue calculée, pas de table)* | Lieu |
 | **Recherche de destination** | Filtre d'Explorer par le nom d'une destination (ville, commune ou gare), sans changer la gare de départ : texte tapé, ou destination touchée dans la liste (D084) | `Recherche`, `recherche`, `destination` (UIC) | *(interface seulement, dans l'adresse de la page)* | Recherche de ville (→ départ, API Adresse) |
@@ -119,6 +120,7 @@
 | Terme | Sens dans ce projet |
 |---|---|
 | **Surface de marque** | Page ou carte posée sur le fond de la marque (fiche destination), avec ses jetons de couleur et de taille (D106) : `CadreFiche fond="marque"`, `--page-marque-*`, `--carte-sur-marque-*`, `vignette-arc` |
+| **Étude d'architecture** | Document de `docs/etudes/` qui garde tout le détail d'une solution trouvée : audit, chiffres, options, décision de Hardy, architecture, tests, risques ; `DECISIONS.md` n'en garde qu'une entrée courte (D133) |
 | **ETL** | Le traitement des données (`etl/`, TypeScript + SQL) : télécharger (Extract), transformer (Transform), charger (Load) |
 | **Code commun** | Paquet `packages/commun` (`@tourisme/commun`), importé par l'app et par le traitement : schéma de `parametres.json`, `dateDuJour()`, types partagés |
 | **Espace de travail (pnpm)** | Un seul dépôt contenant plusieurs paquets (`apps/web`, `etl`, `packages/commun`) installés ensemble |
@@ -183,3 +185,4 @@
 | 26/11/2026 | 1.30 | Lieu ajouté, accès particulier, bloc de fiche (prévus, E19) |
 | 29/11/2026 | 1.31 | Incontournable — D129 |
 | 30/11/2026 | 1.32 | Page « Y aller », train choisi — D131 |
+| 01/12/2026 | 1.33 | Gare desservie (D134), étude d'architecture (D133) |

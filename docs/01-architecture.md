@@ -1,6 +1,6 @@
 # 01 — Architecture
 
-> **Version** 1.16 · **Date** 30/11/2026
+> **Version** 1.17 · **Date** 01/12/2026
 > **Dépend de :** `00-vision.md`, `GLOSSAIRE.md`
 > **Utilisé par :** tous les documents techniques (02 → 08), toutes les fiches d'étape
 > **Document de référence pour :** composants, couches, dépendances autorisées, organisation du code, environnements, choix techniques.
@@ -130,6 +130,8 @@ tourisme-en-train/
 │  ├─ BACKLOG.md                 ← user stories, estimations, lien fonctionnalités ↔ tickets, sprints
 │  ├─ DECISIONS.md · A-FAIRE.md · JOURNAL.md · LECONS.md (leçons réutilisables, pour Hardy)
 │  ├─ etapes/                    ← _MODELE.md + une fiche par étape (E00 → E18)
+│  ├─ etudes/                    ← README.md (règles, sommaire) + une étude d'architecture par problème : audit, options, décision, solution détaillée (D133)
+│  ├─ audits/                    ← audits écrits avant `etudes/` (13/11)
 │  └─ equipe/                    ← travail-en-equipe.md · pitch.md (E13) · scenario-demo.md (E16)
 ├─ apps/web/scripts/            ← scripts de base lancés par node : generer · migrer · reinitialiser · preparer-base-test (D033)
 ├─ apps/web/public/icones/      ← icônes de la PWA, provisoires (source : design/icone-provisoire.svg, D071)
@@ -285,3 +287,4 @@ Toute nouvelle dépendance majeure : entrée dans `DECISIONS.md` **avant** insta
 | 06/11/2026 | 1.14 | § 3 bis : contenu d'`infra/` — D076 |
 | 21/11/2026 | 1.15 | § 4 : règles vérifiées par ESLint, exception du fond de carte — D111 |
 | 30/11/2026 | 1.16 | § 3 et § 3 bis : `features/y-aller/` (page « Y aller ») — D131 |
+| 01/12/2026 | 1.17 | § 3 bis : `docs/etudes/` (études d'architecture) et `docs/audits/` — D133 |
