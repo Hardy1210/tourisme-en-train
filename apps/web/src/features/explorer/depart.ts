@@ -159,13 +159,22 @@ export function plusProcheDifferente(depart: Extract<Depart, { etat: 'pret' }>):
 }
 
 /**
- * Départ en un mot, pour la barre sur deux lignes (« Départ  Dijon », D115) : la commune de la position,
- * ou « Ma position » si elle n'est pas encore connue ; le nom de la gare si elle a été choisie.
+ * Départ dans la barre d'Explorer, sur une ligne comme sur deux (D115) : « Ma position » quand on part de sa
+ * position (la carte « Votre gare » dit laquelle), « Gare de Dijon » quand une gare a été choisie.
  */
-export function nomDepartCourt(
-  depart: Extract<Depart, { etat: 'pret' }>,
-  commune: string | null,
-): string {
-  if (depart.origine === 'choix') return depart.gare.nom;
-  return commune ?? TEXTES_TRAJET.maPosition;
+export function departExplorer(depart: Depart): string {
+  if (depart.etat !== 'pret') return TEXTES_TRAJET.choisirVille;
+  return depart.origine === 'choix'
+    ? TEXTES_TRAJET.gareDe(depart.gare.nom)
+    : TEXTES_TRAJET.maPosition;
+}
+
+/**
+ * Départ du bouton de Lieux et de la page du départ : « Au départ de Dijon », la gare d'où partent les
+ * trains, proposée ou choisie. Jamais « Autour de <commune> » : Lieux dépend de la gare, pas de la commune.
+ */
+export function libelleDepart(depart: Depart): string {
+  return depart.etat === 'pret'
+    ? TEXTES_TRAJET.auDepartDe(depart.gare.nom)
+    : TEXTES_TRAJET.choisirVille;
 }

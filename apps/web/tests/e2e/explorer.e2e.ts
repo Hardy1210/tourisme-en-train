@@ -54,7 +54,7 @@ test.describe('position acceptée', () => {
     }) => {
       await page.goto(`/?date=${date}`);
       await expect(titreDestinations(page)).toBeVisible();
-      await expect(page.getByRole('group', { name: /Trajet : Autour de Dijon/ })).toBeVisible();
+      await expect(page.getByRole('group', { name: /Trajet : Ma position/ })).toBeVisible();
       await expect(sorties(page).first()).toBeVisible();
 
       await sorties(page).first().click();
@@ -281,10 +281,10 @@ test.describe('position acceptée', () => {
     } else await expect(page.getByRole('dialog')).toHaveCount(0);
   };
 
-  test('barre du trajet : départ et « Où aller ? » sur une seule ligne', async ({ page }) => {
+  test('barre du trajet : départ et « Où allez-vous ? » sur une seule ligne', async ({ page }) => {
     await page.goto(ECRAN);
-    await expect(barre(page)).toContainText('Autour de Dijon');
-    await expect(barre(page)).toContainText('Où aller ?');
+    await expect(barre(page)).toContainText('Ma position');
+    await expect(barre(page)).toContainText('Où allez-vous ?');
     const hauteur = (await barre(page).boundingBox())?.height ?? 0;
     expect(hauteur).toBeLessThan(60);
   });
@@ -305,10 +305,10 @@ test.describe('position acceptée', () => {
     await expect(barre(page)).not.toContainText('Autour de');
     expect((await barre(page).boundingBox())?.height ?? 0).toBeGreaterThan(80);
     // Les noms pour les lecteurs d'écran ne changent pas.
-    await expect(barre(page).getByRole('button', { name: /^Départ : Autour de/ })).toBeVisible();
+    await expect(barre(page).getByRole('button', { name: /^Départ : Ma position/ })).toBeVisible();
 
     await barre(page).getByRole('button', { name: 'Effacer la recherche' }).click();
-    await expect(barre(page)).toContainText('Où aller ?');
+    await expect(barre(page)).toContainText('Où allez-vous ?');
     expect((await barre(page).boundingBox())?.height ?? 0).toBeLessThan(60);
   });
 
@@ -346,7 +346,7 @@ test.describe('position acceptée', () => {
     await expect(barre(page)).toContainText('Besançon Franche-Comté TGV');
     await barre(page).getByRole('button', { name: 'Effacer la recherche' }).click();
     await expect(sorties(page)).toHaveCount(avant);
-    await expect(barre(page)).toContainText('Où aller ?');
+    await expect(barre(page)).toContainText('Où allez-vous ?');
   });
 
   test('« b » : Besançon Franche-Comté TGV (26 min) avant Paris (1 h 36)', async ({ page }) => {
@@ -535,7 +535,7 @@ test.describe('position acceptée', () => {
       await expect(champ).toHaveValue(/Dijon/);
       await expect(pageTrajet(page).getByRole('searchbox', { name: 'Départ' })).toHaveAttribute(
         'placeholder',
-        'Au départ de Beaune',
+        'Gare de Beaune',
       );
     });
 
@@ -625,7 +625,7 @@ test.describe('position acceptée', () => {
       await expect(champ).toBeFocused();
     });
 
-    test('« Où aller ? » : page plein écran, curseur dans Destination, les plus proches', async ({
+    test('« Où allez-vous ? » : page plein écran, curseur dans Destination, les plus proches', async ({
       page,
     }) => {
       await page.goto(ECRAN_ETE);
@@ -639,7 +639,7 @@ test.describe('position acceptée', () => {
       expect(cadre?.height ?? 0).toBeGreaterThan(ecran - 2);
     });
 
-    test('« Autour de Dijon » : curseur dans Départ, sa position et les gares proches', async ({
+    test('« Ma position » : curseur dans Départ, sa position et les gares proches', async ({
       page,
     }) => {
       await page.goto(ECRAN);
@@ -683,7 +683,7 @@ test.describe('position acceptée', () => {
       await fenetre.getByRole('button', { name: 'Voir toutes les destinations' }).click();
       await attendreFermeture(page, isMobile);
       await expect(page).not.toHaveURL(/recherche=/);
-      await expect(barre(page)).toContainText('Où aller ?');
+      await expect(barre(page)).toContainText('Où allez-vous ?');
     });
   });
 
@@ -702,7 +702,7 @@ test.describe('position acceptée', () => {
       await expect(champ).toBeFocused();
     });
 
-    test('« Autour de Dijon » ouvre « D’où partez-vous ? »', async ({ page }) => {
+    test('« Ma position » ouvre « D’où partez-vous ? »', async ({ page }) => {
       await page.goto(ECRAN);
       await barre(page)
         .getByRole('button', { name: /^Départ :/ })

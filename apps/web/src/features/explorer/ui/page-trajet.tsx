@@ -49,7 +49,8 @@ export function PageTrajet({ trajet, choix, filtres, surModification, surResulta
           surEntree={() => trajet.champActif === 'destination' && saisie.afficherTexte()}
           depart={{
             valeur: saisie.texteDepart,
-            indication: depart.etat === 'pret' ? choix.libelle : TEXTES_TRAJET.indicationDepart,
+            indication:
+              depart.etat === 'pret' ? choix.departExplorer : TEXTES_TRAJET.indicationDepart,
             ref: trajet.champs.depart,
             surSaisie: saisie.saisirDepart,
           }}

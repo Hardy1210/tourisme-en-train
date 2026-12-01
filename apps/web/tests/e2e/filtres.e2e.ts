@@ -225,11 +225,11 @@ test.describe('Explorer', () => {
     const titre = page.getByRole('heading', { name: /^En train direct depuis Beaune/ });
     await expect(titre).toBeVisible();
     await expect(page).toHaveURL(/gare=EX000002/);
-    await expect(page.getByRole('button', { name: /^Départ : Au départ de Beaune/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Départ : Gare de Beaune/ })).toBeVisible();
 
     await page.reload();
     await expect(titre).toBeVisible();
-    await expect(page.getByRole('button', { name: /^Départ : Au départ de Beaune/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Départ : Gare de Beaune/ })).toBeVisible();
   });
 });
 
