@@ -1,6 +1,6 @@
 # Leçons réutilisables
 
-> **Version** 1.33 · **Date** 30/11/2026
+> **Version** 1.34 · **Date** 01/12/2026
 > **Dépend de :** `DECISIONS.md`, `JOURNAL.md`
 > **Utilisé par :** Hardy (révision, soutenance, futurs projets) ; aucun document ni code n'en dépend
 > **Rôle :** ce que le projet nous a appris **et qui servira ailleurs** : problème → cause → solution → comment l'éviter. `DECISIONS.md` dit ce qu'on a choisi **pour ce projet** ; ici, on garde ce qui est **transposable**.
@@ -719,6 +719,20 @@ Valeurs en g CO₂e/km.
 - **À retenir :** séparer ce qui se partage (l'adresse) de ce qui est personnel (la mémoire de l'app) ; un calcul qui peut se faire sur le téléphone n'a pas besoin d'envoyer la donnée.
 - **Origine :** page « Y aller » à pied, 30/11 (D132, règle 5, D058).
 
+### L100 — Une mesure faite sur des données d'exemple incomplètes peut cacher un défaut réel
+- **Problème :** l'onglet Lieux ne « sautait » pas au chargement dans les tests (0,001), mais sautait sur le téléphone avec les vraies données (0,334).
+- **Cause :** l'échantillon de test n'a aucun « incontournable » ; le bloc qui arrivait en retard et poussait tout vers le bas n'existait donc pas dans la mesure.
+- **Solution :** mesurer aussi sur les vraies données (en injectant deux incontournables dans le parcours), puis réserver la place de tout ce qui peut arriver : un squelette complet, remplacé d'un bloc.
+- **À retenir :** un chiffre mesuré ne vaut que pour les données sur lesquelles on l'a mesuré ; avant de conclure « aucun défaut », vérifier que l'échantillon contient bien le cas qui pourrait le provoquer.
+- **Origine :** chargement sans saut (Y3), #230, 30/11.
+
+### L101 — Un chiffre de présentation se remesure après chaque changement de données
+- **Problème :** les chiffres du pitch, vérifiés le 19/11, étaient faux le 01/12 : 4 367 liaisons devenues 4 338, 11 180 lieux devenus 10 597, des sources citées jamais chargées.
+- **Cause :** entre-temps, nouveaux horaires (30/11), doublons fusionnés et lieux masqués ; une diapo ne se met pas à jour toute seule.
+- **Solution :** remesurer chaque chiffre à sa source juste avant la présentation (requête, GitHub, fichier), avec sa date ; arrondir vers le bas les chiffres d'accroche (« plus de 250 ») pour qu'ils restent vrais après le prochain import.
+- **À retenir :** un chiffre affiché a une date de mesure ; s'il vient de données qui changent, soit on le recalcule à l'affichage, soit on l'arrondit prudemment et on le remesure avant chaque usage.
+- **Origine :** vérification du pitch, 01/12.
+
 ---
 
 
@@ -760,3 +774,4 @@ Valeurs en g CO₂e/km.
 | 29/11/2026 | 1.31 | L97 (un classement fait de deux sources de détail différent) |
 | 30/11/2026 | 1.32 | L98 (un défaut d'écran se constate sur l'écran) |
 | 30/11/2026 | 1.33 | L99 (se servir de la position sans jamais la transmettre) |
+| 01/12/2026 | 1.34 | L100 (une mesure sur des données d'exemple incomplètes peut cacher un défaut) |
