@@ -29,12 +29,15 @@ export function BoutonDate({ date, surClic }: { date: string | null; surClic: ()
   );
 }
 
-/** Bouton « Autour de… » de l'en-tête. Par défaut, il ouvre la feuille « D'où partez-vous ? ». */
+/**
+ * Bouton du départ de l'en-tête (« Au départ de… »). Par défaut, il ouvre la feuille « D'où partez-vous ? ».
+ * 12 px à gauche (`px-3`), comme la barre du trajet d'Explorer : l'icône ne bouge pas d'un onglet à l'autre.
+ */
 export function BoutonDepart({ choix, surClic }: { choix: Choix; surClic?: () => void }) {
   return (
     <Bouton
       variante="secondaire"
-      className="w-full justify-start border-0 bg-surface text-base font-normal shadow-xs"
+      className="w-full justify-start border-0 bg-surface px-3 text-base font-normal shadow-xs"
       onClick={surClic ?? (() => choix.setFeuilleOuverte(true))}
     >
       <MapPin aria-hidden="true" className="size-4.5 flex-none text-primary" />
