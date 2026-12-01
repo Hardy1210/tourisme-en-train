@@ -34,10 +34,14 @@ export function EcranLieux() {
   return (
     <div className="flex min-h-full flex-col bg-hero-bg lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[var(--panneau-largeur)_minmax(0,1fr)] lg:overflow-hidden">
       <EnTete surHero={!grandEcran} className="lg:h-full lg:overflow-y-auto lg:border-r">
-        <BoutonDepart
-          choix={choix}
-          surClic={grandEcran ? undefined : () => trajet.ouvrir('depart')}
-        />
+        {/* Le même écart qu'Explorer sous la caméra (D072), mais DANS l'en-tête : collé en haut quand la
+            liste défile, il ne remonte pas (une marge de l'en-tête disparaîtrait au premier défilement). */}
+        <div className="mt-1">
+          <BoutonDepart
+            choix={choix}
+            surClic={grandEcran ? undefined : () => trajet.ouvrir('depart')}
+          />
+        </div>
         {pret && (
           <RangeeFiltres
             surMarque={!grandEcran}
