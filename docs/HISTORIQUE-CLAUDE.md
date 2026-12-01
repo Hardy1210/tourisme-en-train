@@ -110,3 +110,4 @@
 | 30/11/2026 | 2.14 | § 8 : 0.7.0 en ligne ; § 9 : « Y aller » (D131, D132), #229 à #231 ouvertes, mise en ligne 0.8.0 ensuite, nouvelles règles de travail (`verifier` dans chaque copie, test du geste réel, `data/brut` des copies, tunnel 429, position jamais dans une adresse, mesure sur les vraies données, service worker en production, squelettes) ; #230 complétée (squelettes de « Y aller » et de Lieux) |
 | 01/12/2026 | 2.15 | § 9 : « Y aller » fusionné, #233 (mini-fiches, à refaire d'après `Popups-Style-Onglet`) et #234 (filtres V2) ouvertes, serveurs |
 | 01/12/2026 | 2.16 | § 6 et § 7 : dossier `docs/etudes/` (D133) |
+| 01/12/2026 | 2.17 | § 9 : périmètre et études (D133 à D135), chiffres du pitch vérifiés, #238 (textes, D136), accroche à choisir, 0.8.0 ensuite |

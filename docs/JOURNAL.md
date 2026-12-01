@@ -24,6 +24,25 @@
 
 ---
 
+## 01/12/2026 (journée) — Étapes E13/E17 — périmètre, études, chiffres du pitch, textes
+**Fait :**
+- **#233 et #234 validées par Hardy et fusionnées** ; #234 remise sur `main` (conflits `CHANGELOG` et `06` réglés, `verifier` vert)
+- **Audit du périmètre** (gares, destinations, lieux, « Côte-d'Or pilote ») mesuré sur la base et comparé au référentiel SNCF : données justes ; deux défauts de règles (146 communes de la région voient « hors région » ; Corbigny et Flez-Cuzy – Tannay sans train proposées) ; étude d'impact A et B validée par Hardy, à réaliser après la soutenance (D134)
+- **Dossier `docs/etudes/`** créé (D133, #236 fusionnée) avec l'étude `perimetre-gares.md`
+- **Étude du temps réel SNCF** (#237) : flux GTFS-RT ouvert, sans clé ; mesuré 98 des 102 trains de la région reconnus (96 %) ; ≈ 10–14 h en version complète ; après la soutenance (D135)
+- **Chiffres du pitch vérifiés un par un** (base, GitHub, dépôt, texte officiel du défi lu par l'API data.gouv.fr) : corrections listées dans `CLAUDE.md` § 9
+- **#238 ouverte** : textes de la barre (« Ma position », « Gare de Dijon », « Au départ de Dijon » dans Lieux, « Où allez-vous ? », D136) ; la ligne « … a plus de trains, sans perdre de destination » gardée (Hardy)
+- **Accroche de l'écran d'accueil** : « à pied » écarté du premier écran (Hardy : fatigue) ; 4 propositions, chiffre mesuré : 269 musées, châteaux, abbayes et cathédrales à 2 km au plus d'une gare
+**Décisions :** D133 (études d'architecture), D134 (gare desservie, gare de la région la plus proche, après la soutenance), D135 (temps réel après la soutenance), D136 (textes du départ)
+**Problèmes rencontrés :**
+- La page du défi est rendue en JavaScript : ni la lecture automatique ni le HTML ne donnent le texte ; trouvé par le script du site → thème data.gouv.fr → API `api/2/topics/<id>`
+- Pas de `pip` ni de lecteur protobuf : le flux GTFS-RT lu par un petit lecteur Python écrit dans le dossier temporaire
+- Plusieurs chiffres du pitch mesurés le 19/11 étaient devenus faux après les horaires du 30/11, les doublons et les masques (L101)
+- `explorer.e2e.ts:204` (mini-fiche, téléphone) : 1 échec sur 3, instable connu, sans rapport avec #238
+**À valider par Hardy :** accroche ; #238 sur le téléphone ; #237, #235 ; diapos corrigées ; `pitch.md` ; 0.8.0
+
+---
+
 ## 01/12/2026 — Étapes E11/E17 — « Y aller » fusionné, mini-fiches de la carte, barre de filtres V2
 **Fait :**
 - **#229, #230, #231 fusionnées** par Hardy (une seule carte dans Explorer, squelettes Y3 de « Y aller » et de Lieux, « Y aller » à pied depuis vous) ; `main` = `c5c4876`, pas encore en ligne (0.8.0 à faire)

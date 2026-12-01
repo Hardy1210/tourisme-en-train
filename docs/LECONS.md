@@ -726,6 +726,13 @@ Valeurs en g CO₂e/km.
 - **À retenir :** un chiffre mesuré ne vaut que pour les données sur lesquelles on l'a mesuré ; avant de conclure « aucun défaut », vérifier que l'échantillon contient bien le cas qui pourrait le provoquer.
 - **Origine :** chargement sans saut (Y3), #230, 30/11.
 
+### L101 — Un chiffre de présentation se remesure après chaque changement de données
+- **Problème :** les chiffres du pitch, vérifiés le 19/11, étaient faux le 01/12 : 4 367 liaisons devenues 4 338, 11 180 lieux devenus 10 597, des sources citées jamais chargées.
+- **Cause :** entre-temps, nouveaux horaires (30/11), doublons fusionnés et lieux masqués ; une diapo ne se met pas à jour toute seule.
+- **Solution :** remesurer chaque chiffre à sa source juste avant la présentation (requête, GitHub, fichier), avec sa date ; arrondir vers le bas les chiffres d'accroche (« plus de 250 ») pour qu'ils restent vrais après le prochain import.
+- **À retenir :** un chiffre affiché a une date de mesure ; s'il vient de données qui changent, soit on le recalcule à l'affichage, soit on l'arrondit prudemment et on le remesure avant chaque usage.
+- **Origine :** vérification du pitch, 01/12.
+
 ---
 
 
