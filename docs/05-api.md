@@ -1,6 +1,6 @@
 # 05 — API de l'application
 
-> **Version** 1.35 · **Date** 30/11/2026
+> **Version** 1.36 · **Date** 01/12/2026
 > **Dépend de :** `00-vision.md`, `03-base-de-donnees.md`, `04-traitement-donnees.md`, `GLOSSAIRE.md`
 > **Utilisé par :** `06-interface.md`, `07-contrat-infra.md` (route de santé), fiches E08, E09, E11, E12
 > **Document de référence pour :** le contrat de chaque route (paramètres, réponse, erreurs, cache).
@@ -307,6 +307,7 @@ Via `lib/external/sncf.ts`. Cache serveur 30 s ; limitation d'appels par IP. San
 ```ts
 { trains: Array<{ departPrevu: string; retardMin: number; statut: "A_L_HEURE" | "RETARD" | "SUPPRIME" }> }
 ```
+*À revoir à la réalisation (D135, `etudes/temps-reel-sncf.md`) : source (flux GTFS-RT sans clé), paramètres (les trajets affichés plutôt que `depart&arrivee`), horizon de 60 minutes au lieu de 3 h (§ A.2). Route non construite.*
 
 ---
 
@@ -380,3 +381,4 @@ Aucune route : le lien partagé est l'URL de la page, qui contient déjà les fi
 | 26/11/2026 | 1.33 | § 3.7 : `creditDescription`, texte choisi parmi les descriptions ajoutées — D123 |
 | 29/11/2026 | 1.34 | § 3.6 ter : rangée « Les incontournables » en tête de la page 1 — D129 |
 | 30/11/2026 | 1.35 | § 3.8 : `nbRetours`, compté avant la limite de la liste — D131 |
+| 01/12/2026 | 1.36 | § 3.15 : renvoi vers l'étude du temps réel — D135 |

@@ -1,6 +1,6 @@
 # 02 — Sources de données
 
-> **Version** 1.18 · **Date** 26/11/2026
+> **Version** 1.19 · **Date** 01/12/2026
 > **Dépend de :** `00-vision.md`
 > **Utilisé par :** `03-base-de-donnees.md`, `04-traitement-donnees.md`, écran Sources (`06-interface.md`), fiches E02 → E07, E09
 > **Document de référence pour :** quelles sources, où les trouver, quels champs, quelle licence, quel usage.
@@ -189,6 +189,7 @@
 - **Clé :** gratuite, à demander (action de Hardy, E09). Quota limité → cache 30 s et limitation d'appels.
 - **Adaptateur :** `lib/external/sncf.ts`.
 - **Sans clé ou en échec :** l'app affiche les horaires théoriques, sans message d'erreur alarmant.
+- **À revoir à la réalisation (étude du 01/12, `etudes/temps-reel-sncf.md`, D135) :** le flux **GTFS-RT ouvert** de la SNCF (sans clé, ODbL, toutes les 2 minutes, trains des 60 prochaines minutes, mêmes `trip_id` que `gtfs_sncf`) est recommandé à la place de l'API à clé. Rien n'est changé avant la réalisation, prévue après la soutenance.
 
 ### 3.3 `gbfs_direct` — Vélos disponibles (P1)
 - **Usage :** nombre de vélos (et places) disponibles dans les stations proches d'une gare, à l'ouverture de la fiche destination.
@@ -271,3 +272,4 @@ Chaque source de la table `source_donnees` est affichée avec : nom, producteur,
 | 16/11/2026 | 1.16 | § 2.4 : parkings vélo dans la même extraction, fichier à part — D097 |
 | 17/11/2026 | 1.17 | § 1 et § 2.3 bis : sources des photos des lieux (export national DATAtourisme, Wikimedia Commons, Wikidata, Wikipédia) — D100, D101 |
 | 26/11/2026 | 1.18 | § 2.3 bis : introduction des articles Wikipédia pour les lieux sans description — D123 |
+| 01/12/2026 | 1.19 | § 3.2 : renvoi vers l'étude du temps réel (flux GTFS-RT recommandé) — D135 |

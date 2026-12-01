@@ -1,6 +1,6 @@
 # Backlog produit
 
-> **Version** 1.9 · **Date** 26/11/2026
+> **Version** 1.10 · **Date** 01/12/2026
 > **Dépend de :** `00-vision.md` § 6 (liste et priorités des fonctionnalités, qui fait foi) · `CLAUDE.md` § 8 (étapes et semaines) · fiche E17 (mise en ligne)
 > **Utilisé par :** point d'équipe du lundi · tableau GitHub Projects · présentation au tuteur et soutenance
 > **Document de référence pour :** les *user stories*, l'estimation, les critères d'acceptation par fonctionnalité, le lien fonctionnalités ↔ tâches, la planification par sprint.
@@ -49,7 +49,7 @@ Le backlog décrit **ce que le produit doit faire, du point de vue de l'utilisat
 | F15 | En tant que voyageur, je veux savoir si l'aller-retour est faisable dans la journée. | Should (P1) | 3 | Badge « Faisable dans la journée » ou mention « Retour tôt, plutôt sur 2 jours ». | E12 | S7 | ✅ |
 | F16 | En tant que voyageur, je veux voir les lignes ferroviaires sur la carte. | Should (P1) | 2 | Tracés affichés sans ralentir la carte. | E07 · E11 | S6 | ⬜ |
 | F17 | En tant que cycliste, je veux voir les voies vertes et pistes près de la gare d'arrivée. | Should (P1) | 2 | Aménagements affichés autour de la gare. | E07 · E12 | S7 | ⬜ |
-| F18 | En tant que voyageur, je veux connaître les retards des prochains trains d'aujourd'hui. | Should (P1) | 3 | Statut pour les trains des 3 prochaines heures uniquement ; sinon horaires théoriques. | E09 · E12 | S7 | ⬜ |
+| F18 | En tant que voyageur, je veux connaître les retards des prochains trains d'aujourd'hui. | Should (P1) | 3 | Statut pour les trains des 3 prochaines heures uniquement ; sinon horaires théoriques. *Étude du 01/12 : flux GTFS-RT, horizon 60 min (`etudes/temps-reel-sncf.md`, D135).* | E09 · E12 | Après la soutenance | ⬜ |
 | F19 | En tant que personne en situation de handicap, je veux une application accessible. | Should (P1) | 3 | WCAG 2.1 AA : contrastes, clavier, liste équivalente à la carte. | E15 | S8 | ⬜ |
 | F20 | En tant que voyageur, je veux un mode sombre. | Should (P1) | 1 | Bascule clair / sombre via le design system. | E10 | S6 | 🟡 |
 | F21 | En tant que voyageur, je veux partager une sortie. | Should (P1) | 1 | Copie du lien (filtres inclus) ou partage natif du téléphone. | E11 · E12 | S7 | ⬜ |
@@ -206,3 +206,4 @@ Lignes relues une à une dans le code et les tests. ✅ = le critère est dans l
 | 21/11/2026 | 1.7 | § 8 : intégration continue et règle des couches terminées — D110, D111 |
 | 26/11/2026 | 1.8 | F06 terminée (photos, descriptions, horaires) ; F08 et F14 relues ; § 8 : relevé du 26/11, E16 en premier après le gel |
 | 26/11/2026 | 1.9 | F28 lieux ajoutés à la main (E19) |
+| 01/12/2026 | 1.10 | F18 : après la soutenance, étude du temps réel — D135 |

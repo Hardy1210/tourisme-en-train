@@ -1,6 +1,6 @@
 # Études d'architecture
 
-> **Version** 1.0 · **Date** 01/12/2026
+> **Version** 1.1 · **Date** 01/12/2026
 > **Dépend de :** `DECISIONS.md`, `01-architecture.md`
 > **Utilisé par :** les PR qui réalisent une étude, `A-FAIRE.md`, la préparation de la soutenance
 > **Rôle :** garder **tout le détail** d'une solution trouvée à un problème : l'audit, les chiffres mesurés, les options pesées, la décision de Hardy, l'architecture retenue, les tests prévus et les risques. Rien ne se perd entre la décision et le code, même si le code vient des semaines plus tard (D133).
@@ -36,6 +36,7 @@ Une étude ne remplace rien : `DECISIONS.md` garde une entrée **courte** qui re
 | Étude | Statut | Décision | Réalisation |
 |---|---|---|---|
 | [`perimetre-gares.md`](perimetre-gares.md) — gare desservie, gare de la région la plus proche | décidé, à réaliser après la soutenance | D134 | 2 PR (B puis A) |
+| [`temps-reel-sncf.md`](temps-reel-sncf.md) — retards et suppressions des trains en temps réel (F18) | étude, à réaliser après la soutenance (version à choisir) | D135 | 1 PR (version complète ≈ 10–14 h, réduite ≈ 6–8 h) |
 
 *`docs/audits/` garde l'audit du 13/11 (`carte-lieux-accessibilite.md`), écrit avant ce dossier.*
 
@@ -46,3 +47,4 @@ Une étude ne remplace rien : `DECISIONS.md` garde une entrée **courte** qui re
 | Date | Version | Modification |
 |---|---|---|
 | 01/12/2026 | 1.0 | Création du dossier (D133), première étude : périmètre des gares (D134) |
+| 01/12/2026 | 1.1 | Étude du temps réel SNCF (D135) |

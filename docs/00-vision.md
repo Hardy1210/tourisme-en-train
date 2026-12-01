@@ -1,6 +1,6 @@
 # 00 — Vision, utilisateurs et périmètre
 
-> **Version** 1.5 · **Date** 26/11/2026
+> **Version** 1.6 · **Date** 01/12/2026
 > **Dépend de :** `GLOSSAIRE.md`
 > **Utilisé par :** tous les documents ; en particulier `05-api.md`, `06-interface.md`, fiches E08 → E13, `BACKLOG.md`
 > **Document de référence pour :** le produit, les fonctionnalités, les priorités, le périmètre.
@@ -78,7 +78,7 @@ Priorités : **P0** indispensable au rendu · **P1** prévu, abandonné seulemen
 | F15 | Faisable dans la journée | Badge « Faisable dans la journée » ; sinon mention « Retour tôt, plutôt sur 2 jours » | P1 | E12 |
 | F16 | Tracés des lignes | Lignes ferroviaires dessinées sur la carte | P1 | E07, E11 |
 | F17 | Aménagements cyclables | Voies vertes et pistes à proximité de la gare d'arrivée | P1 | E07, E12 |
-| F18 | Retards en temps réel | Statut des **prochains trains d'aujourd'hui uniquement** via l'API SNCF ; par défaut, horaires théoriques sans statut | P1 | E09, E12 |
+| F18 | Retards en temps réel | Statut des **prochains trains d'aujourd'hui uniquement** via l'API SNCF ; par défaut, horaires théoriques sans statut ; *après la soutenance, source recommandée : flux GTFS-RT (`etudes/temps-reel-sncf.md`, D135)* | P1 | E09, E12 |
 | F19 | Accessibilité | WCAG 2.1 AA : contrastes, clavier, liste équivalente à la carte | P1 | E15 |
 | F20 | Mode sombre | Via les tokens du design system | P1 | E10 |
 | F21 | Partage d'une sortie | Bouton « Partager » : copie le lien (les filtres sont dans l'URL) ou ouvre le partage du téléphone | P1 | E11, E12 |
@@ -138,3 +138,4 @@ Nom de code : `tourisme-en-train`. Marque : **Wagoo** (provisoire), définie uni
 | 05/11/2026 | 1.3 | F03 : gare mieux desservie et à pied, sans destination perdue — D064 |
 | 06/11/2026 | 1.4 | § 2 : voiture précisée, règle d'honnêteté chiffrée — D075 |
 | 26/11/2026 | 1.5 | § 6 : F28 lieux ajoutés à la main (E19, architecture proposée) |
+| 01/12/2026 | 1.6 | F18 : après la soutenance, renvoi vers l'étude du temps réel — D135 |
