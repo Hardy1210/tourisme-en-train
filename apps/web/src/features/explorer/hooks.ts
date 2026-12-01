@@ -5,13 +5,12 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { gareConseilleePour, useGare, useGaresProches } from '@/features/gares/hooks';
 import { usePosition } from '@/features/localisation/fournisseur-position';
-import { useCommune } from '@/features/localisation/hooks';
 import { schemaReponseSources } from '@/features/presentation/schemas';
 import { useLancementTermine } from '@/lib/ecran-lancement';
 import { useEcranVisible, useUrlEcran } from '@/lib/ecran-visible';
 import { ErreurClient, lireApi } from '@/lib/http/client';
 import { useEnLigne } from '@/lib/use-en-ligne';
-import { calculerDepart, nomDepartCourt } from './depart';
+import { calculerDepart, departExplorer, libelleDepart } from './depart';
 import { ecrireDerniereGare, lireDerniereGare } from './derniere-gare';
 import { ecrireFiltres, lireFiltres, type Filtres } from './filtres';
 
@@ -85,7 +84,6 @@ export function useChoixDepart(options: OptionsDepart = {}) {
   const [feuilleOuverte, setFeuilleOuverte] = useState(false);
   const [erreurChoix, setErreurChoix] = useState(false);
   const client = useQueryClient();
-  const commune = useCommune(point);
 
   const choisirGareEtFermer = (uic: string) => {
     setFeuilleOuverte(false);
@@ -100,21 +98,13 @@ export function useChoixDepart(options: OptionsDepart = {}) {
     return gare !== null;
   };
 
-  const libelle =
-    depart.etat === 'pret' && depart.origine === 'choix'
-      ? `Au départ de ${depart.gare.nom}`
-      : depart.etat === 'pret'
-        ? `Autour de ${commune.data?.commune ?? 'vous'}`
-        : 'Choisir une ville';
-  /** Barre sur deux lignes (D115) : « Dijon », « Beaune », pas « Autour de … ». */
-  const departCourt =
-    depart.etat === 'pret' ? nomDepartCourt(depart, commune.data?.commune ?? null) : libelle;
-
   return {
     depart,
     essais,
-    libelle,
-    departCourt,
+    /** Bouton de Lieux, page du départ : « Au départ de Dijon ». */
+    libelle: libelleDepart(depart),
+    /** Barre d'Explorer : « Ma position » ou « Gare de Dijon ». */
+    departExplorer: departExplorer(depart),
     erreurChoix,
     feuilleOuverte,
     setFeuilleOuverte,

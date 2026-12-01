@@ -124,7 +124,7 @@ describe('filtrerDestinations : ordre des résultats', () => {
 describe('libelleDestination (barre du trajet)', () => {
   const sans = { recherche: '', destination: null };
   it('sans recherche → l’invitation', () => {
-    expect(libelleDestination(sans, 0)).toEqual({ texte: 'Où aller ?', active: false });
+    expect(libelleDestination(sans, 0)).toEqual({ texte: 'Où allez-vous ?', active: false });
   });
 
   it('destination touchée → son nom, sans nombre', () => {

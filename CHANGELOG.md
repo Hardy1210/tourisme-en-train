@@ -9,6 +9,7 @@
 
 ### Modifié
 - Sur la carte d'Explorer, les fenêtres d'un lieu et d'une gare prennent le violet de la marque : un lieu comme les cartes de l'onglet Lieux (photo en arc, catégorie à ses couleurs, temps à pied, rond jaune), une gare comme un billet (durée en jaune, lieux à pied, bouton « Voir la sortie ») ; un nom long ne déforme plus la fenêtre.
+- La barre du trajet dit d'où l'on part : « Ma position », ou « Gare de Dijon » quand on a choisi une gare, puis « Où allez-vous ? », comme la page Trajet. L'onglet Lieux affiche « Au départ de Dijon », la gare dont dépend sa liste.
 - « Filtres » devient un rond fixé à gauche de la rangée des catégories, avec son compteur en pastille jaune ; les catégories défilent à sa droite et ne sont plus coupées par le bouton (Explorer et Lieux).
 - Pendant le chargement, la page « Y aller » et l'onglet Lieux montrent déjà leur forme en gris, aux bonnes hauteurs : rien ne saute quand les réponses arrivent, même sur un réseau lent.
 

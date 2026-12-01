@@ -3,8 +3,8 @@
 
 export const TEXTES_TRAJET = {
   /** Partie destination de la barre, sans recherche. */
-  ouAller: 'Où aller ?',
-  /** Nom accessible de la barre : « Trajet : Autour de Dijon, vers Où aller ? ». */
+  ouAller: 'Où allez-vous ?',
+  /** Nom accessible de la barre : « Trajet : Ma position, vers Où allez-vous ? ». */
   trajet: (depart: string, destination: string) => `Trajet : ${depart}, vers ${destination}`,
   modifierDepart: (depart: string) => `Départ : ${depart}, modifier`,
   modifierDestination: (destination: string) => `Destination : ${destination}, modifier`,
@@ -45,6 +45,12 @@ export const TEXTES_TRAJET = {
   plusProches: 'Les plus proches en train',
   aucunTrain: 'Aucune destination en train direct avec ces filtres.',
   maPosition: 'Ma position',
+  /** Départ choisi, dans la barre d'Explorer : « Gare de Dijon ». */
+  gareDe: (gare: string) => `Gare de ${gare}`,
+  /** Départ du bouton de Lieux et de la page du départ : la gare d'où partent les trains. */
+  auDepartDe: (gare: string) => `Au départ de ${gare}`,
+  /** Départ pas encore connu. */
+  choisirVille: 'Choisir une ville',
   garesProches: 'Gares proches de vous',
   /** Sans position connue, à la place des gares proches. */
   garesRegion: 'Grandes gares de la région',

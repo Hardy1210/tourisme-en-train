@@ -1,6 +1,6 @@
 # Glossaire
 
-> **Version** 1.33 · **Date** 01/12/2026
+> **Version** 1.34 · **Date** 01/12/2026
 > **Dépend de :** —
 > **Utilisé par :** tous les documents et tout le code
 > **Rôle :** un terme = un sens = un nom dans le code. Avant de nommer une variable, une table ou un composant, vérifier ici. Un terme absent ? L'ajouter ici **avant** de l'utiliser.
@@ -31,7 +31,7 @@
 | **Gare d'arrivée** | Gare de la destination | `gareArrivee` | `gare_arrivee_id` | — |
 | **Destination** | Une **ville** atteignable en train direct depuis la gare de départ (ses gares d'arrivée regroupées par commune), avec les lieux à pied de sa gare en tête ; la fiche, elle, est celle d'une gare (D047) | `Destination` | *(vue calculée, pas de table)* | Lieu |
 | **Recherche de destination** | Filtre d'Explorer par le nom d'une destination (ville, commune ou gare), sans changer la gare de départ : texte tapé, ou destination touchée dans la liste (D084) | `Recherche`, `recherche`, `destination` (UIC) | *(interface seulement, dans l'adresse de la page)* | Recherche de ville (→ départ, API Adresse) |
-| **Barre du trajet** | Bouton d'une ligne en haut d'Explorer : « Autour de Dijon → Où aller ? » ; le départ ouvre « D'où partez-vous ? », la destination « Où allez-vous ? » (D084) ; sur téléphone, la page « Trajet » (D085) | `BarreTrajet` | — | Puce de localisation (écran Lieux) |
+| **Barre du trajet** | Bouton d'une ligne en haut d'Explorer : « Ma position → Où allez-vous ? » (ou « Gare de Dijon → … », D136) ; le départ ouvre « D'où partez-vous ? », la destination « Où allez-vous ? » (D084) ; sur téléphone, la page « Trajet » (D085) | `BarreTrajet` | — | Puce de localisation (écran Lieux) |
 | **Page « Trajet »** | Sur téléphone, page plein écran avec les champs Départ et Destination, ouverte par la barre du trajet (D085) | `PageTrajet`, `PagePleinEcran` | — | Feuille (sur ordinateur) |
 | **Page « Y aller »** | Page du trajet jusqu'à un lieu (ou jusqu'à une gare) : vous, votre gare, le train choisi, la gare d'arrivée, la marche jusqu'au lieu, le retour, le prix estimé et la billetterie ; ouverte par « Y aller en train » de la fiche d'un lieu ; son adresse est son seul état et se partage (D131) ; **à pied depuis vous** (`/y-aller?lieu=…`), sans train, quand le lieu est à pied de votre position, qui n'entre jamais dans l'adresse (D132) | `EcranYAller`, `AdresseYAller`, `lienYAller` | — | Page « Trajet » (choix du départ et de l'arrivée) ; fiche destination |
 | **Train choisi** | Train aller de la page « Y aller » : celui de l'adresse (`aller`, secondes GTFS du départ) s'il n'est pas encore parti, sinon le prochain (D131) | `trainChoisi`, `aller` | — | Prochain train (carte de destination) |
@@ -186,3 +186,4 @@
 | 29/11/2026 | 1.31 | Incontournable — D129 |
 | 30/11/2026 | 1.32 | Page « Y aller », train choisi — D131 |
 | 01/12/2026 | 1.33 | Gare desservie (D134), étude d'architecture (D133) |
+| 01/12/2026 | 1.34 | Barre du trajet : textes du départ — D136 |

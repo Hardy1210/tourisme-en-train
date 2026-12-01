@@ -1,6 +1,6 @@
 'use client';
 
-// Barre du trajet d'Explorer (D084) : « 📍 Autour de Dijon → Où aller ? », sur UNE ligne tant qu'aucune
+// Barre du trajet d'Explorer (D084) : « 📍 Ma position → Où allez-vous ? », sur UNE ligne tant qu'aucune
 // destination n'est cherchée. Si la place manque, le départ est coupé (« … »), la destination reste entière.
 // Destination cherchée dans la page « Trajet » (touchée ou texte tapé) : DEUX lignes (D115, maquette
 // « Explorer », état 2), « ○ Départ  Dijon » puis « ● Arrivée  Beaune », reliées comme dans la page
@@ -12,10 +12,8 @@ import { cn } from '@/lib/classes';
 import { TEXTES_TRAJET } from '../contenu-trajet';
 
 type Proprietes = {
-  /** « Autour de Dijon », « Au départ de Beaune » : une ligne, et noms accessibles. */
+  /** « Ma position » ou « Gare de Dijon » (`departExplorer`), sur une ligne comme sur deux. */
   depart: string;
-  /** « Dijon », « Beaune » : deux lignes (D115). */
-  departCourt: string;
   destination: { texte: string; active: boolean };
   surDepart: () => void;
   surDestination: () => void;
@@ -30,7 +28,6 @@ const CLASSES_ETIQUETTE = 'w-12.5 flex-none text-xs font-medium text-muted-foreg
 
 export function BarreTrajet({
   depart,
-  departCourt,
   destination,
   surDepart,
   surDestination,
@@ -66,7 +63,7 @@ export function BarreTrajet({
               className="size-2.5 flex-none rounded-pill border-2 border-primary"
             />
             <span className={CLASSES_ETIQUETTE}>{TEXTES_TRAJET.etiquetteDepart}</span>
-            <span className="min-w-0 flex-1 truncate">{departCourt}</span>
+            <span className="min-w-0 flex-1 truncate">{depart}</span>
           </button>
           <span aria-hidden="true" className="ml-9.5 h-px bg-border" />
           <button

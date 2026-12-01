@@ -3,7 +3,8 @@ import type { GareProche } from '@/features/gares/schemas';
 import {
   attenteDestination,
   calculerDepart,
-  nomDepartCourt,
+  departExplorer,
+  libelleDepart,
   plusProcheDifferente,
   type Depart,
   type EntreesDepart,
@@ -186,24 +187,45 @@ describe('calculerDepart hors ligne', () => {
   });
 });
 
-describe('nomDepartCourt (barre sur deux lignes, « Départ  Dijon »)', () => {
+describe('departExplorer (barre d’Explorer, une ou deux lignes)', () => {
   const pret = (origine: 'position' | 'choix') =>
     ({
       etat: 'pret',
       origine,
-      gare: { nom: 'Dijon-Ville' },
+      gare: { nom: 'Dijon' },
       point: { lat: 0, lon: 0 },
       proches: [],
     }) as unknown as Extract<Depart, { etat: 'pret' }>;
 
-  it('départ par la position : la commune, pas « Autour de … »', () => {
-    expect(nomDepartCourt(pret('position'), 'Dijon')).toBe('Dijon');
+  it('départ par la position : « Ma position », jamais « Autour de … » ni la commune', () => {
+    expect(departExplorer(pret('position'))).toBe('Ma position');
   });
-  it('départ par la position, commune pas encore connue : « Ma position »', () => {
-    expect(nomDepartCourt(pret('position'), null)).toBe('Ma position');
+  it('gare choisie : « Gare de Dijon »', () => {
+    expect(departExplorer(pret('choix'))).toBe('Gare de Dijon');
   });
-  it('gare choisie : le nom de la gare, jamais la commune de la position', () => {
-    expect(nomDepartCourt(pret('choix'), 'Dijon')).toBe('Dijon-Ville');
+  it('départ pas encore connu : « Choisir une ville »', () => {
+    expect(departExplorer({ etat: 'chargement' } as Depart)).toBe('Choisir une ville');
+  });
+});
+
+describe('libelleDepart (bouton de Lieux, page du départ)', () => {
+  const pret = (origine: 'position' | 'choix') =>
+    ({
+      etat: 'pret',
+      origine,
+      gare: { nom: 'Dijon' },
+      point: { lat: 0, lon: 0 },
+      proches: [],
+    }) as unknown as Extract<Depart, { etat: 'pret' }>;
+
+  it('départ par la position : la gare proposée, « Au départ de Dijon »', () => {
+    expect(libelleDepart(pret('position'))).toBe('Au départ de Dijon');
+  });
+  it('gare choisie : la même forme, « Au départ de Dijon »', () => {
+    expect(libelleDepart(pret('choix'))).toBe('Au départ de Dijon');
+  });
+  it('départ pas encore connu : « Choisir une ville »', () => {
+    expect(libelleDepart({ etat: 'chargement' } as Depart)).toBe('Choisir une ville');
   });
 });
 

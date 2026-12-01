@@ -82,11 +82,11 @@ test('« Utiliser ma position » : la demande part, puis l’écran de la gare e
 
   await page.getByRole('button', { name: 'Voir les sorties' }).click();
   await expect(ecranGare(page)).toBeHidden();
-  await expect(page.getByText('Autour de Dijon').first()).toBeVisible();
+  await expect(page.getByRole('group', { name: /^Trajet : Ma position/ })).toBeVisible();
 
   // L'accueil ne revient plus sur cet appareil.
   await page.reload();
-  await expect(page.getByText('Autour de Dijon').first()).toBeVisible();
+  await expect(page.getByRole('group', { name: /^Trajet : Ma position/ })).toBeVisible();
   await expect(bienvenue(page)).toHaveCount(0);
   await expect(ecranGare(page)).toHaveCount(0);
 });
@@ -139,7 +139,7 @@ test('une gare suggérée : Explorer part de cette gare, sans demander la positi
 
 test('un lien avec une gare ouvre Explorer, même au premier lancement', async ({ page }) => {
   await page.goto('/?gare=EX000002');
-  await expect(page.getByText('Au départ de Beaune').first()).toBeVisible();
+  await expect(page.getByRole('group', { name: /^Trajet : Gare de Beaune/ })).toBeVisible();
   await expect(bienvenue(page)).toHaveCount(0);
   expect(await demandes(page)).toBe(0);
 });
@@ -249,7 +249,7 @@ test.describe('habitué qui a refusé', () => {
   }) => {
     test.skip(!isMobile, 'La page « Trajet » est celle du téléphone (D085).');
     await page.goto('/');
-    await expect(page.getByText('Autour de Dijon').first()).toBeVisible();
+    await expect(page.getByRole('group', { name: /^Trajet : Ma position/ })).toBeVisible();
     await ouvrirLeDepart(page);
     await expect(page.getByRole('region', { name: 'Gares proches de vous' })).toBeVisible();
     await expect(grandesGares(page)).toHaveCount(0);
@@ -261,7 +261,9 @@ test.describe('lancements suivants', () => {
 
   test('la position n’est demandée qu’une fois l’écran de lancement parti', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByText('Autour de Dijon').first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole('group', { name: /^Trajet : Ma position/ })).toBeVisible({
+      timeout: 10_000,
+    });
     const moments = await page.evaluate(
       () => (window as unknown as { lancementPendantDemande: string[] }).lancementPendantDemande,
     );
