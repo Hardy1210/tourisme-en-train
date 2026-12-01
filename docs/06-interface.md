@@ -1,6 +1,6 @@
 # 06 — Interface, design system et PWA
 
-> **Version** 1.70 · **Date** 01/12/2026
+> **Version** 1.71 · **Date** 01/12/2026
 > **Dépend de :** `00-vision.md`, `05-api.md`, `GLOSSAIRE.md`, `apps/web/src/styles/globals.css`
 > **Utilisé par :** fiches E10 → E14
 > **Document de référence pour :** écrans, états, composants, règles d'usage du design system, carte, PWA, accessibilité, textes.
@@ -89,7 +89,7 @@ Rail de navigation à gauche (88 px, `--rail-largeur`) + panneau de 440 px (en-t
 - **En-tête :** nom de la gare, durée, trains/jour, sélecteur de date ; si « Ce week-end » : bascule **Samedi / Dimanche** ; bouton **Partager** (P1 : partage natif du téléphone, sinon copie du lien + message « Lien copié »).
 - **Onglets :**
   - **Lieux** : mini-carte + une **carte par lieu** et par catégorie (D106) : vignette en quart de cercle bordé de jaune (photo, sinon icône de la catégorie), nom sur 2 lignes, durée à pied, sous-catégorie (cachée si elle répète le nom) suivie de l'icône Qualité Tourisme (sans badge, D106) ; vignette et texte = lien vers la fiche ; bouton rond « Voir {nom} sur la carte » ; pas de ⓘ. Au-delà de `limites.lieuxParCategorie` lieux : « Voir les N autres », qui déplie sur place. **Pilule de la mini-carte** : nom du lieu et flèche, toute la pilule ouvre la fiche ; fermée en touchant la carte ailleurs ou avec Échap. Description et horaires dans la fiche lieu (D063). Hors région : « Les lieux de cette destination ne sont pas encore disponibles. »
-  - **Trains** : deux colonnes Aller / Retour ; départ, arrivée, durée, type ; **dernier retour** mis en évidence. **Par défaut : horaires théoriques, sans statut.** Statut « À l'heure / +5 min / Supprimé » (P1) **seulement** pour les trains des 3 prochaines heures **aujourd'hui**, si la clé API SNCF est disponible ; un train supprimé reste visible, barré.
+  - **Trains** : deux colonnes Aller / Retour ; départ, arrivée, durée, type ; **dernier retour** mis en évidence. **Par défaut : horaires théoriques, sans statut.** Statut « À l'heure / +5 min / Supprimé » (P1) **seulement** pour les trains des 3 prochaines heures **aujourd'hui**, si la clé API SNCF est disponible ; un train supprimé reste visible, barré. *Source, horizon (60 min) et écrans à revoir à la réalisation : `etudes/temps-reel-sncf.md` (D135).*
   - **Sur place** : bus et tram (numéros de lignes), stations vélos/trottinettes, distance à pied ; **nombre de vélos disponibles** en direct (P1, villes avec flux GBFS, sinon pas de nombre) ; aménagements cyclables (P1). **Pas de transport à la demande** (données non fiables, voir `00` § 9).
 - **Pied collant :** bloc `eco` (« 🌱 Vous économisez 5,2 kg de CO₂ par rapport à la voiture ») avec lien « Comparer » (voiture partagée, avion) ; prix estimé si calibré ; bouton `action` « Acheter mon billet » (lien externe vers la billetterie officielle).
 
@@ -272,3 +272,4 @@ Un écran à la fois, celui que Hardy indique ; montré avant de passer au suiva
 | 01/12/2026 | 1.67 | § 3 : rangée de filtres V2, « Filtres » en rond fixé à gauche |
 | 01/12/2026 | 1.69 | § 3 : textes du départ (« Ma position », « Gare de Dijon », « Au départ de Dijon ») et « Où allez-vous ? » — D136 |
 | 01/12/2026 | 1.70 | § 3 (6) : Mon espace, aperçu visuel de la maquette Mon-Espace-Parcours — D137 |
+| 01/12/2026 | 1.71 | § 4 : renvoi vers l'étude du temps réel — D135 |
