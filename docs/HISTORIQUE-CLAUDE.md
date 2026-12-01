@@ -111,3 +111,4 @@
 | 01/12/2026 | 2.15 | § 9 : « Y aller » fusionné, #233 (mini-fiches, à refaire d'après `Popups-Style-Onglet`) et #234 (filtres V2) ouvertes, serveurs |
 | 01/12/2026 | 2.16 | § 6 et § 7 : dossier `docs/etudes/` (D133) |
 | 01/12/2026 | 2.17 | § 9 : périmètre et études (D133 à D135), chiffres du pitch vérifiés, #238 (textes, D136), accroche à choisir, 0.8.0 ensuite |
+| 01/12/2026 | 2.18 | § 8 : 0.8.0 en ligne ; § 9 : préparation de la soutenance, chiffres des diapos, plus de PR de code ouverte, copies rangées |
