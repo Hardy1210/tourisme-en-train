@@ -111,7 +111,7 @@ Détail complet, fichier par fichier : `docs/01-architecture.md` § 3 bis.
 ```
 tourisme-en-train/
 ├─ config/           ← parametres.json (seuils) · sources.json (adresses et licences)
-├─ docs/             ← voir § 7 · etapes/ · equipe/
+├─ docs/             ← voir § 7 · etapes/ · equipe/ · etudes/ (une solution d'architecture en détail, D133)
 ├─ design/           ← globals.css source, maquettes (référence, hors code)
 ├─ .github/          ← CODEOWNERS · modèle de pull request · dependabot.yml (D065)
 ├─ apps/web/src/     ← app/ · features/ · components/ui/ · config/ · lib/ · styles/globals.css
@@ -142,6 +142,7 @@ Toute nouvelle arborescence respecte cette structure. La modifier = mettre à jo
 | Écrire du code, des tests, un commit | `08-conventions-qualite.md` |
 | Relier une fonctionnalité à ses tâches, estimer, planifier un sprint | `BACKLOG.md` |
 | Savoir pourquoi un choix a été fait | `DECISIONS.md` (sommaire par thème en tête) |
+| Retrouver le détail d'une solution trouvée (audit, options, architecture), ou en écrire une | `etudes/` (`README.md` : règles et sommaire) |
 | Réviser, préparer la soutenance, réutiliser une leçon ailleurs | `DECISIONS.md` + `LECONS.md` |
 | Reprendre une session | section 9 + dernière entrée de `JOURNAL.md` |
 
