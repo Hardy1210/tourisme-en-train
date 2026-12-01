@@ -8,7 +8,7 @@
 ## [Non publié]
 
 ### Modifié
-- Sur la carte d'Explorer, les fenêtres d'un lieu et d'une gare ont un nouveau dessin : la photo en arc, la catégorie, le temps à pied ou le temps de train, et un rond jaune pour ouvrir la fiche.
+- Sur la carte d'Explorer, les fenêtres d'un lieu et d'une gare prennent le violet de la marque : un lieu comme les cartes de l'onglet Lieux (photo en arc, catégorie à ses couleurs, temps à pied, rond jaune), une gare comme un billet (durée en jaune, lieux à pied, bouton « Voir la sortie ») ; un nom long ne déforme plus la fenêtre.
 - Pendant le chargement, la page « Y aller » et l'onglet Lieux montrent déjà leur forme en gris, aux bonnes hauteurs : rien ne saute quand les réponses arrivent, même sur un réseau lent.
 
 ### Ajouté

@@ -150,7 +150,11 @@ test.describe('position acceptée', () => {
     await page.goto(ECRAN);
     await expect(sorties(page).first()).toBeVisible();
 
-    const fiche = page.getByRole('button', { name: 'Fermer' }).locator('xpath=../..');
+    // La mini-fiche elle-même (sa `section`), quelle que soit la place du ✕ à l'intérieur.
+    const fiche = page
+      .locator('section')
+      .filter({ has: page.getByRole('button', { name: 'Fermer' }) })
+      .last();
     // Espace entre le bas de la fiche et le haut de la feuille ; la fiche ne touche jamais les filtres.
     const ecartAvecLaFeuille = async () => {
       const cadre = await fiche.boundingBox();
