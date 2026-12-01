@@ -24,6 +24,22 @@
 
 ---
 
+## 01/12/2026 (soir) — Étapes E13/E17 — textes, « Mon espace », 0.8.0 en ligne
+**Fait :**
+- **Accroche** de l'écran de lancement : « À quai, votre sortie commence. » (choix de Hardy parmi plusieurs ; « à pied » écarté du premier écran ; 2ᵉ ligne : la région, inchangée) ; ajoutée à #238 avec les textes de la barre (D136)
+- **« Mon espace »** (#239, D137) : maquette `Mon-Espace-Parcours` en aperçu visuel : deux pages d'exemple glissées de côté, deux points, défilement vertical sous un voile sombre (choix de Hardy), fenêtre « Bientôt » fixe, « Aperçu : les données affichées sont des exemples. » ; marque par `marque.nom`, jetons seulement, pas de photo copiée (licence inconnue) ; capture à la taille d'un iPhone vérifiée avant le tunnel
+- **Lieux aligné sur Explorer** (#240) : 4 px au-dessus du bouton du départ, **dans** l'en-tête (collé en haut : une marge disparaîtrait au défilement) ; 12 px à gauche comme la barre ; `chargement-stable` 10/10 (aucun saut, squelettes compris)
+- Un seul tunnel pour #238 + #239 + #240 ensemble (copie d'essai, cherry-pick sans commit) ; Hardy : « parfait »
+- #238, #239, #240, #237, #241 et #235 fusionnées ; conflits `CHANGELOG`, `06`, `DECISIONS` réglés à chaque fois (D135 remise avant D136) ; **0.8.0 en ligne** (Redeploy seul) : `controler-production.sh` code 0, `/api/sante` = 0.8.0, nouveautés dans le HTML servi, iPhone ✅ ; tag `v0.8.0`
+**Décisions :** D136 (textes du départ, accroche), D137 (« Mon espace » en aperçu visuel)
+**Problèmes rencontrés :**
+- « Wagoo » écrit en dur dans deux textes de l'aperçu à la première écriture : corrigé par `marque.nom` avant le commit (règle 2)
+- Classe `duration-normal` inexistante : retirée (la durée par défaut est déjà un jeton)
+- `explorer.e2e.ts:204` (mini-fiche, téléphone) : 1 échec sur 3, instable connu
+**À valider par Hardy :** diapos corrigées ; `pitch.md` ; suppression de `avant-donnees.dump` sur le VPS
+
+---
+
 ## 01/12/2026 (journée) — Étapes E13/E17 — périmètre, études, chiffres du pitch, textes
 **Fait :**
 - **#233 et #234 validées par Hardy et fusionnées** ; #234 remise sur `main` (conflits `CHANGELOG` et `06` réglés, `verifier` vert)
