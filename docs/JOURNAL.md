@@ -27,14 +27,15 @@
 ## 01/12/2026 — Étapes E11/E17 — « Y aller » fusionné, mini-fiches de la carte, barre de filtres V2
 **Fait :**
 - **#229, #230, #231 fusionnées** par Hardy (une seule carte dans Explorer, squelettes Y3 de « Y aller » et de Lieux, « Y aller » à pied depuis vous) ; `main` = `c5c4876`, pas encore en ligne (0.8.0 à faire)
-- **#233 ouverte** : mini-fiches de la carte d'après `Popups-Retenus` et `Popups-Gare-Boutons` (V1) ; sans ⓘ de crédit (Hardy : déjà sur la fiche) ; puis correctif « texte long » (ligne à pied sur une ligne, marge gauche réduite, 108 px mesurés pour 5 cas). **Hardy a changé d'avis le 01/12 :** nouvelle maquette `Popups-Style-Onglet` (fond violet comme les cartes de l'onglet Lieux ; gare « G2 billet violet ») à appliquer sur #233, en gardant ses remarques
+- **#233 ouverte** : mini-fiches de la carte d'après `Popups-Retenus` et `Popups-Gare-Boutons` (V1) ; sans ⓘ de crédit (Hardy : déjà sur la fiche) ; puis correctif « texte long » (ligne à pied sur une ligne, marge gauche réduite, 108 px mesurés pour 5 cas). **Hardy a changé d'avis le 01/12 :** nouvelle maquette `Popups-Style-Onglet` (fond violet comme les cartes de l'onglet Lieux ; gare « G2 billet violet ») à appliquer sur #233, en gardant ses remarques ; **faite le soir même** (`0227d26`) : lieu violet comme l'onglet Lieux, pastille aux couleurs de sa catégorie, textes à pied complets en petit sur une ligne, 108 px mesurés ; gare en billet violet G2 (durée en jaune, talon à encoches, bouton « Voir la sortie ») ; parcours `explorer.e2e.ts:145` corrigé (la mini-fiche se repère par sa `section`, plus par la place du ✕ : 4/4, 3/4 sur `main`)
 - **#234 ouverte, approuvée par Hardy** : « Filtres » en rond fixé à gauche de la rangée des catégories (maquette `Filtres-V2`), blanc sur le fond violet de Lieux, compteur en pastille jaune ; barre du trajet et ordre D130 inchangés
 **Décisions :** aucune nouvelle (choix de design notés dans `06` § 3 et les PR)
 **Problèmes rencontrés :**
 - `explorer.e2e.ts:185` et `:200` (téléphone) en échec sur #233 : relancés 3 fois, 1 échec sur 6 sur la branche comme sur `main` (instables connus)
 - Sur Lieux, le rond violet de la maquette était invisible sur le fond violet : rond blanc, vu sur capture
-- J'ai raccourci la ligne à pied (« ≈ 21 min · gare de … ») sans le demander : Hardy veut garder « ≈ X min à pied » et « ≈ X min à pied de la gare de … » ; à remettre
-**À valider par Hardy :** #233 refaite d'après `Popups-Style-Onglet` ; fusions #233 puis #234 (conflit `CHANGELOG` à régler à la seconde) ; 0.8.0
+- J'ai raccourci la ligne à pied (« ≈ 21 min · gare de … ») sans le demander : Hardy veut garder « ≈ X min à pied » et « ≈ X min à pied de la gare de … » ; remis
+- Captures d'aperçu 32 px plus étroites que la carte réelle : la ligne à pied semblait coupée ; mesurée de nouveau à la vraie largeur
+**À valider par Hardy :** #233 sur l'iPhone (nom de gare très long : « … » ou deux lignes ?) ; fusions #233 puis #234 (conflit `CHANGELOG` à régler à la seconde) ; 0.8.0
 
 ---
 
