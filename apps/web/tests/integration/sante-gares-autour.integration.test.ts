@@ -35,7 +35,7 @@ describe('/api/sante', () => {
       statut: 'degrade',
       base: 'ok',
       dateDonnees: null,
-      version: '0.7.0',
+      version: '0.8.0',
     });
   });
 
