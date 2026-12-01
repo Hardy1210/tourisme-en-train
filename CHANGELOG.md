@@ -7,6 +7,8 @@
 
 ## [Non publié]
 
+## [0.8.0] — 01/12/2026
+
 ### Modifié
 - Dans l'onglet Lieux, le bouton du départ est un peu plus loin du haut de l'écran, comme la barre d'Explorer : il ne touche plus la caméra de l'iPhone.
 - « Mon espace » montre un aperçu de ce qui arrive : vos parcours de lieux sur 1, 2 ou 3 jours, vos favoris et vos badges, sur deux pages qu'on fait glisser de côté. Les données affichées sont des exemples.
