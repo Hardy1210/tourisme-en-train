@@ -8,6 +8,7 @@
 ## [Non publié]
 
 ### Modifié
+- « Mon espace » montre un aperçu de ce qui arrive : vos parcours de lieux sur 1, 2 ou 3 jours, vos favoris et vos badges, sur deux pages qu'on fait glisser de côté. Les données affichées sont des exemples.
 - Sur la carte d'Explorer, les fenêtres d'un lieu et d'une gare prennent le violet de la marque : un lieu comme les cartes de l'onglet Lieux (photo en arc, catégorie à ses couleurs, temps à pied, rond jaune), une gare comme un billet (durée en jaune, lieux à pied, bouton « Voir la sortie ») ; un nom long ne déforme plus la fenêtre.
 - L'écran de lancement dit « À quai, votre sortie commence. », au-dessus de « Bourgogne-Franche-Comté ».
 - La barre du trajet dit d'où l'on part : « Ma position », ou « Gare de Dijon » quand on a choisi une gare, puis « Où allez-vous ? », comme la page Trajet. L'onglet Lieux affiche « Au départ de Dijon », la gare dont dépend sa liste.
